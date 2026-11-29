@@ -4,6 +4,7 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProce
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import seek.starter.starter.support.register.bean.util.util.RegisterBeanUtil;
 import seek.starter.starter.web.jwt.starter.core.JWTTemplate;
+import seek.starter.starter.web.jwt.starter.core.RefreshSecureKeySchedule;
 import seek.starter.starter.web.jwt.starter.core.SecretKeyStore;
 import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import org.springframework.context.annotation.Bean;
@@ -14,6 +15,6 @@ public class AutoConfig {
 
     @Bean(PackageEnum.Full_Package_Prefix +"bean.definition")
     public static BeanDefinitionRegistryPostProcessor beanDefinitionRegistryPostProcessor() {
-        return RegisterBeanUtil.quickRegistrarByClassName(JWTTemplate.class, TokenTemplate.class, SecretKeyStore.class);
+        return RegisterBeanUtil.quickRegistrarByClassName(JWTTemplate.class, TokenTemplate.class, SecretKeyStore.class, RefreshSecureKeySchedule.class);
     }
 }

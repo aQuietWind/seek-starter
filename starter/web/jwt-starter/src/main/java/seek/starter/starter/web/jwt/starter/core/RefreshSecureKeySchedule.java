@@ -27,6 +27,6 @@ public class RefreshSecureKeySchedule {
     //每三小时同步一次
     @Scheduled(fixedDelay = RedisSecretKeyStoreEnum.updateCheckMillis)
     public void updateSecretKey(){
-        if ()
+        secretKeyStore.startUpdateUseNow();
     }
 }

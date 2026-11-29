@@ -19,6 +19,7 @@ import javax.crypto.SecretKey;
 import java.security.SecureRandom;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -129,28 +130,53 @@ public class SecretKeyStore {
     }
 
     public void updateUseNow(String roleName) {
+        //检查是否符合时间，然后上锁
         if ((Long) redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
                 ,roleName
                 ,RedisSecretKeyStoreEnum.Next_Update_Time)<=System.currentTimeMillis()
         )redissonTemplate.lock(propertiesConfig.getTokenSecretKeyUpdate(),roleName,()->{
+            //获取旧数据
             List<Object> oldMessage=redisHashTemplate.getColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName
                     ,RedisSecretKeyStoreEnum.Current_Version,RedisSecretKeyStoreEnum.Current_Size);
-            Integer oldVersion=oldMessage==null?null:(Integer) oldMessage.get(0);
-            if (oldVersion==null){oldVersion=0;}
+            //旧版本号
+            int oldVersion=oldMessage==null||oldMessage.getFirst()==null?0:(Integer) oldMessage.getFirst();
+            //旧数量
+            int oldSize=oldMessage==null||oldMessage.getLast()==null?0:(Integer) oldMessage.getLast();
+            //新版本号
             int newVersion=oldVersion+1;
-            String newSecretKey="";
+            //是否过大
+            boolean tooBig=oldSize>=RedisSecretKeyStoreEnum.StoreMax;
+            //新数量
+            int newSize= tooBig?RedisSecretKeyStoreEnum.StoreMax:oldSize+1;
+            //新密钥构建
             StringBuilder builder=new StringBuilder();
             for (int i = 0; i < propertiesConfig.getSecretKeySize(); i++) builder.append(CHARS.charAt(SECURE_RANDOM.nextInt(CHARS.length())));
-            newSecretKey=builder.toString();
+            //获取新密钥
+            String newSecretKey=builder.toString();
+            //设置新密钥
             redisHashTemplate.setOneColumn(propertiesConfig.getTokenSecretKeyStore(),roleName,newVersion,newSecretKey);
-            redisHashTemplate.setOneColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName,RedisSecretKeyStoreEnum.Current_Version,newVersion);
-
+            //设置信息
+            redisHashTemplate.setColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName,Map.of(
+                    RedisSecretKeyStoreEnum.Current_Version,newVersion,
+                    RedisSecretKeyStoreEnum.Current_Size,newSize,
+                    RedisSecretKeyStoreEnum.Next_Update_Time,String.valueOf(System.currentTimeMillis()+RedisSecretKeyStoreEnum.updateCooldownMillis)
+            ));
+            //删除密钥
+            if (tooBig)redisHashTemplate.deleteColumn(propertiesConfig.getTokenStore(),roleName
+                    ,newVersion-RedisSecretKeyStoreEnum.StoreMax,newVersion-RedisSecretKeyStoreEnum.StoreMax-1
+                    ,newVersion-RedisSecretKeyStoreEnum.StoreMax-2);
         });
     }
 
     public void startSyncUseNow() {
         for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
             syncUseNow(jwtRoleData.getRoleName());
+        }
+    }
+
+    public void startUpdateUseNow() {
+        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
+            updateUseNow(jwtRoleData.getRoleName());
         }
     }
 

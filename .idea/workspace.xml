@@ -5,27 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/application-example.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/autoconfigure/AutoConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/ConverterConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/ErrorExchangeDefaultBindingConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/MessageReturnCallBackConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/PropertiesConfig$DelayProperties.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/PropertiesConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/core/GlobalCorrelationTemplate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/core/MQTemplate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/core/RedeliverConsumer.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/enums/DelayPropertiesEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/enums/PackageEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/support/DelayData.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/util/BindingRegisterBeanUtil$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/util/BindingRegisterBeanUtil.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/util/QueueUtil.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/rabbitmq-starter-3.1.1-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/db/redis-starter/src/main/java/seek/starter/starter/db/redis/starter/core/RedisHashTemplate.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/redis-starter/src/main/java/seek/starter/starter/db/redis/starter/core/RedisHashTemplate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/autoconfigure/AutoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/autoconfigure/AutoConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/core/RefreshSecureKeySchedule.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/core/RefreshSecureKeySchedule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/core/SecretKeyStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/java/seek/starter/starter/web/jwt/starter/core/SecretKeyStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/resources/lua/secure_key_get.lua" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/jwt-starter/src/main/resources/lua/secure_key_update.lua" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,61 +41,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.460441676327357E-50" />
-      <entry key="MS500" value="1.0786904742596325E-10" />
-      <entry key="S2" value="0.003222732144583926" />
-      <entry key="S5" value="0.10076041288388227" />
-      <entry key="S10" value="0.3176705548478827" />
-      <entry key="S30" value="0.7525713934882458" />
-      <entry key="S60" value="1.260275035127306" />
-      <entry key="M2" value="2.344721056841728" />
-      <entry key="M5" value="4.260993002954778" />
-      <entry key="M10" value="5.417638588285276" />
-      <entry key="M15" value="6.047761066008528" />
-      <entry key="M30" value="11.68531301848357" />
-      <entry key="H1" value="44.19619621939631" />
-      <entry key="H2" value="144.382747702991" />
-      <entry key="H4" value="373.702232074886" />
-      <entry key="D1" value="1431.1973655084464" />
-      <entry key="W1" value="1974.462982897694" />
+      <entry key="MS100" value="2.5682263122467965E-73" />
+      <entry key="MS500" value="3.361632275108164E-15" />
+      <entry key="S2" value="3.692860131648481E-4" />
+      <entry key="S5" value="0.06362327254859243" />
+      <entry key="S10" value="0.35616819872643424" />
+      <entry key="S30" value="1.144421426573315" />
+      <entry key="S60" value="1.8640529644390114" />
+      <entry key="M2" value="3.941560789610431" />
+      <entry key="M5" value="12.407839958119677" />
+      <entry key="M10" value="28.468797702350408" />
+      <entry key="M15" value="46.11555750736889" />
+      <entry key="M30" value="98.60566112907313" />
+      <entry key="H1" value="180.95329064082054" />
+      <entry key="H2" value="300.2435151627596" />
+      <entry key="H4" value="519.977648149903" />
+      <entry key="D1" value="1684.7687621097893" />
+      <entry key="W1" value="2364.3242643987755" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000071967865" />
-      <entry key="MS500" value="1.0235194804282979" />
-      <entry key="S2" value="1.3916128682107503" />
-      <entry key="S5" value="1.6888953396355841" />
-      <entry key="S10" value="1.9307149691921333" />
-      <entry key="S30" value="4.067862483641549" />
-      <entry key="S60" value="7.152330078899037" />
-      <entry key="M2" value="11.060269175048775" />
-      <entry key="M5" value="15.75098281307159" />
-      <entry key="M10" value="18.093566730732515" />
-      <entry key="M15" value="19.209031132674728" />
-      <entry key="M30" value="26.494336963143066" />
-      <entry key="H1" value="63.105393256319914" />
-      <entry key="H2" value="163.43964651303287" />
-      <entry key="H4" value="377.2329172323842" />
-      <entry key="D1" value="1288.200147184871" />
-      <entry key="W1" value="1731.907362068977" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000002699405" />
+      <entry key="S10" value="1.0000167454551665" />
+      <entry key="S30" value="1.0501175725385872" />
+      <entry key="S60" value="1.6792051120795783" />
+      <entry key="M2" value="4.460563264371398" />
+      <entry key="M5" value="15.74748775845311" />
+      <entry key="M10" value="36.52027636319255" />
+      <entry key="M15" value="59.352903041401184" />
+      <entry key="M30" value="129.44338963773282" />
+      <entry key="H1" value="242.6624476905609" />
+      <entry key="H2" value="398.69401276412816" />
+      <entry key="H4" value="641.6344779340965" />
+      <entry key="D1" value="1706.8476168564173" />
+      <entry key="W1" value="2281.589288765143" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.15937781934129E-5" />
-      <entry key="MS500" value="0.12627890098216113" />
-      <entry key="S2" value="0.7410763782543669" />
-      <entry key="S5" value="1.3725435360285732" />
-      <entry key="S10" value="1.9804646431150892" />
-      <entry key="S30" value="4.628233129893245" />
-      <entry key="S60" value="8.255281348198865" />
-      <entry key="M2" value="13.291664533715798" />
-      <entry key="M5" value="19.951052677931983" />
-      <entry key="M10" value="23.476939018511604" />
-      <entry key="M15" value="25.232537657071713" />
-      <entry key="M30" value="38.16015390395771" />
-      <entry key="H1" value="107.27100545244738" />
-      <entry key="H2" value="307.7775932644734" />
-      <entry key="H4" value="750.8832832906835" />
-      <entry key="D1" value="2719.370229249561" />
-      <entry key="W1" value="3706.365215031379" />
+      <entry key="MS100" value="7.387392509883614E-13" />
+      <entry key="MS500" value="0.0037471254661153464" />
+      <entry key="S2" value="0.24771038580343932" />
+      <entry key="S5" value="0.6306627435087037" />
+      <entry key="S10" value="1.0988433186621769" />
+      <entry key="S30" value="2.0893026818483054" />
+      <entry key="S60" value="3.4728182604115836" />
+      <entry key="M2" value="8.332905950788906" />
+      <entry key="M5" value="28.071259312395796" />
+      <entry key="M10" value="64.88932066147514" />
+      <entry key="M15" value="105.35985669915337" />
+      <entry key="M30" value="227.93390038222464" />
+      <entry key="H1" value="423.50999578709667" />
+      <entry key="H2" value="698.8490074399654" />
+      <entry key="H4" value="1161.5372908560203" />
+      <entry key="D1" value="3391.582026463311" />
+      <entry key="W1" value="4645.90702511386" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -160,7 +144,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Projects/seek-starter/starter/db/redis-starter/src/main/resources/lua",
+    "last_opened_file_path": "D:/Projects/seek-starter/starter/cloud/gateway-default-impl-starter/src/main/resources",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -174,16 +158,18 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources" />
+      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\java\seek\starter\starter\cloud\gateway\default\impl\starter" />
       <recent name="D:\Projects\seek-starter\starter\db\redis-starter\src\main\resources\lua" />
       <recent name="D:\Projects\seek-starter\starter\common\argument-check-common-starter\src\main\resources\META-INF" />
       <recent name="D:\Projects\seek-starter\starter\common\argument-check-common-starter\src\main\java\seek\starter\starter\common\argument\check\common\starter" />
-      <recent name="D:\Projects\seek-starter\starter\db\redis-aop-help-starter\src\main\resources\META-INF" />
-      <recent name="D:\Projects\seek-starter\starter\db\redis-aop-help-starter\src\main\java\seek\starter\starter\db\redis\aop\help" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources\META-INF" />
+      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources" />
+      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main" />
       <recent name="D:\Projects\seek-starter\starter\support" />
       <recent name="D:\Projects\seek-starter\starter\web\common-arguement-check-starter\src\main\resources\META-INF" />
-      <recent name="D:\Projects\seek-starter\.idea" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="seek.starter.starter.web.jwt.starter.config" />
