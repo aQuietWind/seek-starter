@@ -12,7 +12,7 @@ public class RequestContext {
     private String tokenId;
     private String requestPath;
     private String ipAddress;
-    private String role;
+    private String roleName;
     private String token;
     private int tokenVersion=-1;
     private boolean ableSkip=false;

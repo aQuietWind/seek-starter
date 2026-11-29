@@ -29,4 +29,12 @@ public class RedisHashTemplate {
     public void delete(RedisKeyData redisKeyData, Object id,Object ... columnName) {
         stringRedisTemplate.opsForHash().delete(redisKeyData.getRedisKey(id),columnName);
     }
+
+    public void setOneColumn(RedisKeyData redisKeyData, Object id,Object columnName,Object value) {
+        stringRedisTemplate.opsForHash().put(redisKeyData.getRedisKey(id),columnName,value);
+    }
+
+    public void setColumn(RedisKeyData redisKeyData, Object id,Map<String,Object> map) {
+        stringRedisTemplate.opsForHash().putAll(redisKeyData.getRedisKey(id),map);
+    }
 }

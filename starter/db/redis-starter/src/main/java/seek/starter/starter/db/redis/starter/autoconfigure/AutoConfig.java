@@ -14,6 +14,6 @@ public class AutoConfig {
     @Bean(PackageEnum.Full_Package_Prefix +"bean.definition")
     public static BeanDefinitionRegistryPostProcessor beanDefinitionRegistryPostProcessor() {
         return RegisterBeanUtil.quickRegistrarByClassName(RedisBitMapTemplate.class, RedisIdTemplate.class, RedisStreamTemplate.class
-                ,RedisTemplate.class,RedisHashTemplate.class);
+                ,RedisTemplate.class,RedisHashTemplate.class,RedisZsetTemplate.class);
     }
 }

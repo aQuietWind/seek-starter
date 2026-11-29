@@ -16,12 +16,17 @@ import seek.starter.starter.web.jwt.starter.enums.RedisSecretKeyStoreEnum;
 import seek.starter.starter.web.jwt.starter.util.SecretKeyUtil;
 
 import javax.crypto.SecretKey;
+import java.security.SecureRandom;
+import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Data
 public class SecretKeyStore {
-
+    // 字符集：大小写+数字，62+14+2+10=88个字符
+    private static final String CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=`~,.<>/?[]{}";
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private final ConcurrentHashMap<String, LimitStore<String>> stringKeyStores = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, ConcurrentHashMap<Integer, SecretKey>> secretKeyStores = new ConcurrentHashMap<>();
     private final PropertiesConfig propertiesConfig;
@@ -121,6 +126,26 @@ public class SecretKeyStore {
         int currentVersion=stringKeyStores.get(roleName).getCurrentVersion();
         //获取当前密钥
         return new SecretKeyData(map.get(currentVersion),currentVersion);
+    }
+
+    public void updateUseNow(String roleName) {
+        if ((Long) redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
+                ,roleName
+                ,RedisSecretKeyStoreEnum.Next_Update_Time)<=System.currentTimeMillis()
+        )redissonTemplate.lock(propertiesConfig.getTokenSecretKeyUpdate(),roleName,()->{
+            List<Object> oldMessage=redisHashTemplate.getColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName
+                    ,RedisSecretKeyStoreEnum.Current_Version,RedisSecretKeyStoreEnum.Current_Size);
+            Integer oldVersion=oldMessage==null?null:(Integer) oldMessage.get(0);
+            if (oldVersion==null){oldVersion=0;}
+            int newVersion=oldVersion+1;
+            String newSecretKey="";
+            StringBuilder builder=new StringBuilder();
+            for (int i = 0; i < propertiesConfig.getSecretKeySize(); i++) builder.append(CHARS.charAt(SECURE_RANDOM.nextInt(CHARS.length())));
+            newSecretKey=builder.toString();
+            redisHashTemplate.setOneColumn(propertiesConfig.getTokenSecretKeyStore(),roleName,newVersion,newSecretKey);
+            redisHashTemplate.setOneColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName,RedisSecretKeyStoreEnum.Current_Version,newVersion);
+
+        });
     }
 
     public void startSyncUseNow() {

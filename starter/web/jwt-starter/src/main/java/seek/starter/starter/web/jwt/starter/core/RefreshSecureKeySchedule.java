@@ -5,27 +5,28 @@ import org.springframework.scheduling.annotation.Scheduled;
 import seek.starter.starter.db.redis.starter.core.RedisTemplate;
 import seek.starter.starter.support.config.object.web.jwt.JWTRoleData;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
+import seek.starter.starter.web.jwt.starter.enums.RedisSecretKeyStoreEnum;
 
 import java.util.HashMap;
 
 public class RefreshSecureKeySchedule {
 
-    private final PropertiesConfig propertiesConfig;
-    private final RedisTemplate redisTemplate;
-    private final HashMap<String, JWTRoleData> jwtRoles;
+    private final SecretKeyStore secretKeyStore;
+
     @Autowired
-    public RefreshSecureKeySchedule(PropertiesConfig propertiesConfig, RedisTemplate redisTemplate) {
-        this.propertiesConfig=propertiesConfig;
-        this.redisTemplate=redisTemplate;
-        this.jwtRoles=new HashMap<>();
-        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) jwtRoles.putIfAbsent(jwtRoleData.getRoleName(), jwtRoleData);
+    public RefreshSecureKeySchedule(SecretKeyStore secretKeyStore) {
+        this.secretKeyStore = secretKeyStore;
     }
 
-    //每三小时检查一次
-    @Scheduled(fixedDelay = 180*60*1000)
-    public void refresh(){
-        jwtRoles.forEach((roleName,jwtRoleData)->{
+    //每三小时同步一次
+    @Scheduled(fixedDelay = RedisSecretKeyStoreEnum.SyncMillis)
+    public void sync(){
+        secretKeyStore.startSyncUseNow();
+    }
 
-        });
+    //每三小时同步一次
+    @Scheduled(fixedDelay = RedisSecretKeyStoreEnum.updateCheckMillis)
+    public void updateSecretKey(){
+        if ()
     }
 }

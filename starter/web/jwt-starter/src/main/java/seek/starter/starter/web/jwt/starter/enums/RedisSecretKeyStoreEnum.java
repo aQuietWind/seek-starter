@@ -11,4 +11,5 @@ public class RedisSecretKeyStoreEnum {
 
     public final static String Current_Size="currentSize";
     public final static String Current_Version="currentVersion";
+    public final static String Next_Update_Time="nextUpdateTime";
 }
