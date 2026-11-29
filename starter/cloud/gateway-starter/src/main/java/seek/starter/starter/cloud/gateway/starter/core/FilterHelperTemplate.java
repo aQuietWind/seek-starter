@@ -11,8 +11,9 @@ import reactor.core.publisher.Mono;
 
 @Slf4j
 public class FilterHelperTemplate {
+    private final static Gson gson = new Gson();
     //字节码化的Result
-    private final static byte[] errorBytes = new Gson().toJson(Result.error(ErrorCodeEnum.UNAUTHORIZED)).getBytes();
+    private final static byte[] errorBytes = gson.toJson(Result.error(ErrorCodeEnum.UNAUTHORIZED)).getBytes();
     //拒绝放行
     public Mono<Void> reject(ServerWebExchange exchange,String reason) {
         log.warn(reason);
@@ -28,14 +29,14 @@ public class FilterHelperTemplate {
     }
 
     //追加请求头
-    public ServerWebExchange addAndOverwriteHeader(ServerWebExchange exchange, String headerName,String headerValue){
+    public<T> ServerWebExchange addAndOverwriteHeader(ServerWebExchange exchange, String headerName,T headerValue){
         // 构造新请求，追加解析后的用户信息到请求头
         ServerHttpRequest newReq = exchange.getRequest().mutate()
                 .headers(headers -> {
                     // 清空客户端伪造的同名header
                     headers.remove(headerName);
                     // 新增，此时列表只有一条
-                    headers.add(headerName, headerValue);
+                    headers.add(headerName, gson.toJson(headerValue));
                 })
                 .build();
         //放入id

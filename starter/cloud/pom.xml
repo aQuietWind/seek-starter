@@ -26,6 +26,7 @@
         <module>nacos-starter</module>
         <module>sentinel-starter</module>
         <module>skywalking-starter</module>
+        <module>gateway-impl-starter</module>
     </modules>
 
 

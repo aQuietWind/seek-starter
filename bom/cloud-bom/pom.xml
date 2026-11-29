@@ -48,6 +48,11 @@
                 <artifactId>skywalking-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>${dependency.group.id}</groupId>
+                <artifactId>gateway-impl-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 </project>

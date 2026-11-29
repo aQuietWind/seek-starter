@@ -1,7 +1,6 @@
 package seek.starter.starter.web.jwt.starter.core;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import seek.starter.starter.db.redis.starter.core.RedisTemplate;
 import seek.starter.starter.support.config.object.web.jwt.JWTRoleData;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
@@ -9,13 +8,11 @@ import seek.starter.starter.support.config.object.common.common.object.exception
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
 import lombok.extern.slf4j.Slf4j;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
 import seek.starter.starter.web.jwt.starter.util.SecretKeyUtil;
 
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -60,13 +57,13 @@ public class JWTTemplate {
     }
 
 
-    public Long jwtCheckByList(String token,String headerSeparator,HashMap<String,String> jwtHeaders){
+    public Long jwtCheckByList(String token,String headerSeparator,HashMap<String,String> jwtSecretKeys){
         //分割token,并且赋值
         String[] body=token.split(headerSeparator,2);
         String headerSign=body[0];
         token=body[1];
         //查找对应的secretKey进行解析
-        if (jwtHeaders.containsKey(headerSign))return jwtCheck(token,jwtHeaders.get(headerSign));
+        if (jwtSecretKeys.containsKey(headerSign))return jwtCheck(token, jwtSecretKeys.get(headerSign));
         //啥也没查到就抛错
         throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
     }
