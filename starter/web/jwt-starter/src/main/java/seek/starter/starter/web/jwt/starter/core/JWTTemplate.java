@@ -12,6 +12,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import lombok.extern.slf4j.Slf4j;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
+import seek.starter.starter.web.jwt.starter.util.SecretKeyUtil;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
@@ -26,22 +27,17 @@ public class JWTTemplate {
     private final ConcurrentHashMap<String,SecretKey> secretKeys=new ConcurrentHashMap<>();
     private final PropertiesConfig propertiesConfig;
     private final RedisTemplate redisTemplate;
-    private final StringRedisTemplate stringRedisTemplate;
     @Autowired
     public JWTTemplate(PropertiesConfig propertiesConfig,RedisTemplate redisTemplate){
         this.propertiesConfig=propertiesConfig;
         this.redisTemplate=redisTemplate;
     }
     //获取密钥
-    private SecretKey getSecretKey(String roleName,Integer version,String secretKey){
-        String secretKey=stringRedisTemplate.opsForZSet().;
-        //根据字符串密钥来生成HS256形式的密钥
-        SecretKey key=secretKeys.get(secretKey);
-        if(key==null||key.getEncoded()==null) {
-            key = Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
-            secretKeys.put(secretKey+":"+version,key);
+    private SecretKey getSecretKey(String secretKey){
+        if (!secretKeys.containsKey(secretKey)) {
+            secretKeys.put(secretKey, SecretKeyUtil.createSecretKey(secretKey));
         }
-        return key;
+        return secretKeys.get(secretKey);
     }
     //生成令牌的方法
     public String obtainJwt(Object tokenId, JWTRoleData jwtRoleData){
@@ -63,10 +59,6 @@ public class JWTTemplate {
             return (Long) data.getPayload().get(IdName);       //返回载荷存储的userId
     }
 
-    //解析并获取令牌内容的方法
-    public Long jwtCheck(String token,String roleName){
-        return jwtCheck(token,roleName);
-    }
 
     public Long jwtCheckByList(String token,String headerSeparator,HashMap<String,String> jwtHeaders){
         //分割token,并且赋值

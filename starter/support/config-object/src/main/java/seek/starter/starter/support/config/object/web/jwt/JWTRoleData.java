@@ -11,5 +11,6 @@ public class JWTRoleData {
     private String roleName;
     private String headerSign;
     private String subject;
+    private String secretKey;
     private Long tokenDurationMillis;
 }

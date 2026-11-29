@@ -36,10 +36,10 @@ public class TokenTemplate {
 
     //获取token并且放在Cookie上一同返回
     public void putTokenCookieOnResponse(String token
-            , HttpServletResponse response, PropertiesConfig.JWTGlobalData jwtGlobalData, JWTRoleData jwtRoleData){
+            , HttpServletResponse response, JWTRoleData jwtRoleData){
         // 构建Servlet Cookie
-        Cookie cookie = new Cookie(jwtGlobalData.getRequestHeaderTokenName()
-                , jwtRoleData.getHeaderSign()+jwtGlobalData.getTokenHeaderSeparator()+token);
+        Cookie cookie = new Cookie(propertiesConfig.getJwtGlobalData().getRequestHeaderTokenName()
+                , jwtRoleData.getHeaderSign()+propertiesConfig.getJwtGlobalData().getTokenHeaderSeparator()+token);
         cookie.setHttpOnly(true);
         //生产环境改为true
         cookie.setSecure(false);
@@ -56,13 +56,13 @@ public class TokenTemplate {
 
     //统一进行token的获取与Redis存储
     //发放登录信息
-    public String getAndRecordToken(Long tokenId, HttpServletResponse response,String roleName){
+    public String getAndRecordToken(Long tokenId, HttpServletResponse response,JWTRoleData jwtRoleData){
         //获取token，并且放在请求头上
-        String token= createToken(tokenId);
+        String token= createToken(tokenId,jwtRoleData);
         // 构建Servlet Cookie
-        putTokenCookieOnResponse(token,response);
+        putTokenCookieOnResponse(token,response,jwtRoleData);
         //存储token于Redis
-        recordToken(tokenId,token,redisKey,maxStore);
+        recordToken(tokenId,token,propertiesConfig.getTokenStore(), String.valueOf(propertiesConfig.getJwtGlobalData().getMaxStore()));
         return token;
     }
 
