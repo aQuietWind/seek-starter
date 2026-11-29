@@ -1,5 +1,6 @@
 package seek.starter.starter.web.jwt.starter.config;
 
+import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,6 +9,7 @@ import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.web.jwt.JWTRoleData;
 import seek.starter.starter.web.jwt.starter.enums.PackageEnum;
 
+import java.util.HashMap;
 
 
 @ConfigurationProperties(PackageEnum.Full_Package_Prefix +"config")
@@ -20,8 +22,14 @@ public class PropertiesConfig {
     private RedisKeyData tokenStore=new RedisKeyData("jwt:token:store:",null);
     private RedisKeyData tokenSecretKeyStore =new RedisKeyData("jwt:secretKey:store:",null);
     private RedisKeyData tokenSecretKeyMessage =new RedisKeyData("jwt:secretKey:store:message:",null);
-    private Integer tokenSecretKeyStoreMax =10;
     private JWTRoleData[] jwtRoles;
+    private HashMap<String,String> roleNames=new HashMap<>();
+
+    @PostConstruct
+    public void init(){
+        for (JWTRoleData jwtRoleData:jwtRoles)roleNames.put(jwtRoleData.getHeaderSign(),jwtRoleData.getRoleName());
+
+    }
 
     @Data
     @AllArgsConstructor

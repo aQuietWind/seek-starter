@@ -23,53 +23,51 @@ public class JWTTemplate {
     public static final String IdName="tokenId";
     private final ConcurrentHashMap<String,SecretKey> secretKeys=new ConcurrentHashMap<>();
     private final PropertiesConfig propertiesConfig;
-    private final RedisTemplate redisTemplate;
+    private final SecretKeyStore secretKeyStore;
     @Autowired
-    public JWTTemplate(PropertiesConfig propertiesConfig,RedisTemplate redisTemplate){
+    public JWTTemplate(PropertiesConfig propertiesConfig,SecretKeyStore secretKeyStore){
         this.propertiesConfig=propertiesConfig;
-        this.redisTemplate=redisTemplate;
+        this.secretKeyStore=secretKeyStore;
     }
     //获取密钥
-    private SecretKey getSecretKey(String secretKey){
-        if (!secretKeys.containsKey(secretKey)) {
-            secretKeys.put(secretKey, SecretKeyUtil.createSecretKey(secretKey));
-        }
-        return secretKeys.get(secretKey);
+    private SecretKey getSecretKey(String roleName,int version){
+        return secretKeyStore.getSecretKeyByVersion(roleName,version);
     }
     //生成令牌的方法
     public String obtainJwt(Object tokenId, JWTRoleData jwtRoleData){
-        return Jwts.builder()                  //通过链式编程生成字符串令牌
+        SecretKeyStore.SecretKeyData keyData=secretKeyStore.getUseNow(jwtRoleData.getRoleName());
+        String originToken=Jwts.builder()                  //通过链式编程生成字符串令牌
                 .claims(Map.of(IdName,tokenId))                    //设置Payload载荷数据
                 .subject(jwtRoleData.getSubject())                  //设置主题，id，或者权限等等重要标识
                 .issuedAt(new Date())               //设置签发时间
                 .expiration(new Date(System.currentTimeMillis()+jwtRoleData.getTokenDurationMillis()))             //设置最终有效期
-                .signWith(getSecretKey(jwtRoleData.getSecretKey()))                      //设置该令牌密钥，自动识别HS256算法
+                .signWith(keyData.getSecretKey())                      //设置该令牌密钥，自动识别HS256算法
                 .compact();                         //根据上述设置生成一个令牌字符串
+        return originToken;
     }
 
     //解析并获取令牌内容的方法
-    public Long jwtCheck(String token,String secretKey){
-            Jws<Claims> data = Jwts.parser()           //开启解析器建立
-                    .verifyWith(getSecretKey(secretKey))                    //设置解析的密钥
-                    .build()                            //根据上述建立一个解析器
-                    .parseSignedClaims(token);          //通过解析器获取指定令牌的破解版
-            return (Long) data.getPayload().get(IdName);       //返回载荷存储的userId
+    public Long jwtCheck(String token,String roleName,int version){
+        //开启解析器建立
+        return (Long) Jwts.parser()
+                //设置解析的密钥
+                .verifyWith(getSecretKey(roleName,version))
+                //根据上述建立一个解析器
+                .build()
+                //通过解析器获取指定令牌的破解版
+                .parseSignedClaims(token)
+                .getPayload().get(IdName);       //返回载荷存储的id
     }
 
 
-    public Long jwtCheckByList(String token,String headerSeparator,HashMap<String,String> jwtSecretKeys){
+    public Long jwtCheckByList(String token){
         //分割token,并且赋值
-        String[] body=token.split(headerSeparator,2);
+        String[] body=token.split(propertiesConfig.getJwtGlobalData().getTokenHeaderSeparator(),3);
         String headerSign=body[0];
-        token=body[1];
+        int version=Integer.getInteger(body[1]);
+        token=body[2];
         //查找对应的secretKey进行解析
-        if (jwtSecretKeys.containsKey(headerSign))return jwtCheck(token, jwtSecretKeys.get(headerSign));
-        //啥也没查到就抛错
-        throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
-    }
-
-    public Long jwtCheckByList(String token, PropertiesConfig.JWTGlobalData jwtGlobalData, HashMap<String,String> jwtHeaders){
-        return jwtCheckByList(token,jwtGlobalData.getTokenHeaderSeparator(),jwtHeaders);
+        return jwtCheck(token, propertiesConfig.getRoleNames().get(headerSign),version);
     }
 
 
