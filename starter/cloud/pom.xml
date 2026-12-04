@@ -6,7 +6,7 @@
     <parent>
         <groupId>seek.starter.starter</groupId>
         <artifactId>starter</artifactId>
-        <version>3.1.1-SNAPSHOT</version>
+        <version>3.1.2-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -27,6 +27,7 @@
         <module>sentinel-starter</module>
         <module>skywalking-starter</module>
         <module>gateway-impl-starter</module>
+        <module>cloud-web-starter</module>
     </modules>
 
 

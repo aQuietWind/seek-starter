@@ -18,7 +18,6 @@ import java.util.HashMap;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PropertiesConfig {
-
     private JWTGlobalData jwtGlobalData=new JWTGlobalData();
     private RedisKeyData tokenStore=new RedisKeyData("jwt:token:store:",null);
     private RedisKeyData tokenSecretKeyStore =new RedisKeyData("jwt:secretKey:store:",null);
@@ -29,13 +28,14 @@ public class PropertiesConfig {
     private HashMap<String,String> roleNames=new HashMap<>();
     private HashMap<String,JWTRoleData> jwtRolesMap=new HashMap<>();
     //七天保存期
-    private Long tokenExpireMillis= RedisSecretKeyStoreEnum.updateCooldownMillis;
+    private Long tokenExpireMillis= RedisSecretKeyStoreEnum.UpdateCooldownMillis;
 
     @PostConstruct
     public void init(){
         for (JWTRoleData jwtRoleData:jwtRoles){
             roleNames.put(jwtRoleData.getHeaderSign(),jwtRoleData.getRoleName());
             jwtRolesMap.put(jwtRoleData.getRoleName(),jwtRoleData);
+            System.err.println(jwtRoleData);
         }
     }
 

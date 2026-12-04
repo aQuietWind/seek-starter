@@ -1,23 +1,18 @@
-package seek.starter.starter.web.jwt.starter.core;
+package seek.starter.starter.web.jwt.starter.support;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import seek.starter.starter.db.redis.starter.core.RedisTemplate;
 import seek.starter.starter.support.config.object.web.jwt.JWTRoleData;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
-import seek.starter.starter.web.jwt.starter.util.SecretKeyUtil;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

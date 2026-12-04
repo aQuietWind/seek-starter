@@ -10,6 +10,7 @@
         <module name="rabbitmq-error-system-starter" />
         <module name="spring-ai-starter" />
         <module name="gateway-starter" />
+        <module name="password-desensitization-starter" />
         <module name="redis-plus-starter" />
         <module name="spring-web-starter" />
         <module name="jwt-starter" />
@@ -27,6 +28,7 @@
         <module name="redis-starter" />
         <module name="rabbitmq-starter" />
         <module name="redis-redisson-starter" />
+        <module name="cloud-web-starter" />
         <module name="common-util" />
         <module name="seek-bom" />
         <module name="argument-check-aop-starter" />
@@ -63,6 +65,7 @@
       <module name="argument-check-web-starter" options="-parameters" />
       <module name="bean-register-util22" options="-parameters" />
       <module name="caffeine-starter" options="-parameters" />
+      <module name="cloud-web-starter" options="-parameters" />
       <module name="common-util" options="-parameters" />
       <module name="config-object" options="-parameters" />
       <module name="elasticsearch-starter" options="-parameters" />
@@ -78,6 +81,7 @@
       <module name="mongodb-starter" options="-parameters" />
       <module name="mybatis-plus-starter" options="-parameters" />
       <module name="nacos-starter" options="-parameters" />
+      <module name="password-desensitization-starter" options="-parameters" />
       <module name="rabbitmq-error-system-starter" options="-parameters" />
       <module name="rabbitmq-starter" options="-parameters" />
       <module name="redis-aop-help-starter" options="-parameters" />

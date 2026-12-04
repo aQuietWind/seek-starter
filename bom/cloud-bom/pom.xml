@@ -6,7 +6,7 @@
     <parent>
         <groupId>seek.starter.bom</groupId>
         <artifactId>bom</artifactId>
-        <version>3.1.1-SNAPSHOT</version>
+        <version>3.1.2-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -51,6 +51,11 @@
             <dependency>
                 <groupId>${dependency.group.id}</groupId>
                 <artifactId>gateway-impl-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${dependency.group.id}</groupId>
+                <artifactId>cloud-web-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

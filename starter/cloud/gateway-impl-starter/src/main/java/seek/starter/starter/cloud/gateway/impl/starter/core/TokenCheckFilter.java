@@ -9,9 +9,7 @@ import reactor.core.publisher.Mono;
 import seek.starter.starter.cloud.gateway.impl.starter.enums.OrderEnum;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
-import seek.starter.starter.web.jwt.starter.core.JWTTemplate;
-
-import java.util.List;
+import seek.starter.starter.web.jwt.starter.support.JWTTemplate;
 
 @Order(OrderEnum.ORDER_STATUS_TOKEN)
 public class TokenCheckFilter implements GatewayFilter {

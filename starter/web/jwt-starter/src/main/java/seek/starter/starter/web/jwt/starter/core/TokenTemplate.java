@@ -2,8 +2,6 @@ package seek.starter.starter.web.jwt.starter.core;
 
 
 import seek.starter.starter.db.redis.starter.core.RedisZsetTemplate;
-import seek.starter.starter.support.config.object.web.jwt.JWTRoleData;
-import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.starter.starter.db.redis.starter.util.RedisScriptUtil;
@@ -13,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
-import seek.starter.starter.web.jwt.starter.enums.RedisSecretKeyStoreEnum;
+import seek.starter.starter.web.jwt.starter.support.JWTTemplate;
 
 import java.util.List;
 
