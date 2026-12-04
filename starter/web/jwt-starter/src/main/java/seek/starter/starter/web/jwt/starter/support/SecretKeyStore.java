@@ -49,8 +49,12 @@ public class SecretKeyStore {
             secretKeyStores.put(jwtRoleData.getRoleName(), new ConcurrentHashMap<Integer, SecretKey>());
             //循环添加Map
             for (Container<String> container : stringKeyStores.get(jwtRoleData.getRoleName()).getContainers()) {
+                if (container==null)continue;
+                System.err.println(container);
+                System.err.println(2332323);
                 secretKeyStores.get(jwtRoleData.getRoleName()).put(container.getVersion(), SecretKeyUtil.createSecretKey(container.getData()));
             }
+            System.err.println("323132142342434324");
             System.err.println(stringKeyStores.get(jwtRoleData.getRoleName()));
             System.err.println(secretKeyStores.get(jwtRoleData.getRoleName()));
         }
@@ -87,8 +91,9 @@ public class SecretKeyStore {
 
     //同步目前使用的密钥
     private void syncUseNow(String roleName) {
-        int newCurrentVersion=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
+        Integer newCurrentVersion=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
                 ,roleName,RedisSecretKeyStoreEnum.Current_Version);
+        if (newCurrentVersion==null) throw new BizException(ErrorCodeEnum.DATA_IS_EMPTY,"未初始化数据");
         //判断是否符合密钥更新条件
         if (stringKeyStores.get(roleName).getCurrentVersion()>=newCurrentVersion)return ;
         else{
@@ -159,19 +164,24 @@ public class SecretKeyStore {
                 for (int i = 0; i < propertiesConfig.getSecretKeySize(); i++) builder.append(CHARS.charAt(SECURE_RANDOM.nextInt(CHARS.length())));
                 //获取新密钥
                 String newSecretKey=builder.toString();
+                System.err.println(newSecretKey);
+                System.err.println(111);
                 //设置新密钥
                 redisHashTemplate.setOneColumn(propertiesConfig.getTokenSecretKeyStore(),roleName,newVersion,newSecretKey);
+                System.err.println(111);
                 //设置信息
                 redisHashTemplate.setColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName,Map.of(
                         RedisSecretKeyStoreEnum.Current_Version,newVersion,
                         RedisSecretKeyStoreEnum.Current_Size,newSize,
                         RedisSecretKeyStoreEnum.Next_Update_Time,String.valueOf(System.currentTimeMillis()+RedisSecretKeyStoreEnum.UpdateCooldownMillis)
                 ));
+                System.err.println(111);
                 //删除密钥
                 if (tooBig)redisHashTemplate.deleteColumn(propertiesConfig.getTokenStore(),roleName
                         ,newVersion-RedisSecretKeyStoreEnum.StoreMax
                         ,newVersion-RedisSecretKeyStoreEnum.StoreMax-1
                         ,newVersion-RedisSecretKeyStoreEnum.StoreMax-2);
+                System.err.println(111);
             });
         }
     }

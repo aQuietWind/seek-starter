@@ -26,12 +26,21 @@ public class RedisHashTemplate {
         return stringRedisTemplate.opsForHash().entries(redisKeyData.getRedisKey(id));
     }
 
+    public void deleteColumn(RedisKeyData redisKeyData, Object id,String ... columnName) {
+        stringRedisTemplate.opsForHash().delete(redisKeyData.getRedisKey(id),(Object[]) columnName);
+    }
     public void deleteColumn(RedisKeyData redisKeyData, Object id,Object ... columnName) {
+        for (int i = 0; i < columnName.length; i++) {
+            columnName[i] = columnName[i].toString();
+        }
         stringRedisTemplate.opsForHash().delete(redisKeyData.getRedisKey(id),columnName);
     }
 
-    public void setOneColumn(RedisKeyData redisKeyData, Object id,Object columnName,Object value) {
+    public void setOneColumn(RedisKeyData redisKeyData, Object id,String columnName,Object value) {
         stringRedisTemplate.opsForHash().put(redisKeyData.getRedisKey(id),columnName,value);
+    }
+    public void setOneColumn(RedisKeyData redisKeyData, Object id,Object columnName,Object value) {
+        setOneColumn(redisKeyData,id,columnName.toString(),value);
     }
 
     public void setColumn(RedisKeyData redisKeyData, Object id,Map<String,Object> map) {

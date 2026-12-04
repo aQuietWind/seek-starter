@@ -13,6 +13,7 @@ public class RefreshSecureKeySchedule {
     @Autowired
     public RefreshSecureKeySchedule(SecretKeyStore secretKeyStore) {
         this.secretKeyStore = secretKeyStore;
+        System.err.println("start");
     }
 
     //每三小时同步一次
@@ -22,7 +23,7 @@ public class RefreshSecureKeySchedule {
         secretKeyStore.startSyncUseNow();
     }
 
-    //每三小时同步一次
+    //每7天同步一次
     @Scheduled(fixedDelay = RedisSecretKeyStoreEnum.UpdateCheckMillis)
     public void updateSecretKey(){
         System.err.println("updateSecretKey");
