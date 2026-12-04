@@ -19,6 +19,9 @@ public class RedisIdTemplate {
     public long IdGenerateByIncrease(RedisKeyData key) {
         return redisTemplate.increase(key,null,1);
     }
+    public long IdGenerateByIncrease(RedisKeyData key,Object id) {
+        return redisTemplate.increase(key,id,1);
+    }
 }
 
 

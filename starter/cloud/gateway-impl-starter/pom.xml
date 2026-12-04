@@ -30,5 +30,9 @@
             <groupId>seek.starter.starter.web</groupId>
             <artifactId>jwt-starter</artifactId>
         </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.common</groupId>
+            <artifactId>caffeine-starter</artifactId>
+        </dependency>
     </dependencies>
 </project>

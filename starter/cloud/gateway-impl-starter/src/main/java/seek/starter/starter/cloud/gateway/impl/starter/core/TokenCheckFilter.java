@@ -28,7 +28,7 @@ public class TokenCheckFilter implements GatewayFilter {
         if (requestContext.isAbleSkip())return chain.filter(exchange);
         //检查token
         JWTTemplate.TokenResult tokenResult=tokenTemplate.checkToken(requestContext.getToken());
-        requestContext.setTokenId(tokenResult.getTokenId());
+        requestContext.setTokenId(String.valueOf(tokenResult.getTokenId()));
         requestContext.setRoleName(tokenResult.getRoleName());
         requestContext.setTokenVersion(tokenResult.getVersion());
         return chain.filter(exchange);
