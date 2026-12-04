@@ -43,7 +43,7 @@ public class RedisHashTemplate {
         setOneColumn(redisKeyData,id,columnName.toString(),value);
     }
 
-    public void setColumn(RedisKeyData redisKeyData, Object id,Map<String,Object> map) {
+    public void setColumn(RedisKeyData redisKeyData, Object id,Map<String,String> map) {
         stringRedisTemplate.opsForHash().putAll(redisKeyData.getRedisKey(id),map);
     }
 }
