@@ -20,6 +20,6 @@ public class PropertiesConfig {
     public static class RedisConnection {
         private String host="localhost";
         private String port="6379";
-        private String password="123456";
+        private String password="";
     }
 }
