@@ -80,7 +80,6 @@ public class JWTTemplate {
         token=body[2];
         //查找对应的secretKey进行解析
         Long tokenId= jwtCheck(token,roleName,version);
-        System.err.println(11111111);
         //返回完整结果
         return new TokenResult(tokenId,roleName,version);
     }

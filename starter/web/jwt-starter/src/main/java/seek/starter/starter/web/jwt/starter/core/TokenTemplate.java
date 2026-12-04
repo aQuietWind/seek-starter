@@ -71,20 +71,15 @@ public class TokenTemplate {
 
     //检查token
     public JWTTemplate.TokenResult checkToken(String token){
-        System.err.println(11111);
         if (token==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
         JWTTemplate.TokenResult result=jwtTemplate.jwtCheckByList(token);
-        System.err.println(11111);
         if (result==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
-        System.err.println(11111);
         //检验redis是否存在该token
         if(redisZsetTemplate.getByScore(propertiesConfig.getTokenStore(),
                 result.getRoleName()+":"+result.getTokenId()
                 ,token) ==null){
-            System.err.println(11111);
             throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
         }
-        System.err.println(11111);
         return result;
     }
 

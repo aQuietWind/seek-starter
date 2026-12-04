@@ -52,8 +52,6 @@ public class SecretKeyStore {
                 if (container==null)continue;
                 secretKeyStores.get(jwtRoleData.getRoleName()).put(container.getVersion(), SecretKeyUtil.createSecretKey(container.getData()));
             }
-            System.err.println(stringKeyStores.get(jwtRoleData.getRoleName()));
-            System.err.println(secretKeyStores.get(jwtRoleData.getRoleName()));
         }
     }
 
@@ -88,8 +86,8 @@ public class SecretKeyStore {
 
     //同步目前使用的密钥
     private void syncUseNow(String roleName) {
-        String stringNewCurrentVersion=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
-                ,roleName,RedisSecretKeyStoreEnum.Current_Version);
+        //获取当前新版本号
+        String stringNewCurrentVersion=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName,RedisSecretKeyStoreEnum.Current_Version);
         Integer newCurrentVersion=stringNewCurrentVersion==null?null:Integer.parseInt(stringNewCurrentVersion);
         if (newCurrentVersion==null) throw new BizException(ErrorCodeEnum.DATA_IS_EMPTY,"未初始化数据");
         //判断是否符合密钥更新条件
@@ -141,6 +139,7 @@ public class SecretKeyStore {
                 ,RedisSecretKeyStoreEnum.Next_Update_Time);
         if (nextUpdateStamp==null||Long.parseLong(nextUpdateStamp)<=System.currentTimeMillis()) {
             redissonTemplate.lock(propertiesConfig.getTokenSecretKeyUpdate(),roleName,()->{
+                //开始添加新密钥
                 //获取旧数据
                 List<Object> oldMessage=redisHashTemplate.getColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName
                         ,RedisSecretKeyStoreEnum.Current_Version,RedisSecretKeyStoreEnum.Current_Size);

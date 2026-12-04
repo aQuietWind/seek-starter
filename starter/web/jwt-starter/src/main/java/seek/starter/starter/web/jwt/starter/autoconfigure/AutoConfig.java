@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import seek.starter.starter.support.register.bean.util.util.RegisterBeanUtil;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
 import seek.starter.starter.web.jwt.starter.support.JWTTemplate;
-import seek.starter.starter.web.jwt.starter.core.RefreshSecureKeySchedule;
+import seek.starter.starter.web.jwt.starter.support.RefreshSecureKeySchedule;
 import seek.starter.starter.web.jwt.starter.support.SecretKeyStore;
 import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import org.springframework.context.annotation.Bean;

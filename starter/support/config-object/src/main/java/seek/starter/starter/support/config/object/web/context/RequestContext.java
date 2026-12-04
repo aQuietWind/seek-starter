@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RequestContext {
     private String traceId;
-    private String tokenId;
+    private Long tokenId;
     private String requestPath;
     private String ipAddress;
     private String roleName;
