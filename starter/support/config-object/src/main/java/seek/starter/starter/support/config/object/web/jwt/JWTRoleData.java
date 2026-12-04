@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class JWTRoleData {
     private String roleName;
-    private String headerSign;
     private String subject;
     private Long tokenDurationMillis;
 }

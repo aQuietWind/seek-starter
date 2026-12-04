@@ -50,7 +50,6 @@ public class SecretKeyStore {
             //循环添加Map
             for (Container<String> container : stringKeyStores.get(jwtRoleData.getRoleName()).getContainers()) {
                 if (container==null)continue;
-                System.err.println(container);
                 secretKeyStores.get(jwtRoleData.getRoleName()).put(container.getVersion(), SecretKeyUtil.createSecretKey(container.getData()));
             }
             System.err.println(stringKeyStores.get(jwtRoleData.getRoleName()));
@@ -108,8 +107,6 @@ public class SecretKeyStore {
                 secretKeyStores.get(roleName).remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-1);
                 secretKeyStores.get(roleName).remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-2);
             }
-            System.err.println(stringKeyStores.get(roleName));
-            System.err.println(secretKeyStores.get(roleName));
         }
     }
 

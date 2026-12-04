@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
 
 import javax.crypto.SecretKey;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -56,30 +57,32 @@ public class JWTTemplate {
     //解析并获取令牌内容的方法
     public Long jwtCheck(String token,String roleName,int version){
         //开启解析器建立
-        return (Long) Jwts.parser()
+        return Long.parseLong(Jwts.parser()
                 //设置解析的密钥
                 .verifyWith(getSecretKey(roleName,version))
                 //根据上述建立一个解析器
                 .build()
                 //通过解析器获取指定令牌的破解版
                 .parseSignedClaims(token)
-                .getPayload().get(IdName);       //返回载荷存储的id
+                .getPayload().get(IdName).toString());       //返回载荷存储的id
     }
 
 
     public TokenResult jwtCheckByList(String token){
         //分割token,并且赋值
         String[] body=token.split(propertiesConfig.getJwtGlobalData().getTokenHeaderSeparator(),3);
+        if (body.length<3) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
         //头标
-        String headerSign=body[0];
+        String roleName=body[0];
         //版本号
-        int version=Integer.getInteger(body[1]);
+        int version=Integer.parseInt(body[1]);
         //原先的token
         token=body[2];
         //查找对应的secretKey进行解析
-        Long tokenId= jwtCheck(token, propertiesConfig.getRoleNames().get(headerSign),version);
+        Long tokenId= jwtCheck(token,roleName,version);
+        System.err.println(11111111);
         //返回完整结果
-        return new TokenResult(tokenId,headerSign,version);
+        return new TokenResult(tokenId,roleName,version);
     }
 
     @Data

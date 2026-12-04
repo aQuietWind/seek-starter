@@ -54,7 +54,7 @@ public class TokenTemplate {
     private void recordToken(String roleName,Long tokenId,String token){
         redisTemplate.doScript(tokenAddScript         //执行脚本
                 , List.of(propertiesConfig.getTokenStore().getRedisKey(roleName+":"+tokenId))       //KEYS参数
-                ,propertiesConfig.getJwtGlobalData().getMaxStore(),token, ""+ System.currentTimeMillis());     //ARGV参数
+                ,""+propertiesConfig.getJwtGlobalData().getMaxStore(),token, ""+ System.currentTimeMillis());     //ARGV参数
     }
 
     //统一进行token的获取与Redis存储
@@ -71,13 +71,20 @@ public class TokenTemplate {
 
     //检查token
     public JWTTemplate.TokenResult checkToken(String token){
+        System.err.println(11111);
         if (token==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
         JWTTemplate.TokenResult result=jwtTemplate.jwtCheckByList(token);
+        System.err.println(11111);
         if (result==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+        System.err.println(11111);
         //检验redis是否存在该token
         if(redisZsetTemplate.getByScore(propertiesConfig.getTokenStore(),
                 result.getRoleName()+":"+result.getTokenId()
-                ,token) ==null)throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+                ,token) ==null){
+            System.err.println(11111);
+            throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+        }
+        System.err.println(11111);
         return result;
     }
 

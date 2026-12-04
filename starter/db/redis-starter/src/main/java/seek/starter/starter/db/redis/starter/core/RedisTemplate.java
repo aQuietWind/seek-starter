@@ -72,10 +72,11 @@ public class RedisTemplate {
         return stringRedisTemplate.opsForZSet().score(key.getRedisKey(id), value)!=null;
     }
 
-    public<T> Object doScript(DefaultRedisScript<T> defaultRedisScript,List<String> keys,Object ... args){
+    public<T> Object doScript(DefaultRedisScript<T> defaultRedisScript,List<String> keys,String ... args){
+        System.err.println("????");
         return stringRedisTemplate.execute(defaultRedisScript         //执行脚本
                 , keys       //KEYS参数
-                , args);     //ARGV参数
+                , (Object[]) args);     //ARGV参数
     }
 
 

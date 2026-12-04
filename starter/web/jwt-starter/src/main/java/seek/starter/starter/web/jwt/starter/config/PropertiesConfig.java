@@ -25,7 +25,6 @@ public class PropertiesConfig {
     private RedisKeyData tokenSecretKeyUpdate =new RedisKeyData("jwt:secretKey:store:update:",null);
     private Integer secretKeySize=40;
     private JWTRoleData[] jwtRoles;
-    private HashMap<String,String> roleNames=new HashMap<>();
     private HashMap<String,JWTRoleData> jwtRolesMap=new HashMap<>();
     //七天保存期
     private Long tokenExpireMillis= RedisSecretKeyStoreEnum.UpdateCooldownMillis;
@@ -33,7 +32,6 @@ public class PropertiesConfig {
     @PostConstruct
     public void init(){
         for (JWTRoleData jwtRoleData:jwtRoles){
-            roleNames.put(jwtRoleData.getHeaderSign(),jwtRoleData.getRoleName());
             jwtRolesMap.put(jwtRoleData.getRoleName(),jwtRoleData);
             System.err.println(jwtRoleData);
         }

@@ -20,12 +20,10 @@ seek:
               secretKeySize: 40
               jwt-roles:
                 - roleName: user
-                  headerSign: 1
                   subject: user-subject
                   # 7天有效期
                   token-duration-millis: 604800000
                 - roleName: admin
-                  headerSign: 2
                   subject: admin-subject
                   # 7天有效期
                   token-duration-millis: 604800000
