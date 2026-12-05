@@ -32,12 +32,14 @@ public class PropertiesConfig {
             ,new CaffeineData(10000,300));
 
 
+
     public boolean checkAllowPath(String path){
         return allowPath.contains(path);
     }
     public boolean checkRejectPath(String path){
         return rejectPath.contains(path);
     }
+
 
     @Data
     @AllArgsConstructor

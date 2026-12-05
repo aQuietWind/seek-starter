@@ -13,6 +13,6 @@ public class AutoConfig {
     @Bean(PackageEnum.Full_Package_Prefix +"bean.definition")
     public static BeanDefinitionRegistryPostProcessor beanDefinitionRegistryPostProcessor() {
         return RegisterBeanUtil.quickRegistrarByClassName(ContextPutFilter.class, InitContextFilter.class, PathCheckFilter.class
-                , RequestCountFilter.class, ServerOpenCheckFilter.class, TokenCheckFilter.class);
+                , RequestCountFilter.class, TokenCheckFilter.class);
     }
 }
