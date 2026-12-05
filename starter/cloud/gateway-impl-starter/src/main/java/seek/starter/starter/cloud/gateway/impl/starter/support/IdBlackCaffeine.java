@@ -10,7 +10,7 @@ import seek.starter.starter.db.redis.starter.core.RedisTemplate;
 public class IdBlackCaffeine extends JvmCaffeineParent<String,Long> {
     @Autowired
     public IdBlackCaffeine(RedisTemplate redisTemplate, PropertiesConfig propertiesConfig) {
-        super(redisTemplate,Long.class, propertiesConfig.getIdBlack().getBlackCaffeineRedisKeyData()
+        super(redisTemplate,Long.class, propertiesConfig.getIdBlack().getBlackCaffeineRedisKey()
                 , propertiesConfig.getIdBlack().getCaffeineSetting());
     }
 }

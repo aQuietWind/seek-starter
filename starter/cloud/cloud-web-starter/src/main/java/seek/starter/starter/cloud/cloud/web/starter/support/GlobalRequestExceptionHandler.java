@@ -1,4 +1,4 @@
-package seek.starter.starter.web.web.starter.support;
+package seek.starter.starter.cloud.cloud.web.starter.support;
 
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;

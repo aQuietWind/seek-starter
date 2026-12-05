@@ -1,7 +1,6 @@
 package seek.starter.starter.cloud.gateway.impl.starter.core;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
@@ -62,7 +61,7 @@ public class RequestCountFilter implements GlobalFilter {
         //检查caffeine和redis中是否存在黑名单
         if (jvmCaffeine.getOnlyRedis(key)!=null)return false;
         //自增来访次数并检查
-        long count=redisIdTemplate.IdGenerateByIncrease(blackData.getRequestCountRedisKeyData(),key);
+        long count=redisIdTemplate.IdGenerateByIncrease(blackData.getRequestCountRedisKey(),key);
         if (count>= blackData.getBlackCountEveryMinute()){
             //封禁并且设置有效期
             jvmCaffeine.loadRedisAndJvmCaffeine(key,TimeUtil.getPlusHoursStampByNow(blackData.getBlackHours()));
@@ -70,7 +69,7 @@ public class RequestCountFilter implements GlobalFilter {
             return false;
         }
         //第一次来访设置1分钟有效期
-        if (count==1)redisTemplate.expire(blackData.getRequestCountRedisKeyData(),key);
+        if (count==1)redisTemplate.expire(blackData.getRequestCountRedisKey(),key);
         //同意放行
         return true;
     }

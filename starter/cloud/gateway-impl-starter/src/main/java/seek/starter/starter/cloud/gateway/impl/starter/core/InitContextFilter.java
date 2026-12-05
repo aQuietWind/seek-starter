@@ -1,18 +1,15 @@
 package seek.starter.starter.cloud.gateway.impl.starter.core;
 
-import org.apache.skywalking.apm.toolkit.trace.TraceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpCookie;
 import org.springframework.http.server.reactive.ServerHttpRequest;
-import org.springframework.util.MultiValueMap;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 import seek.starter.starter.cloud.gateway.impl.starter.config.PropertiesConfig;
 import seek.starter.starter.cloud.gateway.impl.starter.enums.OrderEnum;
-import seek.starter.starter.cloud.gateway.starter.core.FilterHelperTemplate;
 import seek.starter.starter.db.redis.starter.core.RedisIdTemplate;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
@@ -38,7 +35,7 @@ public class InitContextFilter implements GlobalFilter {
         //初始化上下文
         List<HttpCookie> cookieList=request.getCookies().get(propertiesConfig.getRequestHeaderTokenName());
         RequestContextStore.set(new RequestContext(
-                ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceId())
+                ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceIdRedisKey())
                 ,request.getURI().getPath()
                 ,Objects.requireNonNull(request.getRemoteAddress()).getAddress().getHostAddress()
                 ,cookieList==null?null:cookieList.getFirst().getValue()));

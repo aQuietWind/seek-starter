@@ -1,4 +1,4 @@
-package seek.starter.starter.web.web.starter.util;
+package seek.starter.starter.cloud.cloud.web.starter.util;
 
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;

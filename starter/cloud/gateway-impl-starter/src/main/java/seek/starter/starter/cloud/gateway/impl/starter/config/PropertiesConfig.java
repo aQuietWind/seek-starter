@@ -21,6 +21,7 @@ public class PropertiesConfig {
     private String requestHeaderRequestContextName="request-context";
     private HashSet<String> allowPath=new HashSet<>();
     private HashSet<String> rejectPath=new HashSet<>();
+    private RedisKeyData traceIdRedisKey =new RedisKeyData("gateway:traceId:",null);
     private BlackData ipBlack=new BlackData(3,80,
             new RedisKeyData("gateway:black:ip:caffeine:",null)
             ,new RedisKeyData("gateway:black:ip:count:",null)
@@ -30,7 +31,6 @@ public class PropertiesConfig {
             ,new RedisKeyData("gateway:black:id:caffeine:",null)
             ,new RedisKeyData("gateway:black:id:count:",null)
             ,new CaffeineData(10000,300));
-    private RedisKeyData traceId=new RedisKeyData("gateway:traceId:",null);
 
 
     public boolean checkAllowPath(String path){
@@ -40,29 +40,29 @@ public class PropertiesConfig {
         return rejectPath.contains(path);
     }
 
-
     @Data
     @AllArgsConstructor
     public static class BlackData{
         private int blackHours;
         private int blackMillis=blackHours*(60*60*1000);
         private int blackCountEveryMinute;
-        private RedisKeyData blackCaffeineRedisKeyData;
-        private RedisKeyData requestCountRedisKeyData;
+        private RedisKeyData blackCaffeineRedisKey;
+        private RedisKeyData requestCountRedisKey;
         private CaffeineData caffeineSetting;
 
-        public BlackData(int blackHours,int blackCountEveryMinute,RedisKeyData blackCaffeineRedisKeyData
-                ,RedisKeyData requestCountRedisKeyData,CaffeineData caffeineSetting){
+        public BlackData(int blackHours, int blackCountEveryMinute, RedisKeyData blackCaffeineRedisKey
+                , RedisKeyData requestCountRedisKey, CaffeineData caffeineSetting){
             this.blackHours = blackHours;
             this.blackCountEveryMinute = blackCountEveryMinute;
-            this.blackCaffeineRedisKeyData=blackCaffeineRedisKeyData;
-            this.requestCountRedisKeyData=requestCountRedisKeyData;
+            this.blackCaffeineRedisKey = blackCaffeineRedisKey;
+            this.requestCountRedisKey = requestCountRedisKey;
             this.caffeineSetting=caffeineSetting;
         }
         @PostConstruct
         public void init(){
-            blackCaffeineRedisKeyData.setDurationMillis((long) blackMillis);
-            requestCountRedisKeyData.setDurationMillis(1000*60L);
+            System.err.println("black Data init");
+            blackCaffeineRedisKey.setDurationMillis((long) blackMillis);
+            requestCountRedisKey.setDurationMillis(1000*60L);
             blackMillis=blackHours*(60*60*1000);
         }
     }
