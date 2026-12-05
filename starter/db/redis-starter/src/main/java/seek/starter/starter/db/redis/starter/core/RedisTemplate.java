@@ -73,7 +73,6 @@ public class RedisTemplate {
     }
 
     public<T> Object doScript(DefaultRedisScript<T> defaultRedisScript,List<String> keys,String ... args){
-        System.err.println("????");
         return stringRedisTemplate.execute(defaultRedisScript         //执行脚本
                 , keys       //KEYS参数
                 , (Object[]) args);     //ARGV参数

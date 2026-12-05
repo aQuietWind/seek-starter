@@ -47,7 +47,8 @@ public class LimitStore <T>{
     }
 
     public T getByVersion(int version){
-        if (containers[getIndex(version)].getVersion()==version)return containers[getIndex(version)].getData();
+        Container<T> container=containers[getIndex(version)];
+        if (container!=null&&container.getVersion()==version)return container.getData();
         return null;
     }
 

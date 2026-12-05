@@ -4,6 +4,7 @@ package seek.starter.starter.cloud.gateway.impl.starter.core;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
+import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
@@ -14,7 +15,7 @@ import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 
 @Order(OrderEnum.ORDER_STATUS_PATH)
-public class PathCheckFilter implements GatewayFilter {
+public class PathCheckFilter implements GlobalFilter {
     private final PropertiesConfig propertiesConfig;
     private final FilterHelperTemplate filterHelperTemplate;
     @Autowired

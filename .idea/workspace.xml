@@ -5,33 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/config/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/config/PropertiesConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/autoconfigure/AutoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/autoconfigure/AutoConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/ContextPutFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/ContextPutFilter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/InitContextFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/InitContextFilter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/application-example.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/lua/token_add.lua" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/lua/token_clear.lua" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/autoconfigure/AutoConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/config/PropertiesConfig$JWTGlobalData.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/config/PropertiesConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/core/RefreshSecureKeySchedule.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/core/TokenTemplate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/enums/PackageEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/enums/RedisSecretKeyStoreEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/JWTTemplate$TokenResult.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/JWTTemplate.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/RefreshSecureKeySchedule.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/SecretKeyStore$SecretKeyData.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/SecretKeyStore.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/util/SecretKeyUtil.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/jwt-starter-3.1.2-SNAPSHOT.jar" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/PathCheckFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/PathCheckFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/RequestCountFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/RequestCountFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/TokenCheckFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/TokenCheckFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/HeaderOriginParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/HeaderOriginParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/SentinelBlockHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/SentinelBlockHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/UrlSummary.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/java/seek/starter/starter/cloud/sentinel/starter/support/UrlSummary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/common/common-util/src/main/java/seek/starter/starter/common/common/starter/core/LimitStore.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/common-util/src/main/java/seek/starter/starter/common/common/starter/core/LimitStore.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/db/redis-starter/src/main/java/seek/starter/starter/db/redis/starter/core/RedisTemplate.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/redis-starter/src/main/java/seek/starter/starter/db/redis/starter/core/RedisTemplate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="9.272091073293879E-71" />
+      <entry key="S2" value="3.1030903603020337E-18" />
+      <entry key="S5" value="9.92470871606471E-8" />
+      <entry key="S10" value="3.1504870022356393E-4" />
+      <entry key="S30" value="0.07175758050355323" />
+      <entry key="S60" value="0.3469309398525033" />
+      <entry key="M2" value="0.9494264288773985" />
+      <entry key="M5" value="2.6604888191460034" />
+      <entry key="M10" value="5.4492343963626375" />
+      <entry key="M15" value="7.68344697959847" />
+      <entry key="M30" value="12.27587013718197" />
+      <entry key="H1" value="23.543898361116362" />
+      <entry key="H2" value="76.63312023302072" />
+      <entry key="H4" value="248.77834499928397" />
+      <entry key="D1" value="1579.3477416906874" />
+      <entry key="W1" value="2564.9637376117093" />
+    </decayedCancelled>
+    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000055813" />
-      <entry key="S30" value="1.0004369772767348" />
-      <entry key="S60" value="1.0458664398246793" />
-      <entry key="M2" value="1.4768424770807231" />
-      <entry key="M5" value="2.9723519414899395" />
-      <entry key="M10" value="4.50004507053862" />
-      <entry key="M15" value="5.883925212376219" />
-      <entry key="M30" value="13.713102758392985" />
-      <entry key="H1" value="46.302647584658956" />
-      <entry key="H2" value="140.54136887671368" />
-      <entry key="H4" value="354.9333414647735" />
-      <entry key="D1" value="1676.2322314479413" />
-      <entry key="W1" value="2570.5783550244473" />
-    </decayedCancelled>
-    <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.711221008863724E-213" />
-      <entry key="S2" value="1.0649801123934704E-53" />
-      <entry key="S5" value="1.3297113059652761E-21" />
-      <entry key="S10" value="7.622153968259019E-11" />
-      <entry key="S30" value="0.0015711657787079681" />
-      <entry key="S60" value="0.120467839835699" />
-      <entry key="M2" value="1.0862746262992968" />
-      <entry key="M5" value="4.145234052725363" />
-      <entry key="M10" value="6.895438380261982" />
-      <entry key="M15" value="8.884115757861506" />
-      <entry key="M30" value="18.85708408802761" />
-      <entry key="H1" value="59.33147539701911" />
-      <entry key="H2" value="174.84414991151206" />
-      <entry key="H4" value="425.9148535159146" />
-      <entry key="D1" value="1720.5379374780607" />
-      <entry key="W1" value="2514.80068360593" />
+      <entry key="S5" value="1.0000000789765764" />
+      <entry key="S10" value="1.0002811722881915" />
+      <entry key="S30" value="1.0842441160833862" />
+      <entry key="S60" value="1.629216064100381" />
+      <entry key="M2" value="3.244797134056342" />
+      <entry key="M5" value="7.131123331811224" />
+      <entry key="M10" value="11.498616963528855" />
+      <entry key="M15" value="14.395480228284207" />
+      <entry key="M30" value="19.806914095284874" />
+      <entry key="H1" value="33.50611471244138" />
+      <entry key="H2" value="98.80539872210507" />
+      <entry key="H4" value="302.57632005364337" />
+      <entry key="D1" value="1628.531593267682" />
+      <entry key="W1" value="2517.760742308658" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227492140118" />
-      <entry key="MS500" value="0.9876008614453725" />
-      <entry key="S2" value="0.9968856972203758" />
-      <entry key="S5" value="0.9987531130852756" />
-      <entry key="S10" value="0.999376362156187" />
-      <entry key="S30" value="1.0017558224564371" />
-      <entry key="S60" value="1.1644875116441813" />
-      <entry key="M2" value="2.5550924943765727" />
-      <entry key="M5" value="7.105287138779427" />
-      <entry key="M10" value="11.385066900783256" />
-      <entry key="M15" value="14.758633588568872" />
-      <entry key="M30" value="32.557528186455485" />
-      <entry key="H1" value="105.61056861150976" />
-      <entry key="H2" value="315.3483298235373" />
-      <entry key="H4" value="780.8002817998137" />
-      <entry key="D1" value="3396.736039334418" />
-      <entry key="W1" value="5085.3719122506845" />
+      <entry key="MS100" value="5.276716499681791E-5" />
+      <entry key="MS500" value="0.1394674152906205" />
+      <entry key="S2" value="0.6111083081402884" />
+      <entry key="S5" value="0.8211970131178584" />
+      <entry key="S10" value="0.9067675865648442" />
+      <entry key="S30" value="1.121041776472641" />
+      <entry key="S60" value="1.9503024812702607" />
+      <entry key="M2" value="4.169186422834565" />
+      <entry key="M5" value="9.769146895079375" />
+      <entry key="M10" value="16.92863102984821" />
+      <entry key="M15" value="22.061853810121363" />
+      <entry key="M30" value="32.06938392040958" />
+      <entry key="H1" value="57.037198197956236" />
+      <entry key="H2" value="175.41782421654375" />
+      <entry key="H4" value="551.32087023746" />
+      <entry key="D1" value="3207.8470895910273" />
+      <entry key="W1" value="5082.717353297409" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -132,55 +117,57 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Maven.ai-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-aop-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-common-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-web-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-web-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.bom [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cloud-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.common-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.common-util [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.db-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.elasticsearch-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.jwt-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.mq-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.rabbitmq-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-aop-help-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-redisson-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-redisson-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-bom [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:commit].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:set].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.web-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.web-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Projects/seek-starter/starter/web/jwt-starter/src/main/resources&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;模块&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.javacompiler&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.ai-bom [deploy].executor": "Run",
+    "Maven.argument-check-aop-starter [deploy].executor": "Run",
+    "Maven.argument-check-common-starter [deploy].executor": "Run",
+    "Maven.argument-check-web-starter [clean].executor": "Run",
+    "Maven.argument-check-web-starter [deploy].executor": "Run",
+    "Maven.bom [clean].executor": "Run",
+    "Maven.bom [deploy].executor": "Run",
+    "Maven.cloud-bom [deploy].executor": "Run",
+    "Maven.common-bom [deploy].executor": "Run",
+    "Maven.common-util [deploy].executor": "Run",
+    "Maven.db-bom [deploy].executor": "Run",
+    "Maven.elasticsearch-starter [deploy].executor": "Run",
+    "Maven.gateway-impl-starter [clean].executor": "Run",
+    "Maven.gateway-impl-starter [deploy].executor": "Run",
+    "Maven.jwt-starter [deploy].executor": "Run",
+    "Maven.mq-bom [deploy].executor": "Run",
+    "Maven.rabbitmq-starter [deploy].executor": "Run",
+    "Maven.redis-aop-help-starter [deploy].executor": "Run",
+    "Maven.redis-redisson-starter [clean].executor": "Run",
+    "Maven.redis-redisson-starter [deploy].executor": "Run",
+    "Maven.redis-starter [deploy].executor": "Run",
+    "Maven.seek-bom [deploy].executor": "Run",
+    "Maven.seek-bom [install].executor": "Run",
+    "Maven.seek-starter [clean].executor": "Run",
+    "Maven.seek-starter [deploy].executor": "Run",
+    "Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:commit].executor": "Run",
+    "Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:set].executor": "Run",
+    "Maven.starter [clean].executor": "Run",
+    "Maven.web-bom [deploy].executor": "Run",
+    "Maven.web-starter [deploy].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Projects/seek-starter/starter/web/jwt-starter/src/main/resources",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "模块",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.projectsettings.compiler.javacompiler"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Projects\seek-starter\starter\web\jwt-starter\src\main\resources" />

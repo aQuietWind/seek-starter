@@ -1,6 +1,6 @@
 package seek.starter.starter.cloud.sentinel.starter.support;
 
-import com.alibaba.csp.sentinel.adapter.spring.webmvc.callback.RequestOriginParser;
+import com.alibaba.csp.sentinel.adapter.spring.webmvc_v6x.callback.RequestOriginParser;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import seek.starter.starter.cloud.sentinel.starter.config.PropertiesConfig;

@@ -30,6 +30,7 @@ public class ContextPutFilter implements GlobalFilter {
         //放置上下文
         RequestContext context=RequestContextStore.get();
         filterHelperTemplate.addAndOverwriteHeader(exchange,propertiesConfig.getRequestHeaderRequestContextName(),context);
+        System.err.println(context);
         //放行
         return chain.filter(exchange);
     }

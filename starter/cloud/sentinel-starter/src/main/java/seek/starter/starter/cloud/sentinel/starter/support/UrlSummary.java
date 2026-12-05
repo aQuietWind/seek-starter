@@ -1,6 +1,6 @@
 package seek.starter.starter.cloud.sentinel.starter.support;
 
-import com.alibaba.csp.sentinel.adapter.spring.webmvc.callback.UrlCleaner;
+import com.alibaba.csp.sentinel.adapter.web.common.UrlCleaner;
 import org.springframework.beans.factory.annotation.Autowired;
 import seek.starter.starter.cloud.sentinel.starter.config.PropertiesConfig;
 

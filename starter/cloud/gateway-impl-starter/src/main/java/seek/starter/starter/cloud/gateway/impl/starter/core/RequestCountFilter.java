@@ -3,6 +3,7 @@ package seek.starter.starter.cloud.gateway.impl.starter.core;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
+import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
@@ -19,7 +20,7 @@ import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 
 @Order(OrderEnum.ORDER_STATUS_REQUEST)
-public class RequestCountFilter implements GatewayFilter {
+public class RequestCountFilter implements GlobalFilter {
 
     private final IdBlackCaffeine idBlackCaffeine;
     private final IpBlackCaffeine ipBlackCaffeine;
@@ -45,11 +46,11 @@ public class RequestCountFilter implements GatewayFilter {
         //是否跳过token检查
         if (requestContext.isAbleSkip()) {
             if (checkCount(ipBlackCaffeine,requestContext.getIpAddress(),propertiesConfig.getIpBlack())){
-                return filterHelperTemplate.reject(exchange,"该ip已被封禁");
+                return filterHelperTemplate.reject(exchange,"该ip不可进");
             }
         }else {
             if (checkCount(idBlackCaffeine,requestContext.getTokenId(),propertiesConfig.getIdBlack())){
-                return filterHelperTemplate.reject(exchange,"该ip已被封禁");
+                return filterHelperTemplate.reject(exchange,"该id不可进");
             }
         }
         return chain.filter(exchange);

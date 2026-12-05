@@ -1,6 +1,6 @@
 package seek.starter.starter.cloud.sentinel.starter.support;
 
-import com.alibaba.csp.sentinel.adapter.spring.webmvc.callback.BlockExceptionHandler;
+import com.alibaba.csp.sentinel.adapter.spring.webmvc_v6x.callback.BlockExceptionHandler;
 import com.alibaba.csp.sentinel.slots.block.BlockException;
 import com.alibaba.csp.sentinel.slots.block.authority.AuthorityException;
 import com.alibaba.csp.sentinel.slots.block.degrade.DegradeException;
@@ -18,11 +18,15 @@ import java.io.IOException;
 public class SentinelBlockHandler implements BlockExceptionHandler {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
+    private void responseHandler(ErrorCodeEnum errorCode, HttpServletResponse httpServletResponse) throws IOException {
+        httpServletResponse.setContentType("application/json;charset=utf-8");
+        httpServletResponse.setStatus(errorCode.getCode());
+        httpServletResponse.getWriter().println(objectMapper.writeValueAsString(Result.error(errorCode)));
+    }
+
     @Override
-    public void handle(
-            HttpServletRequest httpServletRequest,
-            HttpServletResponse httpServletResponse,
-            BlockException e) throws Exception {
+    public void handle(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, String s, BlockException e) throws Exception {
+
         ErrorCodeEnum errorCodeEnum = switch (e) {
             case FlowException ignored -> ErrorCodeEnum.FLOW_REQUEST;
             case DegradeException ignored -> ErrorCodeEnum.DEGRADE_REQUEST;
@@ -31,11 +35,5 @@ public class SentinelBlockHandler implements BlockExceptionHandler {
             case null, default -> ErrorCodeEnum.SERVER_ERROR;
         };
         responseHandler(errorCodeEnum,httpServletResponse);
-    }
-
-    private void responseHandler(ErrorCodeEnum errorCode, HttpServletResponse httpServletResponse) throws IOException {
-        httpServletResponse.setContentType("application/json;charset=utf-8");
-        httpServletResponse.setStatus(errorCode.getCode());
-        httpServletResponse.getWriter().println(objectMapper.writeValueAsString(Result.error(errorCode)));
     }
 }

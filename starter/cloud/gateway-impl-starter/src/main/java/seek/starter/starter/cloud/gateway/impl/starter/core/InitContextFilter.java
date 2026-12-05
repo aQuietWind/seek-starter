@@ -17,18 +17,16 @@ import seek.starter.starter.db.redis.starter.core.RedisIdTemplate;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 
+import java.util.List;
 import java.util.Objects;
 
 @Order(OrderEnum.ORDER_STATUS_INIT)
 public class InitContextFilter implements GlobalFilter {
 
-    private final FilterHelperTemplate filterHelperTemplate;
     private final PropertiesConfig propertiesConfig;
     private final RedisIdTemplate redisIdTemplate;
     @Autowired
-    public InitContextFilter(FilterHelperTemplate filterHelperTemplate, PropertiesConfig propertiesConfig
-    , RedisIdTemplate redisIdTemplate) {
-        this.filterHelperTemplate = filterHelperTemplate;
+    public InitContextFilter( PropertiesConfig propertiesConfig, RedisIdTemplate redisIdTemplate) {
         this.propertiesConfig = propertiesConfig;
         this.redisIdTemplate = redisIdTemplate;
     }
@@ -38,12 +36,12 @@ public class InitContextFilter implements GlobalFilter {
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain){
         ServerHttpRequest request = exchange.getRequest();
         //初始化上下文
+        List<HttpCookie> cookieList=request.getCookies().get(propertiesConfig.getRequestHeaderTokenName());
         RequestContextStore.set(new RequestContext(
-                TraceContext.traceId()
-//                ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceId())
+                ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceId())
                 ,request.getURI().getPath()
                 ,Objects.requireNonNull(request.getRemoteAddress()).getAddress().getHostAddress()
-                ,request.getCookies().get(propertiesConfig.getRequestHeaderTokenName()).getFirst().getValue()));
+                ,cookieList==null?null:cookieList.getFirst().getValue()));
         //放行
         System.err.println(RequestContextStore.get());
         return chain.filter(exchange);
