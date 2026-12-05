@@ -30,7 +30,7 @@ public class PropertiesConfig {
             ,new RedisKeyData("gateway:black:id:caffeine:",null)
             ,new RedisKeyData("gateway:black:id:count:",null)
             ,new CaffeineData(10000,300));
-
+    private RedisKeyData traceId=new RedisKeyData("gateway:traceId:",null);
 
 
     public boolean checkAllowPath(String path){

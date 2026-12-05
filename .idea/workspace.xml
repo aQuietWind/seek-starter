@@ -6,9 +6,32 @@
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/autoconfigure/AutoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/autoconfigure/AutoConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/config/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/config/PropertiesConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/ServerOpenCheckFilter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/ContextPutFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/ContextPutFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/InitContextFilter.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/src/main/java/seek/starter/starter/cloud/gateway/impl/starter/core/InitContextFilter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/application-example.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/lua/token_add.lua" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/lua/token_clear.lua" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/autoconfigure/AutoConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/config/PropertiesConfig$JWTGlobalData.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/config/PropertiesConfig.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/core/RefreshSecureKeySchedule.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/core/TokenTemplate.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/enums/PackageEnum.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/enums/RedisSecretKeyStoreEnum.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/JWTTemplate$TokenResult.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/JWTTemplate.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/RefreshSecureKeySchedule.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/SecretKeyStore$SecretKeyData.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/support/SecretKeyStore.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/classes/seek/starter/starter/web/jwt/starter/util/SecretKeyUtil.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/jwt-starter-3.1.2-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,59 +65,59 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000587940774" />
-      <entry key="S5" value="1.001350438268744" />
-      <entry key="S10" value="1.0525348445492806" />
-      <entry key="S30" value="2.0595521256724663" />
-      <entry key="S60" value="3.4788278735283167" />
-      <entry key="M2" value="4.841442842653156" />
-      <entry key="M5" value="6.016369490575589" />
-      <entry key="M10" value="6.754302641526951" />
-      <entry key="M15" value="8.601778604738467" />
-      <entry key="M30" value="23.30468485660972" />
-      <entry key="H1" value="68.41010308763323" />
-      <entry key="H2" value="175.13533596475332" />
-      <entry key="H4" value="398.12477521883187" />
-      <entry key="D1" value="1707.0263002719566" />
-      <entry key="W1" value="2571.7885152963654" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0000000000055813" />
+      <entry key="S30" value="1.0004369772767348" />
+      <entry key="S60" value="1.0458664398246793" />
+      <entry key="M2" value="1.4768424770807231" />
+      <entry key="M5" value="2.9723519414899395" />
+      <entry key="M10" value="4.50004507053862" />
+      <entry key="M15" value="5.883925212376219" />
+      <entry key="M30" value="13.713102758392985" />
+      <entry key="H1" value="46.302647584658956" />
+      <entry key="H2" value="140.54136887671368" />
+      <entry key="H4" value="354.9333414647735" />
+      <entry key="D1" value="1676.2322314479413" />
+      <entry key="W1" value="2570.5783550244473" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.11907974975549218" />
-      <entry key="MS500" value="0.6533826269465867" />
-      <entry key="S2" value="0.8990667992630209" />
-      <entry key="S5" value="0.9607308604439444" />
-      <entry key="S10" value="1.0491693655567447" />
-      <entry key="S30" value="1.7769717121806745" />
-      <entry key="S60" value="2.5056187010521067" />
-      <entry key="M2" value="3.1166934490270872" />
-      <entry key="M5" value="3.6086220849613238" />
-      <entry key="M10" value="4.2119603912329575" />
-      <entry key="M15" value="6.643191459158435" />
-      <entry key="M30" value="25.78337647397425" />
-      <entry key="H1" value="82.07486044841666" />
-      <entry key="H2" value="212.82188177086425" />
-      <entry key="H4" value="472.74274108141566" />
-      <entry key="D1" value="1746.244887489118" />
-      <entry key="W1" value="2509.819627192229" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.711221008863724E-213" />
+      <entry key="S2" value="1.0649801123934704E-53" />
+      <entry key="S5" value="1.3297113059652761E-21" />
+      <entry key="S10" value="7.622153968259019E-11" />
+      <entry key="S30" value="0.0015711657787079681" />
+      <entry key="S60" value="0.120467839835699" />
+      <entry key="M2" value="1.0862746262992968" />
+      <entry key="M5" value="4.145234052725363" />
+      <entry key="M10" value="6.895438380261982" />
+      <entry key="M15" value="8.884115757861506" />
+      <entry key="M30" value="18.85708408802761" />
+      <entry key="H1" value="59.33147539701911" />
+      <entry key="H2" value="174.84414991151206" />
+      <entry key="H4" value="425.9148535159146" />
+      <entry key="D1" value="1720.5379374780607" />
+      <entry key="W1" value="2514.80068360593" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.46925659835331157" />
-      <entry key="MS500" value="1.2473941754147126" />
-      <entry key="S2" value="1.7527907515175136" />
-      <entry key="S5" value="1.8981615405969554" />
-      <entry key="S10" value="2.0590163951545297" />
-      <entry key="S30" value="3.7747941342789866" />
-      <entry key="S60" value="5.923525252246645" />
-      <entry key="M2" value="7.913631390536265" />
-      <entry key="M5" value="9.602390160178613" />
-      <entry key="M10" value="10.952956734527202" />
-      <entry key="M15" value="15.231837595300506" />
-      <entry key="M30" value="49.065077249726784" />
-      <entry key="H1" value="150.44926402641212" />
-      <entry key="H2" value="387.9104415064695" />
-      <entry key="H4" value="870.8135611767478" />
-      <entry key="D1" value="3453.2364146917516" />
-      <entry key="W1" value="5081.601011404673" />
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008614453725" />
+      <entry key="S2" value="0.9968856972203758" />
+      <entry key="S5" value="0.9987531130852756" />
+      <entry key="S10" value="0.999376362156187" />
+      <entry key="S30" value="1.0017558224564371" />
+      <entry key="S60" value="1.1644875116441813" />
+      <entry key="M2" value="2.5550924943765727" />
+      <entry key="M5" value="7.105287138779427" />
+      <entry key="M10" value="11.385066900783256" />
+      <entry key="M15" value="14.758633588568872" />
+      <entry key="M30" value="32.557528186455485" />
+      <entry key="H1" value="105.61056861150976" />
+      <entry key="H2" value="315.3483298235373" />
+      <entry key="H4" value="780.8002817998137" />
+      <entry key="D1" value="3396.736039334418" />
+      <entry key="W1" value="5085.3719122506845" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
