@@ -27,3 +27,13 @@ seek:
                   caffeine-setting:
                     max-size: 10000
                     expire-seconds: 300
+                id-black:
+                  black-hours: 12
+                  black-count-every-minute: 200
+                  black-caffeine-redis-key:
+                    name: "gateway:black:id:caffeine:"
+                  request-count-redis-key:
+                    name: "gateway:black:id:count:"
+                  caffeine-setting:
+                    max-size: 10000
+                    expire-seconds: 300

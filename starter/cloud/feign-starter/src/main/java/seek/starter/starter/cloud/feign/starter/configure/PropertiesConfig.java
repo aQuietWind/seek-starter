@@ -12,7 +12,7 @@ import seek.starter.starter.cloud.feign.starter.enums.PackageEnum;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PropertiesConfig {
-    private String requestHeaderTokenIdName="token-id";
+    private String requestHeaderRequestContextName="request-context";
     private SentinelAuthority sentinelAuthority=new SentinelAuthority();
 
 

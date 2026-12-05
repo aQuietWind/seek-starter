@@ -5,7 +5,7 @@ seek:
         feign:
           starter:
             config:
-              request-header-token-id-name: token-id
+              request-header-request-context-name: request-context
               sentinel-authority:
                   request-header-name: x-sentinel-authority
                   request-header-value: service

@@ -1,7 +1,7 @@
 package seek.starter.starter.cloud.gateway.impl.starter.core;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.gateway.filter.GatewayFilter;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.annotation.Order;
@@ -15,6 +15,7 @@ import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import seek.starter.starter.web.jwt.starter.support.JWTTemplate;
 
 @Order(OrderEnum.ORDER_STATUS_TOKEN)
+@Slf4j
 public class TokenCheckFilter implements GlobalFilter {
 
     private final TokenTemplate tokenTemplate;
