@@ -18,7 +18,7 @@ import java.util.HashMap;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PropertiesConfig {
-    private JWTGlobalData jwtGlobalData=new JWTGlobalData();
+    private JWTGlobalData jwtGlobal =new JWTGlobalData();
     private RedisKeyData tokenStore=new RedisKeyData("jwt:token:store:",null);
     private RedisKeyData tokenSecretKeyStore =new RedisKeyData("jwt:secretKey:store:",null);
     private RedisKeyData tokenSecretKeyMessage =new RedisKeyData("jwt:secretKey:store:message:",null);
@@ -41,8 +41,7 @@ public class PropertiesConfig {
     @NoArgsConstructor
     public static class JWTGlobalData {
         private String tokenHeaderSeparator="-";
-        private String requestHeaderTokenName="seek-token";
-        private String requestHeaderTokenIdName="seek-token-id";
+        private String requestCookieTokenName ="seek-token";
         private Integer maxStore=3;
     }
 }

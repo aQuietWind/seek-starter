@@ -12,7 +12,6 @@ import seek.starter.starter.cloud.gateway.impl.starter.config.PropertiesConfig;
 import seek.starter.starter.cloud.gateway.impl.starter.enums.OrderEnum;
 import seek.starter.starter.db.redis.starter.core.RedisIdTemplate;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
-import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 
 import java.util.List;
 import java.util.Objects;
@@ -33,14 +32,13 @@ public class InitContextFilter implements GlobalFilter {
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain){
         ServerHttpRequest request = exchange.getRequest();
         //初始化上下文
-        List<HttpCookie> cookieList=request.getCookies().get(propertiesConfig.getRequestHeaderTokenName());
+        List<HttpCookie> cookieList=request.getCookies().get(propertiesConfig.getRequestCookieTokenName());
         exchange.getAttributes().put(propertiesConfig.getRequestHeaderRequestContextName(),new RequestContext(
                 ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceIdRedisKey())
                 ,request.getURI().getPath()
                 ,Objects.requireNonNull(request.getRemoteAddress()).getAddress().getHostAddress()
                 ,cookieList==null?null:cookieList.getFirst().getValue()));
         //放行
-        System.err.println(exchange.getAttribute(propertiesConfig.getRequestHeaderRequestContextName()).toString());
         return chain.filter(exchange);
     }
 }

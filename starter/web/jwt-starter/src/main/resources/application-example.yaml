@@ -5,6 +5,10 @@ seek:
         jwt:
           starter:
             config:
+              jwt-global:
+                token-header-separator: "-"
+                request-cookie-token-name: "seek-token"
+                max-store: 3
               token-store:
                 name: "jwt:token:store:"
                 duration-millis:

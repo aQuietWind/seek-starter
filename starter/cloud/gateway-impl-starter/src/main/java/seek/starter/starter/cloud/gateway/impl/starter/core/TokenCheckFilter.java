@@ -37,12 +37,8 @@ public class TokenCheckFilter implements GlobalFilter {
         if (context.isAbleSkip())return chain.filter(exchange);
         //检查token
         JWTTemplate.TokenResult tokenResult;
-        try {
-            tokenResult=tokenTemplate.checkToken(context.getToken());
-        }catch (Exception e){
-            System.err.println(e);
-            return filterHelperTemplate.reject(exchange,"令牌身份校验失败");
-        }
+        try {tokenResult=tokenTemplate.checkToken(context.getToken());}
+        catch (Exception e){return filterHelperTemplate.reject(exchange,"令牌身份校验失败");}
         context.setTokenId(String.valueOf(tokenResult.getTokenId()));
         context.setRoleName(tokenResult.getRoleName());
         context.setTokenVersion(tokenResult.getVersion());

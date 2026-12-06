@@ -45,11 +45,11 @@ public class RequestCountFilter implements GlobalFilter {
         if(context==null)return filterHelperTemplate.reject(exchange,"上下文为空");
         //是否跳过token检查
         if (context.isAbleSkip()) {
-            if (checkCount(ipBlackCaffeine,context.getIpAddress(),propertiesConfig.getIpBlack())){
+            if (!checkCount(ipBlackCaffeine,context.getIpAddress(),propertiesConfig.getIpBlack())){
                 return filterHelperTemplate.reject(exchange,"该ip不可进");
             }
         }else {
-            if (checkCount(idBlackCaffeine,context.getTokenId(),propertiesConfig.getIdBlack())){
+            if (!checkCount(idBlackCaffeine,context.getTokenId(),propertiesConfig.getIdBlack())){
                 return filterHelperTemplate.reject(exchange,"该id不可进");
             }
         }

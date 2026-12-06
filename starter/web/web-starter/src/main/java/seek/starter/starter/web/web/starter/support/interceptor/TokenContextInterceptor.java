@@ -7,11 +7,13 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.servlet.HandlerInterceptor;
+import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 import seek.starter.starter.web.jwt.starter.core.TokenTemplate;
 import seek.starter.starter.web.jwt.starter.support.JWTTemplate;
 import seek.starter.starter.web.web.starter.enums.OrderEnum;
+import seek.starter.starter.web.web.starter.util.WebInterceptorUtil;
 
 @Slf4j
 @Order(OrderEnum.ORDER_STATUS_TOKEN)
@@ -35,7 +37,7 @@ public class TokenContextInterceptor implements HandlerInterceptor {
             tokenResult=tokenTemplate.checkToken(requestContext.getToken());
         }catch (Exception e){
             log.warn("ip:{} ,失败校验token",requestContext.getIpAddress());
-            return false;
+            return WebInterceptorUtil.respondErrorResult(response, ErrorCodeEnum.UNAUTHORIZED,"错误token");
         }
         requestContext.setTokenId(String.valueOf(tokenResult.getTokenId()));
         requestContext.setRoleName(tokenResult.getRoleName());

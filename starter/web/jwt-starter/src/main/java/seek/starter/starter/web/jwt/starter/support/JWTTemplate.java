@@ -12,7 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import seek.starter.starter.web.jwt.starter.config.PropertiesConfig;
 
 import javax.crypto.SecretKey;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,7 +27,7 @@ public class JWTTemplate {
     public JWTTemplate(PropertiesConfig propertiesConfig,SecretKeyStore secretKeyStore){
         this.propertiesConfig=propertiesConfig;
         this.secretKeyStore=secretKeyStore;
-        tokenHeaderSeparator=propertiesConfig.getJwtGlobalData().getTokenHeaderSeparator();
+        tokenHeaderSeparator=propertiesConfig.getJwtGlobal().getTokenHeaderSeparator();
     }
     //获取密钥
     private SecretKey getSecretKey(String roleName,int version){
@@ -70,7 +69,7 @@ public class JWTTemplate {
 
     public TokenResult jwtCheckByList(String token){
         //分割token,并且赋值
-        String[] body=token.split(propertiesConfig.getJwtGlobalData().getTokenHeaderSeparator(),3);
+        String[] body=token.split(propertiesConfig.getJwtGlobal().getTokenHeaderSeparator(),3);
         if (body.length<3) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
         //头标
         String roleName=body[0];

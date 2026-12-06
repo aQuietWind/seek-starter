@@ -1,5 +1,6 @@
 package seek.starter.starter.cloud.gateway.impl.starter.core;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -13,6 +14,7 @@ import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 
 
+@Slf4j
 @Order(OrderEnum.ORDER_STATUS_CONTEXT_PUT)
 public class ContextPutFilter implements GlobalFilter {
 
@@ -30,8 +32,8 @@ public class ContextPutFilter implements GlobalFilter {
         //放置上下文
         RequestContext context=exchange.getAttribute(propertiesConfig.getRequestHeaderRequestContextName());
         if(context==null)return filterHelperTemplate.reject(exchange,"上下文为空");
-        filterHelperTemplate.addAndOverwriteHeader(exchange,propertiesConfig.getRequestHeaderRequestContextName(),context);
-        System.err.println(context);
+        exchange=filterHelperTemplate.addAndOverwriteHeader(exchange,propertiesConfig.getRequestHeaderRequestContextName(),context);
+        log.info("context:{},通过gateway过滤",context);
         //放行
         return chain.filter(exchange);
     }

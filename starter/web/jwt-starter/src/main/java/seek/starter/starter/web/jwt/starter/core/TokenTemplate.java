@@ -41,7 +41,7 @@ public class TokenTemplate {
     private void putTokenCookieOnResponse(String token
             , HttpServletResponse response){
         // 构建Servlet Cookie
-        Cookie cookie = new Cookie(propertiesConfig.getJwtGlobalData().getRequestHeaderTokenName(), token);
+        Cookie cookie = new Cookie(propertiesConfig.getJwtGlobal().getRequestCookieTokenName(), token);
         cookie.setHttpOnly(true);
         //生产环境改为true
         cookie.setSecure(false);
@@ -54,7 +54,7 @@ public class TokenTemplate {
     private void recordToken(String roleName,Long tokenId,String token){
         redisTemplate.doScript(tokenAddScript         //执行脚本
                 , List.of(propertiesConfig.getTokenStore().getRedisKey(roleName+":"+tokenId))       //KEYS参数
-                ,""+propertiesConfig.getJwtGlobalData().getMaxStore(),token, ""+ System.currentTimeMillis());     //ARGV参数
+                ,""+propertiesConfig.getJwtGlobal().getMaxStore(),token, ""+ System.currentTimeMillis());     //ARGV参数
     }
 
     //统一进行token的获取与Redis存储,发放登录信息

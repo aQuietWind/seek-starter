@@ -10,6 +10,7 @@ import seek.starter.starter.common.caffeine.starter.core.JvmCaffeineParent;
 import seek.starter.starter.common.common.starter.util.time.TimeUtil;
 import seek.starter.starter.db.redis.starter.core.RedisIdTemplate;
 import seek.starter.starter.db.redis.starter.core.RedisTemplate;
+import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.starter.starter.support.config.object.common.context.TokenIdContext;
 import seek.starter.starter.support.config.object.web.context.RequestContext;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
@@ -17,6 +18,7 @@ import seek.starter.starter.web.web.starter.config.PropertiesConfig;
 import seek.starter.starter.web.web.starter.enums.OrderEnum;
 import seek.starter.starter.web.web.starter.support.caffeine.IdBlackCaffeine;
 import seek.starter.starter.web.web.starter.support.caffeine.IpBlackCaffeine;
+import seek.starter.starter.web.web.starter.util.WebInterceptorUtil;
 
 @Order(OrderEnum.ORDER_STATUS_REQUEST)
 public class RequestCountInterceptor implements HandlerInterceptor {
@@ -42,9 +44,13 @@ public class RequestCountInterceptor implements HandlerInterceptor {
         RequestContext requestContext = RequestContextStore.get();
         //是否跳过token检查
         if (requestContext.isAbleSkip()) {
-            return !checkCount(ipBlackCaffeine, requestContext.getIpAddress(), propertiesConfig.getIpBlack());
+            if (!checkCount(ipBlackCaffeine, requestContext.getIpAddress(), propertiesConfig.getIpBlack())){
+                return WebInterceptorUtil.respondErrorResult(response, ErrorCodeEnum.ACCOUNT_FORBIDDEN,"ip已经被封禁");
+            }else return true;
         }else {
-            return !checkCount(idBlackCaffeine, requestContext.getTokenId(), propertiesConfig.getIdBlack());
+            if (!checkCount(idBlackCaffeine, requestContext.getTokenId(), propertiesConfig.getIdBlack())){
+                return WebInterceptorUtil.respondErrorResult(response, ErrorCodeEnum.ACCOUNT_FORBIDDEN,"id已经被封禁");
+            }else return true;
         }
     }
 
