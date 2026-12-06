@@ -11,7 +11,8 @@ public class WebInterceptorUtil {
     private final static ObjectMapper objectMapper = new ObjectMapper();
 
     public static boolean respondErrorResult(HttpServletResponse response, ErrorCodeEnum errorCodeEnum,String msg) throws IOException {
-        response.setStatus(errorCodeEnum.getCode());
+        response.setContentType("application/json;charset=UTF-8");
+        response.setStatus(errorCodeEnum.getHttpStatus().value());
         response.getWriter().write(objectMapper.writeValueAsString(Result.error(errorCodeEnum,msg)));
         response.getWriter().flush();
         return false;

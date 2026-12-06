@@ -1,8 +1,0 @@
-seek\starter\starter\cloud\cloud\web\starter\enums\PackageEnum.class
-seek\starter\starter\cloud\cloud\web\starter\util\WebFileSaveUtil.class
-seek\starter\starter\cloud\cloud\web\starter\autoconfigure\AutoConfig.class
-seek\starter\starter\cloud\cloud\web\starter\config\PropertiesConfig.class
-seek\starter\starter\cloud\cloud\web\starter\util\WebInterceptorUtil.class
-seek\starter\starter\cloud\cloud\web\starter\support\WebMvcConfigImpl.class
-seek\starter\starter\cloud\cloud\web\starter\support\GlobalRequestExceptionHandler.class
-seek\starter\starter\cloud\cloud\web\starter\support\ContextInterceptor.class
