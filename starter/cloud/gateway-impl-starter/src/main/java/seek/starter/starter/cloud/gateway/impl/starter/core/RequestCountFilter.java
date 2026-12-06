@@ -41,14 +41,15 @@ public class RequestCountFilter implements GlobalFilter {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        RequestContext requestContext = RequestContextStore.get();
+        RequestContext context = exchange.getAttribute(propertiesConfig.getRequestHeaderRequestContextName());
+        if(context==null)return filterHelperTemplate.reject(exchange,"上下文为空");
         //是否跳过token检查
-        if (requestContext.isAbleSkip()) {
-            if (checkCount(ipBlackCaffeine,requestContext.getIpAddress(),propertiesConfig.getIpBlack())){
+        if (context.isAbleSkip()) {
+            if (checkCount(ipBlackCaffeine,context.getIpAddress(),propertiesConfig.getIpBlack())){
                 return filterHelperTemplate.reject(exchange,"该ip不可进");
             }
         }else {
-            if (checkCount(idBlackCaffeine,requestContext.getTokenId(),propertiesConfig.getIdBlack())){
+            if (checkCount(idBlackCaffeine,context.getTokenId(),propertiesConfig.getIdBlack())){
                 return filterHelperTemplate.reject(exchange,"该id不可进");
             }
         }

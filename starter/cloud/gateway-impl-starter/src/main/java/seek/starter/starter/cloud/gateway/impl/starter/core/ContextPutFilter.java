@@ -28,7 +28,8 @@ public class ContextPutFilter implements GlobalFilter {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain){
         //放置上下文
-        RequestContext context=RequestContextStore.get();
+        RequestContext context=exchange.getAttribute(propertiesConfig.getRequestHeaderRequestContextName());
+        if(context==null)return filterHelperTemplate.reject(exchange,"上下文为空");
         filterHelperTemplate.addAndOverwriteHeader(exchange,propertiesConfig.getRequestHeaderRequestContextName(),context);
         System.err.println(context);
         //放行

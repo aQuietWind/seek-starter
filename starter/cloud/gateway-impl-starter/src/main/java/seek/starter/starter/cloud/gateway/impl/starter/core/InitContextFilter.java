@@ -34,13 +34,13 @@ public class InitContextFilter implements GlobalFilter {
         ServerHttpRequest request = exchange.getRequest();
         //初始化上下文
         List<HttpCookie> cookieList=request.getCookies().get(propertiesConfig.getRequestHeaderTokenName());
-        RequestContextStore.set(new RequestContext(
+        exchange.getAttributes().put(propertiesConfig.getRequestHeaderRequestContextName(),new RequestContext(
                 ""+redisIdTemplate.IdGenerateByIncrease(propertiesConfig.getTraceIdRedisKey())
                 ,request.getURI().getPath()
                 ,Objects.requireNonNull(request.getRemoteAddress()).getAddress().getHostAddress()
                 ,cookieList==null?null:cookieList.getFirst().getValue()));
         //放行
-        System.err.println(RequestContextStore.get());
+        System.err.println(exchange.getAttribute(propertiesConfig.getRequestHeaderRequestContextName()).toString());
         return chain.filter(exchange);
     }
 }

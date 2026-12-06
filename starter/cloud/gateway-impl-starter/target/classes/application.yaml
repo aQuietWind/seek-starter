@@ -1,0 +1,39 @@
+seek:
+  starter:
+    starter:
+      cloud:
+        gateway:
+          impl:
+            starter:
+              config:
+                request-header-ip-address-name: x-forwarded-for
+                request-header-token-name: token
+                request-header-request-context-name: request-context
+                allow-path:
+                  - "/test/1"
+                  - "/test/2"
+                reject-path:
+                  - "/test/3"
+                  - "/test/4"
+                trace-id-redis-key:
+                  name: "gateway:traceId:"
+                ip-black:
+                  black-hours: 3
+                  black-count-every-minute: 80
+                  black-caffeine-redis-key:
+                    name: "gateway:black:ip:caffeine:"
+                  request-count-redis-key:
+                    name: "gateway:black:ip:count:"
+                  caffeine-setting:
+                    max-size: 10000
+                    expire-seconds: 300
+                id-black:
+                  black-hours: 12
+                  black-count-every-minute: 200
+                  black-caffeine-redis-key:
+                    name: "gateway:black:id:caffeine:"
+                  request-count-redis-key:
+                    name: "gateway:black:id:count:"
+                  caffeine-setting:
+                    max-size: 10000
+                    expire-seconds: 300
