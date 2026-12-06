@@ -13,7 +13,7 @@ import seek.starter.starter.cloud.sentinel.starter.enums.PackageEnum;
 @NoArgsConstructor
 public class PropertiesConfig {
     private String allServiceApiName="allServiceApi";
-    private Authority authority;
+    private Authority authority=new Authority();
 
     @Data
     @AllArgsConstructor
