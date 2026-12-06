@@ -26,6 +26,10 @@ public class GlobalRequestExceptionHandler {
         response.setStatus(errorCodeEnum.getHttpStatus().value());
         return Result.error(errorCodeEnum,e.getMessage());
     }
+    private Result<?> quickResponseAndLog(ErrorCodeEnum errorCodeEnum, HttpServletResponse response,Exception e) {
+        log.warn(e.getMessage());
+        return quickResponse(errorCodeEnum,response);
+    }
 
     // 捕获自定义业务异常（最高优先级）
     @ExceptionHandler(BizException.class)
@@ -37,26 +41,25 @@ public class GlobalRequestExceptionHandler {
     // 参数校验异常
     @ExceptionHandler({IllegalArgumentException.class,IllegalStateException.class, MethodArgumentTypeMismatchException.class})
     public Result<?> handleParamError(Exception e, HttpServletResponse response) {
-        return quickResponse(ErrorCodeEnum.PARAM_ERROR, response);
+        return quickResponseAndLog(ErrorCodeEnum.PARAM_ERROR, response,e);
     }
 
     //路径不合法异常
     @ExceptionHandler(NoResourceFoundException.class)
     public Result<?> handlePathException(Exception e, HttpServletResponse response) {
-
-        return quickResponse(ErrorCodeEnum.BAD_REQUEST_PATH,response);
+        return quickResponseAndLog(ErrorCodeEnum.BAD_REQUEST_PATH,response,e);
     }
 
     //数据插入冲突异常
     @ExceptionHandler(DuplicateKeyException.class)
     public Result<?> handleUniqueKeyError(DuplicateKeyException e, HttpServletResponse response) {
-        return quickResponse(ErrorCodeEnum.DATA_SURVIVE,response);
+        return quickResponseAndLog(ErrorCodeEnum.DATA_SURVIVE,response,e);
     }
 
     //方法模式不合法异常
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public Result<?> handleMethodException(Exception e, HttpServletResponse response) {
-        return quickResponse(ErrorCodeEnum.METHOD_NOT_ALLOW,response);
+        return quickResponseAndLog(ErrorCodeEnum.METHOD_NOT_ALLOW,response,e);
     }
 
     // 系统异常

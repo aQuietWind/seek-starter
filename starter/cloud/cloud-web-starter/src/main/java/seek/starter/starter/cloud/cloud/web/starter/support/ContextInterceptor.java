@@ -24,11 +24,18 @@ public class ContextInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object Handle)throws Exception{
         // 获取Context上下文
-        RequestContext context  = objectMapper.readValue(request.getHeader(propertiesConfig.getRequestHeaderRequestContextName()),RequestContext.class);
+        String contextJson=request.getHeader(propertiesConfig.getRequestHeaderRequestContextName());
+        if (true)return true;
+        if (contextJson==null)return false;
+        RequestContext context;
+        try {
+            context  = objectMapper.readValue(contextJson,RequestContext.class);
+        }catch (Exception e){
+            log.error("不合理异常出现于ContextInterceptor:{}",e.getMessage(),e);
+            return false;
+        }
         log.info("context:{} ,进入该服务", context);
-
         //放入context上下文
-        if (context==null) return false;
         RequestContextStore.set(context);
         return context.isAbleSkip() || context.getTokenId() == null;
     }

@@ -31,6 +31,7 @@ public class SecretKeyStore {
     private final PropertiesConfig propertiesConfig;
     private final RedisHashTemplate redisHashTemplate;
     private final RedissonTemplate redissonTemplate;
+    private ConcurrentHashMap<String,SecretKeyData> currentSecretKeyMap=new ConcurrentHashMap<>();
 
     @Autowired
     public SecretKeyStore(PropertiesConfig propertiesConfig, RedisHashTemplate redisHashTemplate, RedissonTemplate redissonTemplate) {
@@ -46,12 +47,17 @@ public class SecretKeyStore {
             //初始化StringSecretKey
             stringKeyStores.put(jwtRoleData.getRoleName(), initStore(jwtRoleData.getRoleName()));
             //初始化密钥Map对象
-            secretKeyStores.put(jwtRoleData.getRoleName(), new ConcurrentHashMap<Integer, SecretKey>());
+            ConcurrentHashMap<Integer,SecretKey> map=new ConcurrentHashMap<>();
+            secretKeyStores.put(jwtRoleData.getRoleName(),map);
+            int currentVersion=0;
             //循环添加Map
             for (Container<String> container : stringKeyStores.get(jwtRoleData.getRoleName()).getContainers()) {
                 if (container==null)continue;
-                secretKeyStores.get(jwtRoleData.getRoleName()).put(container.getVersion(), SecretKeyUtil.createSecretKey(container.getData()));
+                map.put(container.getVersion(), SecretKeyUtil.createSecretKey(container.getData()));
+                if (container.getVersion()>currentVersion) currentVersion=container.getVersion();
             }
+            //设置当前使用的SecretKey
+            currentSecretKeyMap.put(jwtRoleData.getRoleName(), new SecretKeyData(map.get(currentVersion),currentVersion));
         }
     }
 
@@ -98,14 +104,22 @@ public class SecretKeyStore {
                     newCurrentVersion,
                     redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyStore(),roleName, String.valueOf(newCurrentVersion))
             ));
+            //存放最新密钥
+            ConcurrentHashMap<Integer,SecretKey> map=secretKeyStores.get(roleName);
+            //最新使用密钥数据
+            SecretKeyData currentSecretKeyData=new SecretKeyData(SecretKeyUtil.createSecretKey(stringKeyStores.get(roleName).getByVersion(newCurrentVersion)),newCurrentVersion);
+            //存放该数据
+            currentSecretKeyMap.put(roleName,currentSecretKeyData);
+            map.put(currentSecretKeyData.getVersion(),currentSecretKeyData.getSecretKey());
             //清除Map中的SecretKey存储
-            if (secretKeyStores.get(roleName).size()>=RedisSecretKeyStoreEnum.StoreMax){
+            if (map.size()>=RedisSecretKeyStoreEnum.StoreMax){
                 //移除上位token密钥
-                secretKeyStores.get(roleName).remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax);
-                secretKeyStores.get(roleName).remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-1);
-                secretKeyStores.get(roleName).remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-2);
+                map.remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax);
+                map.remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-1);
+                map.remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-2);
             }
         }
+        System.err.println(stringKeyStores.get(roleName));
     }
 
     //根据版本获取使用的密钥
@@ -125,14 +139,12 @@ public class SecretKeyStore {
 
     //获取现在使用的密钥
     public SecretKeyData getUseNow(String roleName) {
-        ConcurrentHashMap<Integer,SecretKey> map=secretKeyStores.get(roleName);
-        if(map==null)return null;
-        int currentVersion=stringKeyStores.get(roleName).getCurrentVersion();
         //获取当前密钥
-        return new SecretKeyData(map.get(currentVersion),currentVersion);
+        return currentSecretKeyMap.get(roleName);
     }
 
-    public void updateUseNow(String roleName) {
+    //更新密钥
+    private void updateUseNow(String roleName) {
         //检查是否符合时间，然后上锁
         String nextUpdateStamp=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
                 ,roleName
@@ -143,7 +155,6 @@ public class SecretKeyStore {
                 //获取旧数据
                 List<Object> oldMessage=redisHashTemplate.getColumn(propertiesConfig.getTokenSecretKeyMessage(),roleName
                         ,RedisSecretKeyStoreEnum.Current_Version,RedisSecretKeyStoreEnum.Current_Size);
-                System.err.println(oldMessage);
                 //旧版本号
                 int oldVersion=oldMessage==null||oldMessage.getFirst()==null?0:Integer.parseInt(oldMessage.getFirst().toString());
                 //旧数量
@@ -177,13 +188,13 @@ public class SecretKeyStore {
         }
     }
 
-    public void startSyncUseNow() {
+    public synchronized void startSyncUseNow() {
         for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
             syncUseNow(jwtRoleData.getRoleName());
         }
     }
 
-    public void startUpdateUseNow() {
+    public synchronized void startUpdateUseNow() {
         for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
             updateUseNow(jwtRoleData.getRoleName());
         }

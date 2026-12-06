@@ -19,7 +19,8 @@ public class AutoConfig {
 
     @Bean(PackageEnum.Full_Package_Prefix +"bean.definition")
     public static BeanDefinitionRegistryPostProcessor beanDefinitionRegistryPostProcessor() {
-        return RegisterBeanUtil.quickRegistrarByClassName(InitContextInterceptor.class, PathCheckInterceptor.class, RequestCountInterceptor.class
+        return RegisterBeanUtil.quickRegistrarByClassName(InitContextInterceptor.class
+                , PathCheckInterceptor.class, RequestCountInterceptor.class
         , GlobalRequestExceptionHandler.class, WebMvcConfigImpl.class);
     }
 }

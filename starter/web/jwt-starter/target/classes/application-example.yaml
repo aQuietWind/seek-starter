@@ -1,0 +1,29 @@
+seek:
+  starter:
+    starter:
+      web:
+        jwt:
+          starter:
+            config:
+              token-store:
+                name: "jwt:token:store:"
+                duration-millis:
+              token-secret-key-store:
+                name: "jwt:secretKey:store:"
+                duration-millis:
+              token-secret-key-message:
+                name: "jwt:secretKey:store:message:"
+                duration-millis:
+              token-secret-key-update:
+                name: "jwt:secretKey:store:update:"
+                duration-millis:
+              secretKeySize: 40
+              jwt-roles:
+                - roleName: user
+                  subject: user-subject
+                  # 7天有效期
+                  token-duration-millis: 604800000
+                - roleName: admin
+                  subject: admin-subject
+                  # 7天有效期
+                  token-duration-millis: 604800000

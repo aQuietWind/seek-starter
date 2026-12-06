@@ -33,7 +33,6 @@ public class PropertiesConfig {
     public void init(){
         for (JWTRoleData jwtRoleData:jwtRoles){
             jwtRolesMap.put(jwtRoleData.getRoleName(),jwtRoleData);
-            System.err.println(jwtRoleData);
         }
     }
 

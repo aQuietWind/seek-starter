@@ -60,12 +60,16 @@ public class TokenTemplate {
     //统一进行token的获取与Redis存储
     //发放登录信息
     public String getAndRecordToken(Long tokenId, HttpServletResponse response,String roleName){
+        System.err.println(1);
         //获取token，并且放在请求头上
         String token= createToken(tokenId,roleName);
+        System.err.println(2);
         // 构建Servlet Cookie
         putTokenCookieOnResponse(token,response);
+        System.err.println(3);
         //存储token于Redis
         recordToken(roleName,tokenId,token);
+        System.err.println(4);
         return token;
     }
 
