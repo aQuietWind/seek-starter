@@ -8,5 +8,7 @@ import seek.starter.starter.mq.rabbitmq.error.system.starter.configuration.Prope
 public class ErrorConsumer {
 
     @RabbitListener(queues=PropertiesConfig.ErrorQueueDestination)
-    public void listen(){}
+    public void listen(){
+
+    }
 }

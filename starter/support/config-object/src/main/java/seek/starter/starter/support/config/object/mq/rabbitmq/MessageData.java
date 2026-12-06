@@ -16,9 +16,7 @@ public class MessageData<T> {
     private DestinationData delayDestination=null;
     private Integer delayLevel=null;
     private Long version=null;
-    public MessageData(T message){
-        this.message = message;
-    }
+    private String messageId;
     public MessageData(T message, DestinationData destination){
         this.message = message;
         this.destination = destination;

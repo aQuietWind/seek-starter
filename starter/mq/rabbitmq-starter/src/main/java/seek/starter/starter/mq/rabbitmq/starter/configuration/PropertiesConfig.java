@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import seek.starter.starter.mq.rabbitmq.starter.enums.DelayPropertiesEnum;
 import seek.starter.starter.mq.rabbitmq.starter.enums.PackageEnum;
+import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.BindingData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.DestinationData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.ExchangeData;
@@ -19,6 +20,7 @@ import seek.starter.starter.support.config.object.mq.rabbitmq.QueueData;
 public class PropertiesConfig {
     private ExchangeData errorExchange=new ExchangeData("ex.error",null);
     private String converterPackage="seek.util";
+    private RedisKeyData messageIdKey=new RedisKeyData("rabbitMQ:message:id",null);
     private DelayProperties delay=new DelayProperties();
 
     @Data
@@ -80,5 +82,10 @@ public class PropertiesConfig {
                 new DestinationData(delayExchange.getExchangeName(),DelayPropertiesEnum.Level_Nine_Thirty_Minutes.levelKey),
                 new DestinationData(delayExchange.getExchangeName(),DelayPropertiesEnum.Level_Ten_One_Hour.levelKey)
         };
+
+        public DestinationData getDelayDestination(int level){
+            return destinations[level-1];
+        }
+
     }
 }

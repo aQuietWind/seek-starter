@@ -32,6 +32,10 @@
             <groupId>seek.starter.starter.support</groupId>
             <artifactId>register-bean-util</artifactId>
         </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.db</groupId>
+            <artifactId>redis-starter</artifactId>
+        </dependency>
     </dependencies>
 
 </project>

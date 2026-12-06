@@ -17,7 +17,6 @@ import java.util.function.Function;
 
 
 public class JvmCaffeineParent<K, V> {
-    public static final String caffeineFail="caffeineFailResult";
     private final RedisCaffeine<K,V> redisCaffeine;
     private final CaffeineData setting;
     private static final ObjectMapper mapper;
