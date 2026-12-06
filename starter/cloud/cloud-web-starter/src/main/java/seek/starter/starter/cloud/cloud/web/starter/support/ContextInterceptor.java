@@ -25,11 +25,10 @@ public class ContextInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object Handle)throws Exception{
         // 获取Context上下文
         String contextJson=request.getHeader(propertiesConfig.getRequestHeaderRequestContextName());
-        if (true)return true;
         if (contextJson==null)return false;
         RequestContext context;
         try {
-            context  = objectMapper.readValue(contextJson,RequestContext.class);
+            context=objectMapper.readValue(contextJson,RequestContext.class);
         }catch (Exception e){
             log.error("不合理异常出现于ContextInterceptor:{}",e.getMessage(),e);
             return false;
