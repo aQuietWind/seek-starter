@@ -14,8 +14,9 @@ public class RedisHashTemplate {
         this.stringRedisTemplate = stringRedisTemplate;
     }
 
-    public<T> T getOneColumn(RedisKeyData redisKeyData,Object id,String columnName) {
-        return (T) stringRedisTemplate.opsForHash().get(redisKeyData.getRedisKey(id), columnName);
+    public String getOneColumn(RedisKeyData redisKeyData,Object id,String columnName) {
+        Object result=stringRedisTemplate.opsForHash().get(redisKeyData.getRedisKey(id), columnName);
+        return result==null?null:result.toString();
     }
 
     public List<Object> getColumn(RedisKeyData redisKeyData, Object id, String ... columnName) {

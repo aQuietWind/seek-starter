@@ -76,8 +76,8 @@ public class SecretKeyStore {
     private SecretKey storeKeyByVersion(ConcurrentHashMap<Integer,SecretKey> map,String roleName, int version) {
         //从limitStore获取密钥字符串
         String stringSecretKey=stringKeyStores.get(roleName).getByVersion(version);
+        //如何limitStore不存在,则从redis中直接获取原密钥字符串
         if(stringSecretKey==null){
-            //从redis中直接获取原密钥字符串
             stringSecretKey=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyStore(),roleName,String.valueOf(version));
             //存于limitStore
             if (stringSecretKey!=null) stringKeyStores.get(roleName).putOne(new Container<>(version,stringSecretKey));
@@ -97,7 +97,7 @@ public class SecretKeyStore {
         Integer newCurrentVersion=stringNewCurrentVersion==null?null:Integer.parseInt(stringNewCurrentVersion);
         if (newCurrentVersion==null) throw new BizException(ErrorCodeEnum.DATA_IS_EMPTY,"未初始化数据");
         //判断是否符合密钥更新条件
-        if (stringKeyStores.get(roleName).getCurrentVersion()>=newCurrentVersion)return ;
+        if (stringKeyStores.get(roleName).getCurrentVersion()>=newCurrentVersion)return;
         else{
             //存放该密钥
             stringKeyStores.get(roleName).putOne(new Container<>(
@@ -119,7 +119,6 @@ public class SecretKeyStore {
                 map.remove(newCurrentVersion-RedisSecretKeyStoreEnum.StoreMax-2);
             }
         }
-        System.err.println(stringKeyStores.get(roleName));
     }
 
     //根据版本获取使用的密钥
@@ -145,10 +144,11 @@ public class SecretKeyStore {
 
     //更新密钥
     private void updateUseNow(String roleName) {
-        //检查是否符合时间，然后上锁
+        //获取下次更新时间
         String nextUpdateStamp=redisHashTemplate.getOneColumn(propertiesConfig.getTokenSecretKeyMessage()
                 ,roleName
                 ,RedisSecretKeyStoreEnum.Next_Update_Time);
+        //检查是否符合时间，然后上锁
         if (nextUpdateStamp==null||Long.parseLong(nextUpdateStamp)<=System.currentTimeMillis()) {
             redissonTemplate.lock(propertiesConfig.getTokenSecretKeyUpdate(),roleName,()->{
                 //开始添加新密钥
@@ -189,15 +189,11 @@ public class SecretKeyStore {
     }
 
     public synchronized void startSyncUseNow() {
-        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
-            syncUseNow(jwtRoleData.getRoleName());
-        }
+        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) syncUseNow(jwtRoleData.getRoleName());
     }
 
     public synchronized void startUpdateUseNow() {
-        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) {
-            updateUseNow(jwtRoleData.getRoleName());
-        }
+        for (JWTRoleData jwtRoleData : propertiesConfig.getJwtRoles()) updateUseNow(jwtRoleData.getRoleName());
     }
 
 

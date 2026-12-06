@@ -57,32 +57,27 @@ public class TokenTemplate {
                 ,""+propertiesConfig.getJwtGlobalData().getMaxStore(),token, ""+ System.currentTimeMillis());     //ARGV参数
     }
 
-    //统一进行token的获取与Redis存储
-    //发放登录信息
+    //统一进行token的获取与Redis存储,发放登录信息
     public String getAndRecordToken(Long tokenId, HttpServletResponse response,String roleName){
-        System.err.println(1);
         //获取token，并且放在请求头上
         String token= createToken(tokenId,roleName);
-        System.err.println(2);
         // 构建Servlet Cookie
         putTokenCookieOnResponse(token,response);
-        System.err.println(3);
         //存储token于Redis
         recordToken(roleName,tokenId,token);
-        System.err.println(4);
         return token;
     }
 
     //检查token
     public JWTTemplate.TokenResult checkToken(String token){
-        if (token==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+        if (token==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED,"token为空");
         JWTTemplate.TokenResult result=jwtTemplate.jwtCheckByList(token);
-        if (result==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+        if (result==null) throw new BizException(ErrorCodeEnum.UNAUTHORIZED,"token非法");
         //检验redis是否存在该token
         if(redisZsetTemplate.getByScore(propertiesConfig.getTokenStore(),
                 result.getRoleName()+":"+result.getTokenId()
                 ,token) ==null){
-            throw new BizException(ErrorCodeEnum.UNAUTHORIZED);
+            throw new BizException(ErrorCodeEnum.UNAUTHORIZED,"token未登记");
         }
         return result;
     }
