@@ -5,6 +5,8 @@ seek:
         rabbitmq:
           starter:
             config:
+              messageIdKey:
+                name: "rabbitMQ:message:id"
               error-exchange:
                 exchange-name: ex.error
               package: seek.util

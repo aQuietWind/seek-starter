@@ -8,15 +8,14 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class MessageData<T> {
+    private String messageId;
     private T message;
     private DestinationData destination;
-    private Integer retryCount=0;
-    private Integer redeliverCount=0;
-    private Integer ttl=null;
     private DestinationData delayDestination=null;
     private Integer delayLevel=null;
+    private Integer redeliverCount=0;
     private Long version=null;
-    private String messageId;
+    private Long ttlMillis =null;
     public MessageData(T message, DestinationData destination){
         this.message = message;
         this.destination = destination;

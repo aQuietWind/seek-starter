@@ -2,7 +2,7 @@ spring:
   datasource:
     driver-class-name: org.postgresql.Driver
     # jdbc格式：jdbc:postgresql://ip:端口/数据库名?参数
-    url: jdbc:postgresql://127.0.0.1:5432/test_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://127.0.0.1:5432/seek_starter_rabbitmq_error_system?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: postgres
     password: 123456
 

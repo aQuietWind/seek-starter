@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/caffeine-starter/src/main/java/seek/starter/starter/common/caffeine/starter/core/JvmCaffeineParent.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/caffeine-starter/src/main/java/seek/starter/starter/common/caffeine/starter/core/JvmCaffeineParent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/autoconfigure/AutoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/autoconfigure/AutoConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/resources/application-example.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/support/config-object/src/main/java/seek/starter/starter/support/config/object/mq/rabbitmq/MessageData.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/config-object/src/main/java/seek/starter/starter/support/config/object/mq/rabbitmq/MessageData.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,8 +22,8 @@
       <list>
         <option value="package-info" />
         <option value="AnnotationType" />
-        <option value="Interface" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -38,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0002671615481593" />
-      <entry key="MS500" value="1.1929100363559764" />
-      <entry key="S2" value="1.6737015781014186" />
-      <entry key="S5" value="2.012733619641971" />
-      <entry key="S10" value="2.327940644817688" />
-      <entry key="S30" value="2.8264902190875754" />
-      <entry key="S60" value="3.2560237907890413" />
-      <entry key="M2" value="4.229369706435024" />
-      <entry key="M5" value="8.279237545416738" />
-      <entry key="M10" value="14.64315571614017" />
-      <entry key="M15" value="20.493007404713996" />
-      <entry key="M30" value="37.287082506052094" />
-      <entry key="H1" value="66.84148309448882" />
-      <entry key="H2" value="120.0492216214944" />
-      <entry key="H4" value="243.79992440170884" />
-      <entry key="D1" value="1556.5010189692855" />
-      <entry key="W1" value="2789.3203560735687" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000000000718" />
+      <entry key="S5" value="1.000013882241986" />
+      <entry key="S10" value="1.0037269073660993" />
+      <entry key="S30" value="1.1657407007980471" />
+      <entry key="S60" value="1.5195347237533552" />
+      <entry key="M2" value="2.1038435490063723" />
+      <entry key="M5" value="2.9550348407535445" />
+      <entry key="M10" value="4.260274973869528" />
+      <entry key="M15" value="7.7690805097531195" />
+      <entry key="M30" value="28.455264672679416" />
+      <entry key="H1" value="75.34645441264438" />
+      <entry key="H2" value="150.6057560079984" />
+      <entry key="H4" value="285.89188871884636" />
+      <entry key="D1" value="1606.7529104080027" />
+      <entry key="W1" value="2904.9253865475252" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5649959782645355E-125" />
-      <entry key="S2" value="7.344491653064466E-32" />
-      <entry key="S5" value="4.926873443222604E-13" />
-      <entry key="S10" value="9.835685065841458E-7" />
-      <entry key="S30" value="0.020599769670719158" />
-      <entry key="S60" value="0.37820062137039673" />
-      <entry key="M2" value="2.280118590430445" />
-      <entry key="M5" value="9.21160666123894" />
-      <entry key="M10" value="18.31658894773003" />
-      <entry key="M15" value="26.873780110626594" />
-      <entry key="M30" value="52.34185530823616" />
-      <entry key="H1" value="95.69377264772456" />
-      <entry key="H2" value="164.35920714138464" />
-      <entry key="H4" value="307.5346934472298" />
-      <entry key="D1" value="1639.3933988075853" />
-      <entry key="W1" value="2783.1479068368826" />
+      <entry key="MS100" value="1.0422750898414831E-254" />
+      <entry key="MS500" value="1.5980724762264253E-51" />
+      <entry key="S2" value="1.9993973765091614E-13" />
+      <entry key="S5" value="8.32452855106008E-6" />
+      <entry key="S10" value="0.002885225909882982" />
+      <entry key="S30" value="0.14236173575472297" />
+      <entry key="S60" value="0.3773085418523201" />
+      <entry key="M2" value="0.6142545244656352" />
+      <entry key="M5" value="0.8273559435970537" />
+      <entry key="M10" value="1.3223285693570705" />
+      <entry key="M15" value="3.38491751069781" />
+      <entry key="M30" value="19.42376420763811" />
+      <entry key="H1" value="65.20500396784124" />
+      <entry key="H2" value="149.10255711640775" />
+      <entry key="H4" value="302.99902893920114" />
+      <entry key="D1" value="1652.1712459910418" />
+      <entry key="W1" value="2864.9348880645675" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.007758535447599647" />
-      <entry key="MS500" value="0.39107806663405936" />
-      <entry key="S2" value="1.1288475333362382" />
-      <entry key="S5" value="1.7054880951594922" />
-      <entry key="S10" value="2.1476318501951606" />
-      <entry key="S30" value="2.777658879038776" />
-      <entry key="S60" value="3.5935920302205817" />
-      <entry key="M2" value="6.4752617022956995" />
-      <entry key="M5" value="17.454572723808106" />
-      <entry key="M10" value="32.92443614150584" />
-      <entry key="M15" value="47.33077218468393" />
-      <entry key="M30" value="89.59066211976975" />
-      <entry key="H1" value="162.49874803214283" />
-      <entry key="H2" value="284.37613184161006" />
-      <entry key="H4" value="551.3026962507843" />
-      <entry key="D1" value="3195.862702239482" />
-      <entry key="W1" value="5572.460492749908" />
+      <entry key="MS100" value="1.6903861524856866E-9" />
+      <entry key="MS500" value="0.017603425445269993" />
+      <entry key="S2" value="0.36424977847532974" />
+      <entry key="S5" value="0.667687139980776" />
+      <entry key="S10" value="0.8233964182514572" />
+      <entry key="S30" value="1.2372048365823243" />
+      <entry key="S60" value="1.854784824156516" />
+      <entry key="M2" value="2.692240718495513" />
+      <entry key="M5" value="3.769380459047522" />
+      <entry key="M10" value="5.574400721773034" />
+      <entry key="M15" value="11.14514850570947" />
+      <entry key="M30" value="47.86233175779791" />
+      <entry key="H1" value="140.5257208149278" />
+      <entry key="H2" value="299.67908303858536" />
+      <entry key="H4" value="588.8600619585053" />
+      <entry key="D1" value="3258.8925344819045" />
+      <entry key="W1" value="5769.852329812522" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -107,61 +111,66 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Maven.ai-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-aop-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-common-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-web-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.argument-check-web-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.bom [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cloud-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cloud-web-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cloud-web-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cloud-web-starter [site].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.common-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.common-util [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.db-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.elasticsearch-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.gateway-impl-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.gateway-impl-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.jwt-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.jwt-starter [site].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.mq-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.rabbitmq-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-aop-help-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-redisson-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-redisson-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.redis-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-bom [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:commit].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:set].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.starter [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.web-bom [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.web-starter [deploy].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/Projects/seek-starter/starter/web/web-starter/src/main/java/seek/starter/starter/web/web/starter/support&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;模块&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.javacompiler&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.ai-bom [deploy].executor": "Run",
+    "Maven.argument-check-aop-starter [deploy].executor": "Run",
+    "Maven.argument-check-common-starter [deploy].executor": "Run",
+    "Maven.argument-check-web-starter [clean].executor": "Run",
+    "Maven.argument-check-web-starter [deploy].executor": "Run",
+    "Maven.bom [clean].executor": "Run",
+    "Maven.bom [deploy].executor": "Run",
+    "Maven.cloud-bom [deploy].executor": "Run",
+    "Maven.cloud-web-starter [clean].executor": "Run",
+    "Maven.cloud-web-starter [deploy].executor": "Run",
+    "Maven.cloud-web-starter [site].executor": "Run",
+    "Maven.common-bom [deploy].executor": "Run",
+    "Maven.common-util [deploy].executor": "Run",
+    "Maven.db-bom [deploy].executor": "Run",
+    "Maven.elasticsearch-starter [deploy].executor": "Run",
+    "Maven.gateway-impl-starter [clean].executor": "Run",
+    "Maven.gateway-impl-starter [deploy].executor": "Run",
+    "Maven.jwt-starter [deploy].executor": "Run",
+    "Maven.jwt-starter [site].executor": "Run",
+    "Maven.mq-bom [deploy].executor": "Run",
+    "Maven.rabbitmq-starter [deploy].executor": "Run",
+    "Maven.redis-aop-help-starter [deploy].executor": "Run",
+    "Maven.redis-redisson-starter [clean].executor": "Run",
+    "Maven.redis-redisson-starter [deploy].executor": "Run",
+    "Maven.redis-starter [deploy].executor": "Run",
+    "Maven.seek-bom [deploy].executor": "Run",
+    "Maven.seek-bom [install].executor": "Run",
+    "Maven.seek-starter [clean].executor": "Run",
+    "Maven.seek-starter [deploy].executor": "Run",
+    "Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:commit].executor": "Run",
+    "Maven.seek-starter [org.codehaus.mojo:versions-maven-plugin:2.16.2:set].executor": "Run",
+    "Maven.starter [clean].executor": "Run",
+    "Maven.web-bom [deploy].executor": "Run",
+    "Maven.web-starter [deploy].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Projects/seek-starter/starter/web/web-starter/src/main/java/seek/starter/starter/web/web/starter/support",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "模块",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.projectsettings.compiler.javacompiler"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
+    ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\Projects\seek-starter\starter\web\web-starter\src\main\java\seek\starter\starter\web\web\starter\support" />
