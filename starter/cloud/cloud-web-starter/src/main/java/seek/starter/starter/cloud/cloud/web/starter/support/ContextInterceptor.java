@@ -29,12 +29,11 @@ public class ContextInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object Handle)throws Exception{
         // 获取Context上下文
         String contextJson=request.getHeader(propertiesConfig.getRequestHeaderRequestContextName());
-        RequestContext context;
         if (contextJson==null) {
             log.warn("空context尝试进入该服务");
             return WebInterceptorUtil.defaultRespondErrorResult(response);
         }
-        context=objectMapper.readValue(contextJson,RequestContext.class);
+        RequestContext context=objectMapper.readValue(contextJson,RequestContext.class);
         //放入context上下文
         RequestContextStore.set(context);
         boolean ableInto=context.isAbleSkip()||context.getTokenId() != null;

@@ -29,7 +29,7 @@ public class PathCheckInterceptor implements HandlerInterceptor {
         RequestContext context= RequestContextStore.get();
         //检查是否需要跳过检查
         context.setAbleSkip(propertiesConfig.checkAllowPath(context.getRequestPath()));
-        if (!propertiesConfig.checkRejectPath(context.getRequestPath())) {
+        if (propertiesConfig.checkRejectPath(context.getRequestPath())) {
             return WebInterceptorUtil.respondErrorResult(response, ErrorCodeEnum.BAD_REQUEST_PATH,"该路径无法进入");
         }
         return true;

@@ -3,6 +3,7 @@ package seek.starter.starter.web.web.starter.support.interceptor;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.annotation.Order;
@@ -15,6 +16,7 @@ import seek.starter.starter.web.web.starter.enums.OrderEnum;
 
 import java.util.Objects;
 
+@Slf4j
 @Order(OrderEnum.ORDER_STATUS_INIT)
 public class InitContextInterceptor implements HandlerInterceptor {
 
@@ -40,6 +42,7 @@ public class InitContextInterceptor implements HandlerInterceptor {
 
     @Override
     public void afterCompletion(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handle, Exception ex)throws Exception{
+        log.info("context:{} ,离开服务",RequestContextStore.get());
         RequestContextStore.remove();
     }
 }

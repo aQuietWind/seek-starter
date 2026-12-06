@@ -16,9 +16,8 @@ import java.util.HashSet;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PropertiesConfig {
-
     private String requestHeaderIpAddressName="x-forwarded-for";
-    private String requestHeaderTokenName="token";
+    private String requestCookieTokenName ="seek-token";
     private String requestHeaderRequestContextName="request-context";
     private HashSet<String> allowPath=new HashSet<>();
     private HashSet<String> rejectPath=new HashSet<>();
@@ -41,6 +40,12 @@ public class PropertiesConfig {
         return rejectPath.contains(path);
     }
 
+    @PostConstruct
+    public void init(){
+        ipBlack.syncData();
+        idBlack.syncData();
+    }
+
     @Data
     @AllArgsConstructor
     public static class BlackData{
@@ -59,8 +64,7 @@ public class PropertiesConfig {
             this.requestCountRedisKey = requestCountRedisKey;
             this.caffeineSetting=caffeineSetting;
         }
-        @PostConstruct
-        public void init(){
+        public void syncData(){
             blackCaffeineRedisKey.setDurationMillis((long) blackMillis);
             requestCountRedisKey.setDurationMillis(1000*60L);
             blackMillis=blackHours*(60*60*1000);
