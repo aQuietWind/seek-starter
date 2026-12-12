@@ -5,12 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/autoconfigure/AutoConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/autoconfigure/AutoConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageRecordMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorHandleRuleMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/resources/application-example.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/config-object/src/main/java/seek/starter/starter/support/config/object/mq/rabbitmq/MessageData.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/config-object/src/main/java/seek/starter/starter/support/config/object/mq/rabbitmq/MessageData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/core/mapper/ErrorMessageRecordMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/core/mapper/ErrorHandleRuleMapper.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +21,8 @@
       <list>
         <option value="package-info" />
         <option value="AnnotationType" />
-        <option value="Class" />
         <option value="Interface" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -43,60 +42,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000000718" />
-      <entry key="S5" value="1.000013882241986" />
-      <entry key="S10" value="1.0037269073660993" />
-      <entry key="S30" value="1.1657407007980471" />
-      <entry key="S60" value="1.5195347237533552" />
-      <entry key="M2" value="2.1038435490063723" />
-      <entry key="M5" value="2.9550348407535445" />
-      <entry key="M10" value="4.260274973869528" />
-      <entry key="M15" value="7.7690805097531195" />
-      <entry key="M30" value="28.455264672679416" />
-      <entry key="H1" value="75.34645441264438" />
-      <entry key="H2" value="150.6057560079984" />
-      <entry key="H4" value="285.89188871884636" />
-      <entry key="D1" value="1606.7529104080027" />
-      <entry key="W1" value="2904.9253865475252" />
+      <entry key="MS500" value="1.00000012239103" />
+      <entry key="S2" value="1.0266529981080308" />
+      <entry key="S5" value="1.364467143226991" />
+      <entry key="S10" value="2.182427231045377" />
+      <entry key="S30" value="6.285314870200598" />
+      <entry key="S60" value="11.71090466233638" />
+      <entry key="M2" value="20.099121224302667" />
+      <entry key="M5" value="35.810523525448005" />
+      <entry key="M10" value="50.173288993399076" />
+      <entry key="M15" value="58.50467162936977" />
+      <entry key="M30" value="75.08173149150976" />
+      <entry key="H1" value="110.08396872362343" />
+      <entry key="H2" value="181.3781857209558" />
+      <entry key="H4" value="317.050076278171" />
+      <entry key="D1" value="1639.5079509020452" />
+      <entry key="W1" value="2981.4558542891546" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0422750898414831E-254" />
-      <entry key="MS500" value="1.5980724762264253E-51" />
-      <entry key="S2" value="1.9993973765091614E-13" />
-      <entry key="S5" value="8.32452855106008E-6" />
-      <entry key="S10" value="0.002885225909882982" />
-      <entry key="S30" value="0.14236173575472297" />
-      <entry key="S60" value="0.3773085418523201" />
-      <entry key="M2" value="0.6142545244656352" />
-      <entry key="M5" value="0.8273559435970537" />
-      <entry key="M10" value="1.3223285693570705" />
-      <entry key="M15" value="3.38491751069781" />
-      <entry key="M30" value="19.42376420763811" />
-      <entry key="H1" value="65.20500396784124" />
-      <entry key="H2" value="149.10255711640775" />
-      <entry key="H4" value="302.99902893920114" />
-      <entry key="D1" value="1652.1712459910418" />
-      <entry key="W1" value="2864.9348880645675" />
+      <entry key="MS100" value="1.721491439656418E-116" />
+      <entry key="MS500" value="7.033653560296756E-24" />
+      <entry key="S2" value="1.6329043182691626E-6" />
+      <entry key="S5" value="0.005430810923797498" />
+      <entry key="S10" value="0.1106878737419618" />
+      <entry key="S30" value="1.4197904336940106" />
+      <entry key="S60" value="3.343551406307897" />
+      <entry key="M2" value="6.065665127635217" />
+      <entry key="M5" value="12.485626776219556" />
+      <entry key="M10" value="20.667388874606257" />
+      <entry key="M15" value="26.221415244996326" />
+      <entry key="M30" value="38.708337588699585" />
+      <entry key="H1" value="70.08594129237574" />
+      <entry key="H2" value="144.34459112847955" />
+      <entry key="H4" value="294.6577635739197" />
+      <entry key="D1" value="1647.2492210083465" />
+      <entry key="W1" value="2905.673880733002" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.6903861524856866E-9" />
-      <entry key="MS500" value="0.017603425445269993" />
-      <entry key="S2" value="0.36424977847532974" />
-      <entry key="S5" value="0.667687139980776" />
-      <entry key="S10" value="0.8233964182514572" />
-      <entry key="S30" value="1.2372048365823243" />
-      <entry key="S60" value="1.854784824156516" />
-      <entry key="M2" value="2.692240718495513" />
-      <entry key="M5" value="3.769380459047522" />
-      <entry key="M10" value="5.574400721773034" />
-      <entry key="M15" value="11.14514850570947" />
-      <entry key="M30" value="47.86233175779791" />
-      <entry key="H1" value="140.5257208149278" />
-      <entry key="H2" value="299.67908303858536" />
-      <entry key="H4" value="588.8600619585053" />
-      <entry key="D1" value="3258.8925344819045" />
-      <entry key="W1" value="5769.852329812522" />
+      <entry key="MS100" value="0.45062523130541515" />
+      <entry key="MS500" value="0.852635011800622" />
+      <entry key="S2" value="0.98745014757868" />
+      <entry key="S5" value="1.3524019468668451" />
+      <entry key="S10" value="2.2747233672129576" />
+      <entry key="S30" value="7.67012489003965" />
+      <entry key="S60" value="15.015981870536354" />
+      <entry key="M2" value="26.125705601226723" />
+      <entry key="M5" value="48.254481051429906" />
+      <entry key="M10" value="70.80225113250333" />
+      <entry key="M15" value="84.69229582060018" />
+      <entry key="M30" value="113.7633459551473" />
+      <entry key="H1" value="180.14413934039064" />
+      <entry key="H2" value="325.69525818885876" />
+      <entry key="H4" value="611.6783792944499" />
+      <entry key="D1" value="3286.7258494170896" />
+      <entry key="W1" value="5887.121708756085" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -154,7 +153,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/Projects/seek-starter/starter/web/web-starter/src/main/java/seek/starter/starter/web/web/starter/support",
+    "last_opened_file_path": "D:/Projects/seek-starter/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/core/mapper",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -173,11 +172,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\seek-starter\starter\mq\rabbitmq-error-system-starter\src\main\resources\seek\starter\starter\mq\rabbitmq\error\system\core\mapper" />
       <recent name="D:\Projects\seek-starter\starter\web\web-starter\src\main\java\seek\starter\starter\web\web\starter\support" />
       <recent name="D:\Projects\seek-starter\starter\web\jwt-starter\src\main\resources" />
       <recent name="D:\Projects\seek-starter\starter\cloud" />
       <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources" />
-      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\java\seek\starter\starter\cloud\gateway\default\impl\starter" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources\META-INF" />

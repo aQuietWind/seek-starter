@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import seek.starter.starter.mq.rabbitmq.starter.enums.PackageEnum;
+import seek.starter.starter.support.config.object.common.caffeine.CaffeineData;
+import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.BindingData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.ExchangeData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.QueueData;
@@ -18,4 +20,7 @@ public class PropertiesConfig {
     public static final String ErrorQueueDestination="${"+PackageEnum.Full_Package_Prefix+"config.error-binding.queue-name}";
     private ExchangeData errorExchange=new ExchangeData("ex.error",ExchangeData.Fanout);
     private BindingData errorBinding=new BindingData(errorExchange,new QueueData("q.error"),null);
+
+    private CaffeineData ruleCaffeine=new CaffeineData(10000,60);
+    private RedisKeyData ruleCaffeineRedisKey=new RedisKeyData("rabbitmq:error:rule:caffeine:",5*60*1000L);
 }
