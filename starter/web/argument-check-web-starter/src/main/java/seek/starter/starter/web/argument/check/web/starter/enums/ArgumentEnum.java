@@ -14,6 +14,8 @@ public enum ArgumentEnum{
     RealAddress(CheckEnum.RealAddress,String.class),
     Password(CheckEnum.Password,String.class),
     CommonId(CheckEnum.CommonId,Long.class),
+    Start(CheckEnum.Start,Long.class),
+    Need(CheckEnum.Need,Integer.class),
     Cost(CheckEnum.Cost, Double.class),
     Image(CheckEnum.Image, MultipartFile.class),
     TxtFile(CheckEnum.TxtFile,String.class);
@@ -30,6 +32,8 @@ public enum ArgumentEnum{
         public static final String RealAddress="realAddress";
         public static final String Password="password";
         public static final String CommonId="commonId";
+        public static final String Start="start";
+        public static final String Need="need";
         public static final String Cost="cost";
         public static final String Image="image";
         public static final String TxtFile="txtFile";

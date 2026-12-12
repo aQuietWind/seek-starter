@@ -26,6 +26,8 @@ public class Stuff {
                 quickBuild(ArgumentEnum.RealAddress, propertiesConfig.getRealAddress()),
                 quickBuild(ArgumentEnum.Password, propertiesConfig.getPassword()),
                 quickBuild(ArgumentEnum.CommonId, propertiesConfig.getCommonId()),
+                quickBuild(ArgumentEnum.Start, propertiesConfig.getStart()),
+                quickBuild(ArgumentEnum.Need, propertiesConfig.getNeed()),
                 quickBuild(ArgumentEnum.Cost, propertiesConfig.getCost()),
                 quickBuild(ArgumentEnum.Image, propertiesConfig.getImage())
         );
