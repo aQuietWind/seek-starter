@@ -4,7 +4,7 @@ CREATE TABLE "t_error_message" (
     message_id bigserial PRIMARY KEY,
     data text NOT NULL ,
     queue_name varchar(50) NOT NULL,
-    redeliver_count integer NOT NULL DEFAULT 0,
+    redeliver_count integer NOT NULL DEFAULT 1,
     last_redeliver_time timestamptz NOT NULL DEFAULT now(),
     create_time timestamptz NOT NULL DEFAULT now()
 );

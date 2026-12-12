@@ -8,7 +8,7 @@ import java.util.List;
 
 @Mapper
 public interface ErrorMessageMapper {
-    public void add(ErrorMessage errorMessage);
+    public Integer add(ErrorMessage errorMessage);
     public List<ErrorMessage> getList(int start,int need);
     public List<ErrorMessage> seek(long messageId);
     public List<ErrorMessage> getListByRedeliverCount(int start,int need);

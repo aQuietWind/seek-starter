@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="seek.starter.starter.mq.rabbitmq.error.system.starter.core.mapper.ErrorHandleRuleMapper">
+
+    <!-- 全局统一字段映射 -->
+    <resultMap id="RuleResultMap" type="seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity.ErrorHandleRule">
+    </resultMap>
+
+    <select id="add" resultType="java.lang.Integer">
+        insert into "t_error_message"
+        (message_id,data,queue_name,redeliver_count)
+        values
+        (#{messageId},#{data},#{queue_name},#{redeliver_count})
+        ON CONFLICT (message_id) DO UPDATE SET
+        redeliver_count = t_error_message.redeliver_count + 1
+        RETURNING redeliver_count;
+    </select>
+
+    <select id="getUserDetailInfo" resultMap="UserResultMap">
+        select
+        user_id,
+        username,
+        sex,
+        header_image_addr,
+        birthday,
+        user_friend_amount,
+        ai_friend_amount,
+        create_time,
+        is_delete
+        from "user" where user_id=#{userId} and is_delete=false
+    </select>
+
+    <update id="updateUserHeader">
+        update "user" set header_image_addr=#{addr} where user_id=#{userId} and is_delete=false and header_image_addr
+        <if test="oldAddr!=null">=#{oldAddr}</if>
+        <if test="oldAddr==null">IS NULL</if>
+    </update>
+
+    <update id="deleteUser">
+        update "user" set is_delete=true, phone_number=concat(user_id,'删除',phone_number)
+        where user_id=#{userId} and is_delete=false
+    </update>
+
+    <select id="getHeaderPath" resultType="java.lang.String">
+        select header_image_addr from "user" where user_id=#{userId} and is_delete=false
+    </select>
+    <update id="changeUserFriendAmount">
+        update "user" set user_friend_amount=user_friend_amount+#{changeNumber} where user_id=#{userId} and is_delete=false
+    </update>
+
+
+
+
+
+
+
+</mapper>

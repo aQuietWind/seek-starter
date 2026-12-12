@@ -53,6 +53,14 @@ seek:
                     able-null: false
                     max-and-equal: 20000000000
                     min-and-equal: 10000000000
+                  start:
+                    able-null: false
+                    max-and-equal: 100000000000
+                    min-and-equal: 0
+                  need:
+                    able-null: false
+                    max-and-equal: 20
+                    min-and-equal: 10
                   cost:
                     able-null: false
                     max-and-equal: 10000
