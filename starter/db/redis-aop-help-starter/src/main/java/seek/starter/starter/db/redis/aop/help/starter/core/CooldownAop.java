@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
 import seek.starter.starter.common.common.starter.core.SecureHashGet;
 import seek.starter.starter.db.redis.aop.help.starter.enums.PackageEnum;
@@ -17,10 +18,12 @@ import seek.starter.starter.support.aop.starter.util.AopUtil;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
+import seek.starter.starter.support.aop.starter.enums.AopOrderEnum;
 
 import java.lang.reflect.Method;
 
 @Aspect
+@Order(AopOrderEnum.RedisCooldownCheckOrder)
 public class CooldownAop {
 
     @Pointcut("@annotation("+ PackageEnum.Full_Package_Prefix+"core.CooldownMark)")

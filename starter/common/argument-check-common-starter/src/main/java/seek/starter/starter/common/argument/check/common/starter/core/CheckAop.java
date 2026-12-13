@@ -6,12 +6,15 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.Order;
+import seek.starter.starter.support.aop.starter.enums.AopOrderEnum;
 import seek.starter.starter.support.argument.check.aop.starter.core.CheckMark;
 import seek.starter.starter.support.argument.check.aop.starter.core.CheckStore;
 import seek.starter.starter.support.argument.check.aop.starter.core.NormalCheckAop;
 import seek.starter.starter.support.argument.check.aop.starter.enums.PackageEnum;
 
 @Aspect
+@Order(AopOrderEnum.ArgumentCheckOrder)
 public class CheckAop extends NormalCheckAop {
 
     @Pointcut(
@@ -34,7 +37,7 @@ public class CheckAop extends NormalCheckAop {
     }
 
     @Override
-    @Around("checkPointCut")
+    @Around("checkPointCut()")
     public Object aopCheck(ProceedingJoinPoint pjp) throws Throwable {
         return checkArguments(pjp);
     }

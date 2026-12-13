@@ -2,11 +2,14 @@ package seek.starter.starter.support.argument.check.aop.starter.core;
 
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.Order;
 import seek.starter.starter.common.common.starter.core.SecureHashGet;
+import seek.starter.starter.support.aop.starter.enums.AopOrderEnum;
 import seek.starter.starter.support.aop.starter.util.AopUtil;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
+@Order(AopOrderEnum.ArgumentCheckOrder)
 public abstract class NormalCheckAop{
 
 

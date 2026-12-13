@@ -6,13 +6,16 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.Order;
 import org.springframework.web.bind.annotation.RequestParam;
+import seek.starter.starter.support.aop.starter.enums.AopOrderEnum;
 import seek.starter.starter.support.argument.check.aop.starter.core.CheckMark;
 import seek.starter.starter.support.argument.check.aop.starter.core.CheckStore;
 import seek.starter.starter.support.argument.check.aop.starter.core.NormalCheckAop;
 import seek.starter.starter.support.argument.check.aop.starter.enums.PackageEnum;
 
 @Aspect
+@Order(AopOrderEnum.ArgumentCheckOrder)
 public class ControllerCheckAop extends NormalCheckAop {
 
     @Pointcut(
