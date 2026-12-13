@@ -12,10 +12,9 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class ErrorMessage {
     @NonNull
-    private Long messageId;
+    private String messageId;
     @NonNull
     private String data;
-    @NonNull
     private String queueName;
     private Integer redeliverCount;
     private LocalDateTime lastRedeliverTime;

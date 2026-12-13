@@ -1,7 +1,12 @@
 package seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
+@Data
+@NoArgsConstructor
 public class ErrorHandleRule {
     private String queueName;
     private Integer delayLevel;

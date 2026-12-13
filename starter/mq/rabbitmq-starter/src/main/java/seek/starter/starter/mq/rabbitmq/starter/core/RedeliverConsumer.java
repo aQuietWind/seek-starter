@@ -18,6 +18,13 @@ public class RedeliverConsumer {
 
     @RabbitListener(queues = DelayPropertiesEnum.RedeliverPropertiesDestination)
     public <T> void redeliver(MessageData<T> messageData) {
-        mqTemplate.send(messageData);
+        //表示延时完成
+        messageData.ackCompleteDelay();
+        //进行重投
+        if (messageData.getDestination().getExchangeName()!=null){
+            mqTemplate.send(messageData);
+        }else {
+            mqTemplate.justSendQueue(messageData);
+        }
     }
 }

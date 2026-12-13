@@ -82,6 +82,9 @@ seek:
                       login:
                         name: "rabbitmq:error:login:cooldown:login:"
                         duration-millis: 3000
+                  authority:
+                    name: "admin"
+                    password: "adminPassword"
       web:
         jwt:
           starter:
