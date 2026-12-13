@@ -4,12 +4,11 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import seek.starter.starter.support.config.object.web.argument.check.DoubleCheckRule;
-import seek.starter.starter.support.config.object.web.argument.check.IntegerCheckRule;
-import seek.starter.starter.support.config.object.web.argument.check.LongCheckRule;
-import seek.starter.starter.support.config.object.web.argument.check.StringCheckRule;
+import seek.starter.starter.support.config.object.web.argument.check.*;
 import seek.starter.starter.web.argument.check.web.starter.enums.PackageEnum;
 import seek.starter.starter.web.argument.check.web.starter.support.MultiPartFileCheckRule;
+
+import java.time.LocalDateTime;
 
 
 @ConfigurationProperties(PackageEnum.Full_Package_Prefix +"config")
@@ -24,10 +23,11 @@ public class PropertiesConfig {
     private StringCheckRule description=new StringCheckRule(true,true,true,500,0);
     private StringCheckRule realAddress=new StringCheckRule(true,true,true,50,0);
     private StringCheckRule password=new StringCheckRule(false,false,false,20,0);
-    private LongCheckRule commonId=new LongCheckRule(false,2*idCapacity,idCapacity);
+    private LongCheckRule commonId=new LongCheckRule(false,2*idCapacity,0);
     private LongCheckRule start=new LongCheckRule(false,10*idCapacity,0);
     private IntegerCheckRule need=new IntegerCheckRule(false,20,10);
     private DoubleCheckRule cost=new DoubleCheckRule(false,10000,0,2);
+    private CheckRule<LocalDateTime> endTime= arg -> arg != null && !arg.isAfter(LocalDateTime.now());
     //3mb的数值,1mb是1048576
     private MultiPartFileCheckRule image=new MultiPartFileCheckRule(3145728,".img",".png",".jpg");
 

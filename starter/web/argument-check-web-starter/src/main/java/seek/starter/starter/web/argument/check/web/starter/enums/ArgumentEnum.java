@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDateTime;
+
 @Getter
 @AllArgsConstructor
 public enum ArgumentEnum{
@@ -17,6 +19,7 @@ public enum ArgumentEnum{
     Start(CheckEnum.Start,Long.class),
     Need(CheckEnum.Need,Integer.class),
     Cost(CheckEnum.Cost, Double.class),
+    EndTime(CheckEnum.EndTime, LocalDateTime.class),
     Image(CheckEnum.Image, MultipartFile.class),
     TxtFile(CheckEnum.TxtFile,String.class);
 
@@ -35,6 +38,7 @@ public enum ArgumentEnum{
         public static final String Start="start";
         public static final String Need="need";
         public static final String Cost="cost";
+        public static final String EndTime="endTime";
         public static final String Image="image";
         public static final String TxtFile="txtFile";
     }
