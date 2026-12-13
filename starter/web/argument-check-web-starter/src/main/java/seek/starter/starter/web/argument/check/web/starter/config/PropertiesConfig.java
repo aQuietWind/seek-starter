@@ -24,9 +24,10 @@ public class PropertiesConfig {
     private StringCheckRule realAddress=new StringCheckRule(true,true,true,50,0);
     private StringCheckRule password=new StringCheckRule(false,false,false,20,0);
     private LongCheckRule commonId=new LongCheckRule(false,2*idCapacity,0);
-    private LongCheckRule start=new LongCheckRule(false,10*idCapacity,0);
+    private LongCheckRule start=new LongCheckRule(false,Long.MAX_VALUE,0);
     private IntegerCheckRule need=new IntegerCheckRule(false,20,10);
     private DoubleCheckRule cost=new DoubleCheckRule(false,10000,0,2);
+    private CheckRule<LocalDateTime> startTime= arg -> arg != null && !arg.isBefore(LocalDateTime.now());
     private CheckRule<LocalDateTime> endTime= arg -> arg != null && !arg.isAfter(LocalDateTime.now());
     //3mb的数值,1mb是1048576
     private MultiPartFileCheckRule image=new MultiPartFileCheckRule(3145728,".img",".png",".jpg");

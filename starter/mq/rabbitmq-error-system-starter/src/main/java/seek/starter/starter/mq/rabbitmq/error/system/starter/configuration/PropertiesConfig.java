@@ -11,6 +11,8 @@ import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.BindingData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.ExchangeData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.QueueData;
+import seek.starter.starter.support.config.object.web.argument.check.IntegerCheckRule;
+import seek.starter.starter.support.config.object.web.argument.check.StringCheckRule;
 
 @ConfigurationProperties(PackageEnum.Full_Package_Prefix +"config")
 @Data
@@ -23,4 +25,15 @@ public class PropertiesConfig {
 
     private CaffeineData ruleCaffeine=new CaffeineData(10000,60);
     private RedisKeyData ruleCaffeineRedisKey=new RedisKeyData("rabbitmq:error:rule:caffeine:",5*60*1000L);
+
+    private ArgumentRule argumentRule=new ArgumentRule();
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ArgumentRule{
+        private StringCheckRule queueName=new StringCheckRule(false,false,false,50,0);
+        private IntegerCheckRule delayLevel=new IntegerCheckRule(false,10,-1);
+        private IntegerCheckRule maxRedeliverCount=new IntegerCheckRule(false,10,-1);
+    }
 }

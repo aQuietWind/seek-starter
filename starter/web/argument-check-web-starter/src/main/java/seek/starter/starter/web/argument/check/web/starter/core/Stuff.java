@@ -29,7 +29,8 @@ public class Stuff {
                 quickBuild(ArgumentEnum.Start, propertiesConfig.getStart()),
                 quickBuild(ArgumentEnum.Need, propertiesConfig.getNeed()),
                 quickBuild(ArgumentEnum.Cost, propertiesConfig.getCost()),
-                quickBuild(ArgumentEnum.Cost, propertiesConfig.getEndTime()),
+                quickBuild(ArgumentEnum.StartTime, propertiesConfig.getStartTime()),
+                quickBuild(ArgumentEnum.EndTime, propertiesConfig.getEndTime()),
                 quickBuild(ArgumentEnum.Image, propertiesConfig.getImage())
         );
     }

@@ -16,8 +16,8 @@ public enum DelayPropertiesEnum {
     Level_Ten_One_Hour("ten",3600*1000),
     ;
 
-    public String levelKey;
-    public long millisSeconds;
+    public final String levelKey;
+    public final long millisSeconds;
     public static final String RedeliverPropertiesDestination="${"+
             PackageEnum.Full_Package_Prefix+"config.delay.redeliver-binding.queue.queue-name}";
 }
