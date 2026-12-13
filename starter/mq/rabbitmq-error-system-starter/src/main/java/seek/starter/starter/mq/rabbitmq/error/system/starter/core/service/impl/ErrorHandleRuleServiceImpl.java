@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.mapper.ErrorHandleRuleMapper;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.service.ErrorHandleRuleService;
+import seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity.ErrorHandleRule;
 
 import java.util.List;
 
@@ -22,17 +23,17 @@ public class ErrorHandleRuleServiceImpl implements ErrorHandleRuleService {
     }
 
     @Override
-    public List<ErrorHandleRuleMapper> getList(int start, int need) {
+    public List<ErrorHandleRule> getList(int start, int need) {
         return errorHandleRuleMapper.getList(start, need);
     }
 
     @Override
-    public List<ErrorHandleRuleMapper> getListByCount(int start, int need) {
+    public List<ErrorHandleRule> getListByCount(int start, int need) {
         return errorHandleRuleMapper.getListByCount(start, need);
     }
 
     @Override
-    public ErrorHandleRuleMapper seek(String queueName) {
+    public ErrorHandleRule seek(String queueName) {
         return errorHandleRuleMapper.seek(queueName);
     }
 

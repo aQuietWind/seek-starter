@@ -29,7 +29,7 @@ public class ErrorMessageServiceImpl implements ErrorMessageService {
     }
 
     @Override
-    public List<ErrorMessage> seek(long messageId) {
+    public ErrorMessage seek(long messageId) {
         return errorMessageMapper.seek(messageId);
     }
 

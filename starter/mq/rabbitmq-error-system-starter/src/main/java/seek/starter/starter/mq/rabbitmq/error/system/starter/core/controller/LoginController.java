@@ -11,6 +11,7 @@ import seek.starter.starter.mq.rabbitmq.error.system.starter.core.service.LoginS
 import seek.starter.starter.mq.rabbitmq.error.system.starter.enums.CooldownDestinationEnum;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.enums.RequestPathEnum;
 import seek.starter.starter.support.argument.check.aop.starter.core.AbleCheckPointCut;
+import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.support.config.object.web.context.RequestContextStore;
 import seek.starter.starter.web.argument.check.web.starter.enums.ArgumentEnum;
 
@@ -27,8 +28,9 @@ public class LoginController {
     }
 
     @GetMapping(RequestPathEnum.Login_Login)
-    public void login(@RequestParam(ArgumentEnum.CheckEnum.Name) String name
+    public Result<Void> login(@RequestParam(ArgumentEnum.CheckEnum.Name) String name
             , @RequestParam(ArgumentEnum.CheckEnum.Password) String password, HttpServletResponse response) {
         loginService.login(RequestContextStore.get().getIpAddress(),name,password,response);
+        return Result.success();
     }
 }

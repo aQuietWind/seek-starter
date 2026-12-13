@@ -10,6 +10,7 @@ import seek.starter.starter.mq.rabbitmq.error.system.starter.enums.RequestPathEn
 import seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity.ErrorMessage;
 import seek.starter.starter.support.argument.check.aop.starter.core.AbleCheckPointCut;
 import seek.starter.starter.support.argument.check.aop.starter.core.CheckMark;
+import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.web.argument.check.web.starter.enums.ArgumentEnum;
 
 import java.time.LocalDateTime;
@@ -27,31 +28,31 @@ public class ErrorMessageController {
 
     @GetMapping(RequestPathEnum.Error_Message_List)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List,ableGlobal = true)
-    public List<ErrorMessage> getList(@RequestParam(ArgumentEnum.CheckEnum.Start) int start
+    public Result<List<ErrorMessage>> getList(@RequestParam(ArgumentEnum.CheckEnum.Start) int start
             , @RequestParam(ArgumentEnum.CheckEnum.Need) int need) {
-        return errorMessageService.getList(start, need);
+        return Result.success(errorMessageService.getList(start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_Seek)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_Seek,ableGlobal = true)
-    public List<ErrorMessage> seek(@RequestParam(RequestParamEnum.Message_Id)@CheckMark(ArgumentEnum.CheckEnum.Start) long messageId) {
-        return errorMessageService.seek(messageId);
+    public Result<ErrorMessage> seek(@RequestParam(RequestParamEnum.Message_Id)@CheckMark(ArgumentEnum.CheckEnum.Start) long messageId) {
+        return Result.success(errorMessageService.seek(messageId));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_List_By_Count)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List_By_Count,ableGlobal = true)
-    public List<ErrorMessage> getListByRedeliverCount(
+    public Result<List<ErrorMessage>> getListByRedeliverCount(
             @RequestParam(ArgumentEnum.CheckEnum.Start) int start
             , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
     ) {
-        return errorMessageService.getListByRedeliverCount(start, need);
+        return Result.success(errorMessageService.getListByRedeliverCount(start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_Count)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_Count,ableGlobal = true)
-    public Integer count(
+    public Result<Integer> count(
             @RequestParam(ArgumentEnum.CheckEnum.StartTime) LocalDateTime startTime
             , @RequestParam(ArgumentEnum.CheckEnum.EndTime)LocalDateTime endTime) {
-        return errorMessageService.count(startTime, endTime);
+        return Result.success(errorMessageService.count(startTime, endTime));
     }
 }
