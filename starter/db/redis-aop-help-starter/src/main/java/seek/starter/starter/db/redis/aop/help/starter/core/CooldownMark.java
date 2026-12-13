@@ -9,4 +9,5 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface CooldownMark {
     public String propertiesDestination() default "";
+    public boolean ableGlobal() default false;
 }

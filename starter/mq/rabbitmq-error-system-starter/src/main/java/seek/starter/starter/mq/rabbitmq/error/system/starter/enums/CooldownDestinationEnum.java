@@ -4,6 +4,7 @@ public class CooldownDestinationEnum {
     private static final String Cooldown_Destination = "seek.starter.starter.mq.rabbitmq.error.system.starter.config.cooldown.";
     private static final String Error_Message=Cooldown_Destination+"error-message.";
     private static final String Error_Handle_Rule=Cooldown_Destination+"error-handle-rule.";
+    private static final String Login=Cooldown_Destination+"login.";
 
     public static final String Error_Message_List=Error_Message+"list";
     public static final String Error_Message_Seek=Error_Message+"seek";
@@ -16,4 +17,6 @@ public class CooldownDestinationEnum {
     public static final String Error_Handle_Rule_Seek=Error_Handle_Rule+"seek";
     public static final String Error_Handle_Rule_Update=Error_Handle_Rule+"update";
     public static final String Error_Handle_Rule_Default=Error_Handle_Rule+"default";
+
+    public static final String Login_Login=Error_Handle_Rule+"login";
 }

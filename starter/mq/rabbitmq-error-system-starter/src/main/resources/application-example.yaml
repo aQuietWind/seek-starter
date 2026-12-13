@@ -78,3 +78,22 @@ seek:
                       default:
                         name: "rabbitmq:error:handleRule:cooldown:default:"
                         duration-millis: 300
+                    login:
+                      login:
+                        name: "rabbitmq:error:login:cooldown:login:"
+                        duration-millis: 3000
+      web:
+        jwt:
+          starter:
+            config:
+              jwt-roles:
+                - roleName: admin
+                  subject: admin-subject
+                  # 7天有效期
+                  token-duration-millis: 604800000
+        web:
+          starter:
+            config:
+              allow-path:
+                - "/test/example/1"
+                - "/test/example/2"

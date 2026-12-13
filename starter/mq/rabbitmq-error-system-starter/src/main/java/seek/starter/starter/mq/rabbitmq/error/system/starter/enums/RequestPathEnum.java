@@ -15,4 +15,8 @@ public class RequestPathEnum {
     public static final String Error_Message_List_By_Count = "/list/count";
     public static final String Error_Message_Seek = "/seek";
     public static final String Error_Message_Count = "/count";
+
+
+    public static final String Login = "/login";
+    public static final String Login_Login = "/login";
 }

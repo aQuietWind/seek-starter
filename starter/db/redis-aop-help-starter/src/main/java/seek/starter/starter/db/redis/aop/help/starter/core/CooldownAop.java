@@ -29,6 +29,7 @@ public class CooldownAop {
     @Pointcut("@annotation("+ PackageEnum.Full_Package_Prefix+"core.CooldownMark)")
     public void cooldownPointCut() {}
 
+    private static final int GlobalCooldownSign =-1;
     private final RedisTemplate redisTemplate;
     private final Binder binder;
     @Autowired
@@ -46,7 +47,8 @@ public class CooldownAop {
         parameterHash=new SecureHashGet<>(
                 method->{
                     //获取注解信息
-                    String prefixPath = method.getAnnotation(CooldownMark.class).propertiesDestination();
+                    CooldownMark cooldownMark=method.getAnnotation(CooldownMark.class);
+                    String prefixPath = cooldownMark.propertiesDestination();
                     //Spring自动装填
                     RedisKeyData redisKeyData = binder.bind(prefixPath, Bindable.of(RedisKeyData.class))
                             .orElseThrow(() -> new BizException(ErrorCodeEnum.DATA_NOT_FOUND,"冷却配置" + prefixPath+"不存在"));
@@ -57,6 +59,8 @@ public class CooldownAop {
                         IdMark idMark = mp.getParameterAnnotation(IdMark.class);
                         if (idMark != null) return new CooldownRedisKeyData(i,redisKeyData);
                     }
+                    //是否允许空参校验
+                    if (cooldownMark.ableGlobal()) return new CooldownRedisKeyData(GlobalCooldownSign,redisKeyData);
                     return new CooldownRedisKeyData(0,redisKeyData);
                 }, method->method
         );
@@ -75,7 +79,8 @@ public class CooldownAop {
 
     //校验参数
     private void cooldown(CooldownRedisKeyData key,Object[] args){
-        if (key.index()>=args.length)throw new BizException(ErrorCodeEnum.ERROR_USE,"无可使用参数进行冷却校验");
+        if (key.index()==GlobalCooldownSign)redisTemplate.checkCooldown(key.redisKeyData(),null);
+        if (key.index()>=args.length)throw new BizException(ErrorCodeEnum.ERROR_USE,"无可用参数进行冷却校验,或设置 ableGlobal=true");
         redisTemplate.checkCooldown(key.redisKeyData(),args[key.index()]);
     }
 

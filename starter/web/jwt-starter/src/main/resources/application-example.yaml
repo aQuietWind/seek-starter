@@ -23,6 +23,7 @@ seek:
                 duration-millis:
               secretKeySize: 40
               jwt-roles:
+                # 仅为示例
                 - roleName: user
                   subject: user-subject
                   # 7天有效期

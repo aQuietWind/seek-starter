@@ -29,6 +29,8 @@ public class PropertiesConfig {
 
     private ArgumentRule argumentRule=new ArgumentRule();
 
+    private Authority authority=new Authority();
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
@@ -40,8 +42,10 @@ public class PropertiesConfig {
 
     @Data
     @AllArgsConstructor
+    @NoArgsConstructor
     public static class Authority{
-        private String username="seek";
-        private String password="seekStarter";
+        public static final String Jwt_Role_Name="admin";
+        private String name="admin";
+        private String password="adminPassword";
     }
 }
