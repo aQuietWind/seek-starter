@@ -9,6 +9,6 @@ import seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity.Erro
 public class ErrorHandleRuleCaffeine extends JvmCaffeineParent<String,ErrorHandleRule> {
     @Autowired
     public ErrorHandleRuleCaffeine(RedisTemplate redisTemplate, PropertiesConfig propertiesConfig) {
-        super(redisTemplate, ErrorHandleRule.class,propertiesConfig.getRuleCaffeineRedisKey(),propertiesConfig.getRuleCaffeine());
+        super(redisTemplate, ErrorHandleRule.class,propertiesConfig.getRuleCaffeine());
     }
 }

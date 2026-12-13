@@ -11,12 +11,70 @@ seek:
     starter:
       mq:
         rabbitmq:
-          starter:
-            config:
-              error-exchange:
-                exchange-name: ex.error
-                type: fanout
-              error-binding:
-                exchange: ${seek.starter.starter.mq.rabbitmq.starter.config.error-exchange}
-                queue-name: q.error
-                routing-key: null
+          error:
+            system:
+              starter:
+                config:
+                  error-exchange:
+                    exchange-name: ex.error
+                    type: fanout
+                  error-binding:
+                    exchange: ${seek.starter.starter.mq.rabbitmq.starter.config.error-exchange}
+                    queue-name: q.error
+                    routing-key: null
+                  rule-caffeine:
+                    redis-key:
+                      name: "rabbitmq:error:rule:caffeine:"
+                      duration-millis: 300000
+                    jvm-setting:
+                      max-size: 10000
+                      expire-seconds: 60
+                  argument-rule:
+                    queue-name:
+                      regex:
+                      able-null: false
+                      able-empty: false
+                      need-trim: false
+                      max-and-equal-length: 50
+                      min-and-equal-length: 0
+                    delay-level:
+                      able-null: false
+                      max-and-equal: 10
+                      min-and-equal: -1
+                    max-redeliver-count:
+                      able-null: false
+                      max-and-equal: 10
+                      min-and-equal: 0
+                  cooldown:
+                    error-message:
+                      list:
+                        name: "rabbitmq:error:message:cooldown:list:"
+                        duration-millis: 200
+                      seek:
+                        name: "rabbitmq:error:message:cooldown:seek:"
+                        duration-millis: 400
+                      list-by-count:
+                        name: "rabbitmq:error:message:cooldown:listByCount:"
+                        duration-millis: 200
+                      count:
+                        name: "rabbitmq:error:message:cooldown:list:"
+                        duration-millis: 200
+                    error-handle-rule:
+                      add:
+                        name: "rabbitmq:error:handleRule:cooldown:add:"
+                        duration-millis: 300
+                      list:
+                        name: "rabbitmq:error:handleRule:cooldown:list:"
+                        duration-millis: 200
+                      seek:
+                        name: "rabbitmq:error:handleRule:cooldown:seek:"
+                        duration-millis: 400
+                      list-by-count:
+                        name: "rabbitmq:error:handleRule:cooldown:listByCount:"
+                        duration-millis: 200
+                      update:
+                        name: "rabbitmq:error:handleRule:cooldown:update:"
+                        duration-millis: 400
+                      default:
+                        name: "rabbitmq:error:handleRule:cooldown:default:"
+                        duration-millis: 300

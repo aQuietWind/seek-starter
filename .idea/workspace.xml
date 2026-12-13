@@ -5,66 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/bom/ai-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/ai-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/cloud-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/cloud-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/common-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/common-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/db-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/db-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/gather-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/gather-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/index/seek-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/index/seek-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/mq-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/mq-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/support-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/support-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bom/web-bom/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/bom/web-bom/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/ali-cloud-gateway-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/ali-cloud-rabbitmq-web-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/ali-cloud-rabbitmq-web-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/redis-plus-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/redis-plus-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gather/spring-web-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/gather/spring-web-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/ai/langchain4j-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/ai/langchain4j-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/ai/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/ai/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/ai/spring-ai-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/ai/spring-ai-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/cloud-web-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/cloud-web-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/feign-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/feign-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-impl-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/gateway-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/gateway-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/nacos-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/nacos-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/sentinel-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/sentinel-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/skywalking-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/ali-oss-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/ali-oss-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/argument-check-common-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/argument-check-common-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/caffeine-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/caffeine-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/common-util/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/common-util/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/event-respond-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/event-respond-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/common/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/elasticsearch-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/elasticsearch-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/mongodb-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/mongodb-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/mybatis-plus-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/mybatis-plus-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/redis-aop-help-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/redis-aop-help-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/redis-redisson-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/redis-redisson-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/db/redis-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/db/redis-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/kafka-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/kafka-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/common/caffeine-starter/src/main/java/seek/starter/starter/common/caffeine/starter/core/JvmCaffeineParent.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/common/caffeine-starter/src/main/java/seek/starter/starter/common/caffeine/starter/core/JvmCaffeineParent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorHandleRuleController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorHandleRuleController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorMessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorMessageController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/RequestPathEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/RequestPathEnum.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/java/seek/starter/starter/mq/rabbitmq/starter/enums/DelayPropertiesEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/java/seek/starter/starter/mq/rabbitmq/starter/enums/DelayPropertiesEnum.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rocketmq-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rocketmq-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/aop-util/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/aop-util/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/argument-check-aop-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/argument-check-aop-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/config-object/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/config-object/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/support/register-bean-util/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/support/register-bean-util/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/argument-check-web-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/argument-check-web-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/jwt-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/jwt-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/password-desensitization-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/password-desensitization-starter/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/web-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/web-starter/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/CooldownDestinationEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/CooldownDestinationEnum.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/ErrorHandleRuleCaffeine.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/ErrorHandleRuleCaffeine.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/application-example.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000524596" />
-      <entry key="MS500" value="1.0088917436724985" />
-      <entry key="S2" value="1.4132450497889713" />
-      <entry key="S5" value="2.155286097870364" />
-      <entry key="S10" value="2.7861579201642206" />
-      <entry key="S30" value="3.4969833340171514" />
-      <entry key="S60" value="3.733089364689801" />
-      <entry key="M2" value="3.8636851005561765" />
-      <entry key="M5" value="4.549958890487076" />
-      <entry key="M10" value="10.062825974529947" />
-      <entry key="M15" value="18.193813824368107" />
-      <entry key="M30" value="45.55868352193512" />
-      <entry key="H1" value="103.4522842997148" />
-      <entry key="H2" value="205.4108269844451" />
-      <entry key="H4" value="370.30726952428057" />
-      <entry key="D1" value="1730.0083357241565" />
-      <entry key="W1" value="3164.974332277122" />
+      <entry key="MS100" value="1.0000001508899443" />
+      <entry key="MS500" value="1.0432247079047186" />
+      <entry key="S2" value="1.461198642423388" />
+      <entry key="S5" value="1.858126345346988" />
+      <entry key="S10" value="2.2779262328198504" />
+      <entry key="S30" value="3.0811729605977463" />
+      <entry key="S60" value="4.001855462639908" />
+      <entry key="M2" value="8.725653845964732" />
+      <entry key="M5" value="26.86994973005075" />
+      <entry key="M10" value="50.74376482329976" />
+      <entry key="M15" value="69.51780168377557" />
+      <entry key="M30" value="112.44808894314859" />
+      <entry key="H1" value="180.28121965133434" />
+      <entry key="H2" value="292.9718106031957" />
+      <entry key="H4" value="471.7467105844073" />
+      <entry key="D1" value="1854.9790066992828" />
+      <entry key="W1" value="3336.5821440205605" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.9113475127042112E-5" />
-      <entry key="MS500" value="0.17925493157361932" />
-      <entry key="S2" value="1.4193393012476399" />
-      <entry key="S5" value="2.2155821947128786" />
-      <entry key="S10" value="2.5765244713519557" />
-      <entry key="S30" value="2.8512298751862555" />
-      <entry key="S60" value="2.924618690790957" />
-      <entry key="M2" value="2.963251396579461" />
-      <entry key="M5" value="3.7873403221925193" />
-      <entry key="M10" value="11.264585936591299" />
-      <entry key="M15" value="21.669756598429284" />
-      <entry key="M30" value="48.44819970220868" />
-      <entry key="H1" value="88.51546127074889" />
-      <entry key="H2" value="162.19540879495594" />
-      <entry key="H4" value="310.53246587585113" />
-      <entry key="D1" value="1671.1780985135474" />
-      <entry key="W1" value="3019.7128681636686" />
+      <entry key="MS100" value="1.3937645819525424E-24" />
+      <entry key="MS500" value="2.3475752899694495E-5" />
+      <entry key="S2" value="0.11474941824371541" />
+      <entry key="S5" value="0.6396635861897241" />
+      <entry key="S10" value="1.1842780324524913" />
+      <entry key="S30" value="2.035636001438938" />
+      <entry key="S60" value="2.439916626727231" />
+      <entry key="M2" value="2.897867550011532" />
+      <entry key="M5" value="6.5346220375319675" />
+      <entry key="M10" value="16.31916583339133" />
+      <entry key="M15" value="28.102653111614174" />
+      <entry key="M30" value="65.30751985011212" />
+      <entry key="H1" value="126.52866711524496" />
+      <entry key="H2" value="219.75566763811378" />
+      <entry key="H4" value="380.54735433890585" />
+      <entry key="D1" value="1757.656804626267" />
+      <entry key="W1" value="3151.9758266769377" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9925200796929336E-5" />
-      <entry key="MS500" value="0.18993444213948196" />
-      <entry key="S2" value="1.8675526943639476" />
-      <entry key="S5" value="3.5071276912594547" />
-      <entry key="S10" value="4.680487525098095" />
-      <entry key="S30" value="6.0109372567212045" />
-      <entry key="S60" value="6.46919283054397" />
-      <entry key="M2" value="6.727039774046052" />
-      <entry key="M5" value="8.289446248548746" />
-      <entry key="M10" value="21.277544934707063" />
-      <entry key="M15" value="39.80800522134617" />
-      <entry key="M30" value="93.9523084928969" />
-      <entry key="H1" value="191.9227075452812" />
-      <entry key="H2" value="367.5688226625636" />
-      <entry key="H4" value="680.8058112989579" />
-      <entry key="D1" value="3401.154497348139" />
-      <entry key="W1" value="6184.678844147042" />
+      <entry key="MS100" value="0.858565575284817" />
+      <entry key="MS500" value="1.0124903523621438" />
+      <entry key="S2" value="1.556551176426693" />
+      <entry key="S5" value="2.4692710959355493" />
+      <entry key="S10" value="3.4314346583877993" />
+      <entry key="S30" value="5.090649599269479" />
+      <entry key="S60" value="6.423782788923613" />
+      <entry key="M2" value="11.610125092340217" />
+      <entry key="M5" value="33.383202062293336" />
+      <entry key="M10" value="67.03130590486569" />
+      <entry key="M15" value="97.58246569733862" />
+      <entry key="M30" value="177.7083667528995" />
+      <entry key="H1" value="306.76165335592253" />
+      <entry key="H2" value="512.6845698067146" />
+      <entry key="H4" value="852.2561748588453" />
+      <entry key="D1" value="3612.6030449392083" />
+      <entry key="W1" value="6488.54937393403" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -241,11 +189,11 @@
       <recent name="D:\Projects\seek-starter\starter\web\common-arguement-check-starter\src\main\resources\META-INF" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.core" />
       <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.support.dto" />
       <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.core.controller" />
       <recent name="seek.starter.starter.cloud.cloud.web.starter.util" />
       <recent name="seek.starter.starter.web.web.starter.util" />
-      <recent name="seek.starter.starter.web.web.starter.support" />
     </key>
   </component>
   <component name="RunManager">

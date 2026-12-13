@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import seek.starter.starter.mq.rabbitmq.starter.enums.PackageEnum;
 import seek.starter.starter.support.config.object.common.caffeine.CaffeineData;
+import seek.starter.starter.support.config.object.common.caffeine.RedisJvmCaffeineData;
 import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.BindingData;
 import seek.starter.starter.support.config.object.mq.rabbitmq.ExchangeData;
@@ -23,8 +24,8 @@ public class PropertiesConfig {
     private ExchangeData errorExchange=new ExchangeData("ex.error",ExchangeData.Fanout);
     private BindingData errorBinding=new BindingData(errorExchange,new QueueData("q.error"),null);
 
-    private CaffeineData ruleCaffeine=new CaffeineData(10000,60);
-    private RedisKeyData ruleCaffeineRedisKey=new RedisKeyData("rabbitmq:error:rule:caffeine:",5*60*1000L);
+    private RedisJvmCaffeineData ruleCaffeine=new RedisJvmCaffeineData(new RedisKeyData("rabbitmq:error:rule:caffeine:"
+            ,5*60*1000L),new CaffeineData(10000,60));
 
     private ArgumentRule argumentRule=new ArgumentRule();
 
@@ -34,6 +35,13 @@ public class PropertiesConfig {
     public static class ArgumentRule{
         private StringCheckRule queueName=new StringCheckRule(false,false,false,50,0);
         private IntegerCheckRule delayLevel=new IntegerCheckRule(false,10,-1);
-        private IntegerCheckRule maxRedeliverCount=new IntegerCheckRule(false,10,-1);
+        private IntegerCheckRule maxRedeliverCount=new IntegerCheckRule(false,10,0);
+    }
+
+    @Data
+    @AllArgsConstructor
+    public static class Authority{
+        private String username="seek";
+        private String password="seekStarter";
     }
 }

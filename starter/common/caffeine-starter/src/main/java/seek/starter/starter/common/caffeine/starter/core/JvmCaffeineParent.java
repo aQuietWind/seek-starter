@@ -6,6 +6,7 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import lombok.Getter;
 import seek.starter.starter.support.config.object.common.caffeine.CaffeineData;
+import seek.starter.starter.support.config.object.common.caffeine.RedisJvmCaffeineData;
 import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
@@ -33,6 +34,11 @@ public class JvmCaffeineParent<K, V> {
     public JvmCaffeineParent(RedisTemplate redisTemplate, Class<V> resultClass, RedisKeyData redisKey, CaffeineData setting) {
         this.setting = setting;
         redisCaffeine=new RedisCaffeine<>(redisTemplate,redisKey,resultClass,mapper);
+        defaultInit();
+    }
+    public JvmCaffeineParent(RedisTemplate redisTemplate, Class<V> resultClass, RedisJvmCaffeineData setting) {
+        this.setting = setting.getJvmSetting();
+        redisCaffeine=new RedisCaffeine<>(redisTemplate,setting.getRedisKey(),resultClass,mapper);
         defaultInit();
     }
 
