@@ -18,5 +18,5 @@ public class CooldownDestinationEnum {
     public static final String Error_Handle_Rule_Update=Error_Handle_Rule+"update";
     public static final String Error_Handle_Rule_Default=Error_Handle_Rule+"default";
 
-    public static final String Login_Login=Error_Handle_Rule+"login";
+    public static final String Login_Login=Login+"login";
 }

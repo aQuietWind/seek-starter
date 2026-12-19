@@ -28,8 +28,11 @@ public class LoginController {
     }
 
     @GetMapping(RequestPathEnum.Login_Login)
-    public Result<Void> login(@RequestParam(ArgumentEnum.CheckEnum.Name) String name
-            , @RequestParam(ArgumentEnum.CheckEnum.Password) String password, HttpServletResponse response) {
+    public Result<Void> login(
+            @RequestParam(ArgumentEnum.CheckEnum.Name) String name
+            , @RequestParam(ArgumentEnum.CheckEnum.Password) String password
+            , HttpServletResponse response
+    ) {
         loginService.login(RequestContextStore.get().getIpAddress(),name,password,response);
         return Result.success();
     }

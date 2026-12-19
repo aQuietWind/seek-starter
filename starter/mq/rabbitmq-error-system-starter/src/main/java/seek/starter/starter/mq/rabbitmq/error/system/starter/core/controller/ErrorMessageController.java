@@ -28,21 +28,25 @@ public class ErrorMessageController {
 
     @GetMapping(RequestPathEnum.Error_Message_List)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List,ableGlobal = true)
-    public Result<List<ErrorMessage>> getList(@RequestParam(ArgumentEnum.CheckEnum.Start) int start
-            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need) {
+    public Result<List<ErrorMessage>> getList(
+            @RequestParam(ArgumentEnum.CheckEnum.Start) long start
+            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
+    ) {
         return Result.success(errorMessageService.getList(start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_Seek)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_Seek,ableGlobal = true)
-    public Result<ErrorMessage> seek(@RequestParam(RequestParamEnum.Message_Id)@CheckMark(ArgumentEnum.CheckEnum.Start) long messageId) {
+    public Result<ErrorMessage> seek(
+            @RequestParam(RequestParamEnum.Message_Id)@CheckMark(ArgumentEnum.CheckEnum.Start) long messageId
+    ) {
         return Result.success(errorMessageService.seek(messageId));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_List_By_Count)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List_By_Count,ableGlobal = true)
     public Result<List<ErrorMessage>> getListByRedeliverCount(
-            @RequestParam(ArgumentEnum.CheckEnum.Start) int start
+            @RequestParam(ArgumentEnum.CheckEnum.Start) long start
             , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
     ) {
         return Result.success(errorMessageService.getListByRedeliverCount(start, need));

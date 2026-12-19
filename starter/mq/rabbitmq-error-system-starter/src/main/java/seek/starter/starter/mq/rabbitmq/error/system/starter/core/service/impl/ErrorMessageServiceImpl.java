@@ -24,7 +24,7 @@ public class ErrorMessageServiceImpl implements ErrorMessageService {
     }
 
     @Override
-    public List<ErrorMessage> getList(int start, int need) {
+    public List<ErrorMessage> getList(long start, int need) {
         return errorMessageMapper.getList(start, need);
     }
 
@@ -34,7 +34,7 @@ public class ErrorMessageServiceImpl implements ErrorMessageService {
     }
 
     @Override
-    public List<ErrorMessage> getListByRedeliverCount(int start, int need) {
+    public List<ErrorMessage> getListByRedeliverCount(long start, int need) {
         return errorMessageMapper.getListByRedeliverCount(start, need);
     }
 

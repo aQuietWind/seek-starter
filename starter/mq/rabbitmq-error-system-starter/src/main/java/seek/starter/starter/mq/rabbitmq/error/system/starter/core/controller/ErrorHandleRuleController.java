@@ -27,47 +27,59 @@ public class ErrorHandleRuleController {
 
     @PostMapping(RequestPathEnum.Error_Handle_Rule_Add)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_Add,ableGlobal = true)
-    public Result<Void> add(@RequestParam(RequestParamEnum.Queue_Name) String queueName
+    public Result<Void> add(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
             , @RequestParam(RequestParamEnum.Delay_Level) int delayLevel
-            , @RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount) {
+            , @RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount
+    ) {
         errorHandleRuleService.add(queueName, delayLevel, maxRedeliverCount);
         return Result.success();
     }
 
     @GetMapping(RequestPathEnum.Error_Handle_Rule_List)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_List,ableGlobal = true)
-    public Result<List<ErrorHandleRule>> getList(@RequestParam(ArgumentEnum.CheckEnum.Start) int start
-            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need) {
+    public Result<List<ErrorHandleRule>> getList(
+            @RequestParam(ArgumentEnum.CheckEnum.Start) long start
+            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
+    ) {
         return Result.success(errorHandleRuleService.getList(start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Handle_Rule_List_By_Count)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_List_By_Count,ableGlobal = true)
-    public Result<List<ErrorHandleRule>> getListByCount(@RequestParam(ArgumentEnum.CheckEnum.Start) int start
-            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need) {
+    public Result<List<ErrorHandleRule>> getListByCount(
+            @RequestParam(ArgumentEnum.CheckEnum.Start) long start
+            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
+    ) {
         return Result.success(errorHandleRuleService.getListByCount(start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Handle_Rule_Seek)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_Seek,ableGlobal = true)
-    public Result<ErrorHandleRule> seek(@RequestParam(RequestParamEnum.Queue_Name) String queueName) {
+    public Result<ErrorHandleRule> seek(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
+    ) {
         return Result.success(errorHandleRuleService.seek(queueName));
     }
 
     @PutMapping(RequestPathEnum.Error_Handle_Rule_Update)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_Update,ableGlobal = true)
-    public Result<Void> update(@RequestParam(RequestParamEnum.Queue_Name) String queueName
+    public Result<Void> update(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
             ,@RequestParam(RequestParamEnum.Delay_Level) int delayLevel
-            ,@RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount) {
+            ,@RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount
+    ) {
         errorHandleRuleService.update(queueName, delayLevel, maxRedeliverCount);
         return Result.success();
     }
 
     @PutMapping(RequestPathEnum.Error_Handle_Rule_Default)
     @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Handle_Rule_Default,ableGlobal = true)
-    public Result<Void> defaultRule(@RequestParam(RequestParamEnum.Queue_Name) String queueName
+    public Result<Void> defaultRule(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
             ,@RequestParam(RequestParamEnum.Delay_Level) int delayLevel
-            ,@RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount) {
+            ,@RequestParam(RequestParamEnum.Max_Redeliver_Count) int maxRedeliverCount
+    ) {
         errorHandleRuleService.update(queueName, delayLevel, maxRedeliverCount);
         return Result.success();
     }

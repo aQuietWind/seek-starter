@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface ErrorMessageService {
     public Integer add(ErrorMessage errorMessage);
-    public List<ErrorMessage> getList(int start, int need);
+    public List<ErrorMessage> getList(long start, int need);
     public ErrorMessage seek(long messageId);
-    public List<ErrorMessage> getListByRedeliverCount(int start,int need);
+    public List<ErrorMessage> getListByRedeliverCount(long start,int need);
     public Integer count(LocalDateTime startTime, LocalDateTime endTime);
 }

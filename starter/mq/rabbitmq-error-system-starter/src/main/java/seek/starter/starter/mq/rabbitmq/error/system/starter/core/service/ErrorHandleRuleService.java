@@ -8,8 +8,8 @@ import java.util.List;
 public interface ErrorHandleRuleService {
 
     public void add(String queueName,int delayLevel,int maxRedeliverCount);
-    public List<ErrorHandleRule> getList(int start, int need);
-    public List<ErrorHandleRule> getListByCount(int start, int need);
+    public List<ErrorHandleRule> getList(long start, int need);
+    public List<ErrorHandleRule> getListByCount(long start, int need);
     public ErrorHandleRule seek(String queueName);
     public void update(String queueName, Integer delayLevel, Integer maxRedeliverCount);
 }

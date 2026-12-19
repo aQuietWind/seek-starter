@@ -28,12 +28,12 @@ public class ErrorHandleRuleServiceImpl implements ErrorHandleRuleService {
     }
 
     @Override
-    public List<ErrorHandleRule> getList(int start, int need) {
+    public List<ErrorHandleRule> getList(long start, int need) {
         return errorHandleRuleMapper.getList(start, need);
     }
 
     @Override
-    public List<ErrorHandleRule> getListByCount(int start, int need) {
+    public List<ErrorHandleRule> getListByCount(long start, int need) {
         return errorHandleRuleMapper.getListByCount(start, need);
     }
 

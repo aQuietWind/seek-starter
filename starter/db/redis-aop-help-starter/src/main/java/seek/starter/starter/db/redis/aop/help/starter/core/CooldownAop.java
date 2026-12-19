@@ -79,7 +79,10 @@ public class CooldownAop {
 
     //校验参数
     private void cooldown(CooldownRedisKeyData key,Object[] args){
-        if (key.index()==GlobalCooldownSign)redisTemplate.checkCooldown(key.redisKeyData(),null);
+        if (key.index()==GlobalCooldownSign){
+            redisTemplate.checkCooldown(key.redisKeyData(),null);
+            return;
+        }
         if (key.index()>=args.length)throw new BizException(ErrorCodeEnum.ERROR_USE,"无可用参数进行冷却校验,或设置 ableGlobal=true");
         redisTemplate.checkCooldown(key.redisKeyData(),args[key.index()]);
     }
