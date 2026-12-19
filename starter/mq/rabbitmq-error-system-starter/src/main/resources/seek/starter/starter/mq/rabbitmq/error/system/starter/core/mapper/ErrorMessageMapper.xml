@@ -32,7 +32,7 @@
     </select>
 
 
-    <select id="getList" resultMap="MessageResultMap">
+    <select id="seek" resultMap="MessageResultMap">
         select
         message_id,
         queue_name,

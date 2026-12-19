@@ -1,6 +1,8 @@
 package seek.starter.starter.mq.rabbitmq.error.system.starter.autoconfigure;
 
+import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -13,8 +15,6 @@ import seek.starter.starter.mq.rabbitmq.error.system.starter.core.Stuff;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.controller.ErrorHandleRuleController;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.controller.ErrorMessageController;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.controller.LoginController;
-import seek.starter.starter.mq.rabbitmq.error.system.starter.core.mapper.ErrorHandleRuleMapper;
-import seek.starter.starter.mq.rabbitmq.error.system.starter.core.mapper.ErrorMessageMapper;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.service.impl.ErrorHandleRuleServiceImpl;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.service.impl.ErrorMessageServiceImpl;
 import seek.starter.starter.mq.rabbitmq.error.system.starter.core.service.impl.LoginServiceImpl;
