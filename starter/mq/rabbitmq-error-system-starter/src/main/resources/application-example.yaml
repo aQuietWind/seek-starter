@@ -98,5 +98,4 @@ seek:
           starter:
             config:
               allow-path:
-                - "/test/example/1"
-                - "/test/example/2"
+                - "/login/login"

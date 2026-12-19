@@ -20,7 +20,7 @@ import seek.starter.starter.support.config.object.web.argument.check.StringCheck
 @NoArgsConstructor
 @AllArgsConstructor
 public class PropertiesConfig {
-    public static final String ErrorQueueDestination="${"+PackageEnum.Full_Package_Prefix+"config.error-binding.queue-name}";
+    public static final String ErrorQueueDestination="${"+PackageEnum.Full_Package_Prefix+"config.error-binding.queue-name:q.error}";
     private ExchangeData errorExchange=new ExchangeData("ex.error",ExchangeData.Fanout);
     private BindingData errorBinding=new BindingData(errorExchange,new QueueData("q.error"),null);
 

@@ -19,5 +19,5 @@ public enum DelayPropertiesEnum {
     public final String levelKey;
     public final long millisSeconds;
     public static final String RedeliverPropertiesDestination="${"+
-            PackageEnum.Full_Package_Prefix+"config.delay.redeliver-binding.queue.queue-name}";
+            PackageEnum.Full_Package_Prefix+"config.delay.redeliver-binding.queue.queue-name:q.delay.redeliver}";
 }

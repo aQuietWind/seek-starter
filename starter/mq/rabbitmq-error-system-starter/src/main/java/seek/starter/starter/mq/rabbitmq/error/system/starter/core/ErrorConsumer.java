@@ -68,8 +68,10 @@ public class ErrorConsumer {
 
     private void redeliver(MessageData<?> messageData,String originQueue){
         ErrorHandleRule rule=errorHandleRuleService.seek(originQueue);
-        if (rule==null)errorHandleRuleService.add(originQueue,2,2);
-        rule=errorHandleRuleService.seek(originQueue);
+        if (rule==null){
+            errorHandleRuleService.add(originQueue,2,2);
+            rule=errorHandleRuleService.seek(originQueue);
+        }
         //是否需要重投
         if (messageData.getRedeliverCount()>rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
             log.info("messageId:{},已被抛弃",messageData.getMessageId());
