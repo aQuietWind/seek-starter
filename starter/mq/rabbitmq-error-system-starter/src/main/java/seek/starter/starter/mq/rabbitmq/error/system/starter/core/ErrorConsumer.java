@@ -45,7 +45,7 @@ public class ErrorConsumer {
         }catch (Exception e){
             String messageId="";
             if (data.getMessageId()!=null)messageId=data.getMessageId();
-            log.error("消息持久化和重投逻辑失败,messageId:{}",messageId,e);
+            log.error("消息持久化或重投逻辑失败,messageId:{}",messageId,e);
             throw e;
         }
     }
@@ -72,5 +72,4 @@ public class ErrorConsumer {
             mqTemplate.sendDelay(messageData,rule.getDelayLevel());
         }
     }
-
 }
