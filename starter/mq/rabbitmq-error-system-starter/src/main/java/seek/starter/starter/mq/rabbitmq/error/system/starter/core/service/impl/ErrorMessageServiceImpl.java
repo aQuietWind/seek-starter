@@ -29,8 +29,17 @@ public class ErrorMessageServiceImpl implements ErrorMessageService {
     }
 
     @Override
+    public List<ErrorMessage> getListByQueue(String queueName, long start, int need) {
+        return errorMessageMapper.getListByQueue(queueName, start, need);
+    }
+    @Override
+    public List<ErrorMessage> getListByQueueCount(String queueName, long start, int need) {
+        return errorMessageMapper.getListByQueueCount(queueName, start, need);
+    }
+
+    @Override
     public ErrorMessage seek(long messageId) {
-        return errorMessageMapper.seek(messageId);
+        return errorMessageMapper.seek(String.valueOf(messageId));
     }
 
     @Override

@@ -13,6 +13,7 @@ import seek.starter.starter.support.argument.check.aop.starter.core.CheckMark;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.web.argument.check.web.starter.enums.ArgumentEnum;
 
+import javax.xml.namespace.QName;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -33,6 +34,26 @@ public class ErrorMessageController {
             , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
     ) {
         return Result.success(errorMessageService.getList(start, need));
+    }
+
+    @GetMapping(RequestPathEnum.Error_Message_List_By_Queue)
+    @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List,ableGlobal = true)
+    public Result<List<ErrorMessage>> getListByQueue(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
+            , @RequestParam(ArgumentEnum.CheckEnum.Start) long start
+            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
+    ) {
+        return Result.success(errorMessageService.getListByQueue(queueName,start, need));
+    }
+
+    @GetMapping(RequestPathEnum.Error_Message_List_By_Queue_Count)
+    @CooldownMark(propertiesDestination = CooldownDestinationEnum.Error_Message_List_By_Count,ableGlobal = true)
+    public Result<List<ErrorMessage>> getListByQueueCount(
+            @RequestParam(RequestParamEnum.Queue_Name) String queueName
+            , @RequestParam(ArgumentEnum.CheckEnum.Start) long start
+            , @RequestParam(ArgumentEnum.CheckEnum.Need) int need
+    ) {
+        return Result.success(errorMessageService.getListByQueueCount(queueName,start, need));
     }
 
     @GetMapping(RequestPathEnum.Error_Message_Seek)

@@ -17,7 +17,7 @@ CREATE TABLE "t_error_handle_rule" (
     delay_level integer NOT NULL DEFAULT 2,
     max_redeliver_count integer NOT NULL default 2,
     throw_count integer NOT NULL default 0,
-    redeliver_count integer NOT NULL default 3,
+    redeliver_count integer NOT NULL default 0,
     last_update_time timestamptz NOT NULL DEFAULT now(),
     create_time timestamptz NOT NULL DEFAULT now()
 );

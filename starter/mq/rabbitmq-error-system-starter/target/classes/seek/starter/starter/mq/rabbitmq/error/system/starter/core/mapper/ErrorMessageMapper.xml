@@ -31,6 +31,19 @@
         limit #{need} offset #{start}
     </select>
 
+    <select id="getListByQueue" resultMap="MessageResultMap">
+        select
+        message_id,
+        queue_name,
+        redeliver_count,
+        last_redeliver_time,
+        create_time
+        from "t_error_message"
+        where queue_name=#{queueName}
+        order by last_redeliver_time desc
+        limit #{need} offset #{start}
+    </select>
+
 
     <select id="seek" resultMap="MessageResultMap">
         select
@@ -52,7 +65,20 @@
         last_redeliver_time,
         create_time
         from "t_error_message"
-        order by redeliver_count,last_redeliver_time desc
+        order by redeliver_count desc,last_redeliver_time desc
+        limit #{need} offset #{start}
+    </select>
+
+    <select id="getListByQueueCount" resultMap="MessageResultMap">
+        select
+        message_id,
+        queue_name,
+        redeliver_count,
+        last_redeliver_time,
+        create_time
+        from "t_error_message"
+        where queue_name=#{queueName}
+        order by redeliver_count desc,last_redeliver_time desc
         limit #{need} offset #{start}
     </select>
 

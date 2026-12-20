@@ -10,7 +10,9 @@ import java.util.List;
 public interface ErrorMessageMapper {
     Integer add(ErrorMessage errorMessage);
     List<ErrorMessage> getList(long start,int need);
-    ErrorMessage seek(long messageId);
+    List<ErrorMessage> getListByQueue(String queueName,long start,int need);
+    List<ErrorMessage> getListByQueueCount(String queueName,long start,int need);
+    ErrorMessage seek(String messageId);
     List<ErrorMessage> getListByRedeliverCount(long start,int need);
     Integer count(LocalDateTime startTime, LocalDateTime endTime);
 }
