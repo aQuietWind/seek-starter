@@ -60,6 +60,7 @@ public class ErrorConsumer {
         if (errorCount>rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
             errorMessageService.abandon(messageData.getMessageId());
             log.info("messageId:{},已被抛弃",messageData.getMessageId());
+            return;
         }
         messageData.setRedeliverCount(errorCount);
         //是否为延时队列的重投消息

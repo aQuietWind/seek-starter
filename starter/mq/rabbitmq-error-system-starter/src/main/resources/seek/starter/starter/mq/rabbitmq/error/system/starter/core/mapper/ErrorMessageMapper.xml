@@ -17,7 +17,7 @@
         ON CONFLICT (message_id) DO UPDATE SET
         error_count = t_error_message.error_count + 1,
         last_redeliver_time = now()
-        RETURNING redeliver_count;
+        RETURNING error_count;
     </select>
 
     <select id="getList" resultMap="MessageResultMap">

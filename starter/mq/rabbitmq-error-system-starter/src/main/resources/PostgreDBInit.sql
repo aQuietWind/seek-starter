@@ -31,16 +31,18 @@ create index "idx_error" on "t_error_handle_rule" ("error_count");
 create index "idx_throw" on "t_error_handle_rule" ("abandon_count");
 
 -- 更新abandoned_count的函数
+DROP FUNCTION IF EXISTS "sync_abandon_count_function";
 CREATE OR REPLACE FUNCTION sync_abandon_count_function()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.is_abandoned = true THEN
+    IF NEW.is_abandoned = true and OLD.is_abandoned=false THEN
 UPDATE t_error_handle_rule SET abandon_count = abandon_count + 1 WHERE queue_name = NEW.queue_name;
 END IF;
 RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS "sync_abandon_count" on "t_error_message";
 CREATE TRIGGER "sync_abandon_count"
     AFTER  UPDATE of is_abandoned on "t_error_message"
     FOR EACH ROW
@@ -48,6 +50,7 @@ CREATE TRIGGER "sync_abandon_count"
 
 
 --更新error_count的函数
+DROP FUNCTION IF EXISTS "sync_error_count_function";
 CREATE OR REPLACE FUNCTION sync_error_count_function()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -56,7 +59,8 @@ RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER "sync_redeliver_count"
+DROP TRIGGER IF EXISTS "sync_error_count" on "t_error_message";
+CREATE TRIGGER "sync_error_count"
     AFTER INSERT OR UPDATE of error_count on "t_error_message"
     FOR EACH ROW
-    EXECUTE FUNCTION sync_redeliver_count_function();
+    EXECUTE FUNCTION sync_error_count_function();

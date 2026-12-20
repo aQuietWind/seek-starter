@@ -20,9 +20,9 @@ spring:
           #初始的重试等待时间
           initial-interval: 500
           #每次重试之间翻的倍数
-          multiplier: 2
+          multiplier: 1
           #最大重试次数
-          max-attempts: 1   # 1 = 只执行一次，不额外重试
+          max-attempts: 7   # 1 = 只执行一次，不额外重试
           #是否处于无状态模式，有事务则设置为false
           stateless: true
     #异步等待消息，到时机再执行回调函数。也可以是simple同步等待
