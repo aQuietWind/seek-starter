@@ -32,8 +32,9 @@ public class AutoConfig {
     @Bean(PackageEnum.Full_Package_Prefix +"bean.definition")
     public static BeanDefinitionRegistryPostProcessor beanDefinitionRegistryPostProcessor() {
         return RegisterBeanUtil.quickRegistrarByClassName(ErrorConsumer.class, LoginServiceImpl.class
-                , ErrorHandleRuleController.class, ErrorMessageController.class, LoginController.class
-                , ErrorMessageServiceImpl.class, ErrorHandleRuleServiceImpl.class, Stuff.class, ErrorHandleRuleCaffeine.class
+                , ErrorHandleRuleController.class, ErrorMessageController.class
+                , LoginController.class, ErrorMessageServiceImpl.class, ErrorHandleRuleServiceImpl.class, Stuff.class
+                , ErrorHandleRuleCaffeine.class
         );
 
     }    //创建异常处理交换机
