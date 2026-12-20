@@ -1,4 +1,37 @@
 spring:
+  #rabbitmq的地址
+  rabbitmq:
+    host: localhost   #ip地址
+    port: 5672        #端口
+    #虚拟主机
+    virtual-host:
+    username: guest   #用户名
+    password: guest   #密码
+    #监听者有关配置
+    listener:
+      simple:
+        #设置每次消息预取的max上限，在未处理的消息达到上线时，不再获取消息
+        prefetch: 10
+        #设置消息确认模式
+        acknowledge-mode: auto
+        retry:      #重试配置
+          #开启重试
+          enabled: true
+          #初始的重试等待时间
+          initial-interval: 500
+          #每次重试之间翻的倍数
+          multiplier: 2
+          #最大重试次数
+          max-attempts: 1   # 1 = 只执行一次，不额外重试
+          #是否处于无状态模式，有事务则设置为false
+          stateless: true
+    #异步等待消息，到时机再执行回调函数。也可以是simple同步等待
+    publisher-confirm-type: correlated
+    #开启回调功能
+    publisher-returns: true
+    template:
+      #开启发生异常时对消息进行回调函数处理，为false代表直接抛弃消息
+      mandatory: true
   datasource:
     driver-class-name: org.postgresql.Driver
     # jdbc格式：jdbc:postgresql://ip:端口/数据库名?参数

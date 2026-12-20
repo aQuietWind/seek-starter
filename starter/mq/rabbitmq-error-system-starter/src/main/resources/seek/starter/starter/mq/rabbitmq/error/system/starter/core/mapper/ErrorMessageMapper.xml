@@ -12,7 +12,7 @@
         insert into "t_error_message"
         (message_id,data,queue_name,redeliver_count)
         values
-        (#{messageId},#{data},#{queue_name},#{redeliver_count})
+        (#{messageId},#{data},#{queueName},#{redeliverCount})
         ON CONFLICT (message_id) DO UPDATE SET
         redeliver_count = t_error_message.redeliver_count + 1,
         last_redeliver_time = now()

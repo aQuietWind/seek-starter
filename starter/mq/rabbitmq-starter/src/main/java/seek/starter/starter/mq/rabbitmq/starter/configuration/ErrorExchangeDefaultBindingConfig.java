@@ -22,6 +22,6 @@ public class ErrorExchangeDefaultBindingConfig {
     @ConditionalOnMissingBean
     public MessageRecoverer recoverer(){
         //声明目标交换机以及key，返回该处理器
-        return new RepublishMessageRecoverer(rabbitTemplate, propertiesConfig.getErrorExchange().getExchangeName());
+        return new RepublishMessageRecoverer(rabbitTemplate, propertiesConfig.getErrorExchange().getExchangeName(),"");
     }
 }

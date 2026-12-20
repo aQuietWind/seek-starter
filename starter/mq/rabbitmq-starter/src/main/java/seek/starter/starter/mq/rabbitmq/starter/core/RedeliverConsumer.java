@@ -21,7 +21,7 @@ public class RedeliverConsumer {
         //表示延时完成
         messageData.ackCompleteDelay();
         //进行重投
-        if (messageData.getDestination().getExchangeName()!=null){
+        if (messageData.getDestination().getExchangeName()!=null&& !messageData.getDestination().getExchangeName().isBlank()) {
             mqTemplate.send(messageData);
         }else {
             mqTemplate.justSendQueue(messageData);

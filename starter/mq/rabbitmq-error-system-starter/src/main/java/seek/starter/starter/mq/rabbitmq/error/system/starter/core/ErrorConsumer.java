@@ -53,9 +53,9 @@ public class ErrorConsumer {
                     data.getMessageId(),data.getDestination(),data.isCompleteDelay(),data.getDelayDestination());
         }
         try {
-            int redeliveryTime=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null));
+            int redeliveryCount=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null));
             if (originQueue!=null)return;
-            data.setRedeliverCount(redeliveryTime);
+            data.setRedeliverCount(redeliveryCount);
             //重投或者抛弃
             redeliver(data,originQueue);
         }catch (Exception e){
@@ -67,6 +67,12 @@ public class ErrorConsumer {
     }
 
     private void redeliver(MessageData<?> messageData,String originQueue){
+        //是否为延时队列的重投消息
+        if (messageData.isNeedDelay()&&!messageData.isCompleteDelay()){
+            messageData.ackCompleteDelay();
+            mqTemplate.send(messageData);
+        }
+        //获取处理规则
         ErrorHandleRule rule=errorHandleRuleService.seek(originQueue);
         if (rule==null){
             errorHandleRuleService.add(originQueue,2,2);
@@ -75,11 +81,6 @@ public class ErrorConsumer {
         //是否需要重投
         if (messageData.getRedeliverCount()>rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
             log.info("messageId:{},已被抛弃",messageData.getMessageId());
-            return;
-        }
-        //是否为延时队列的重投消息
-        if (messageData.isNeedDelay()&&!messageData.isCompleteDelay()){
-            mqTemplate.sendDelay(messageData,rule.getDelayLevel());
         }
         //正常重投
         else {

@@ -22,7 +22,7 @@ import seek.starter.starter.support.config.object.web.argument.check.StringCheck
 public class PropertiesConfig {
     public static final String ErrorQueueDestination="${"+ PackageEnum.Full_Package_Prefix+"config.error-binding.queue-name:q.error}";
     private ExchangeData errorExchange=new ExchangeData("ex.error",ExchangeData.Fanout);
-    private BindingData errorBinding=new BindingData(errorExchange,new QueueData("q.error"),null);
+    private BindingData errorBinding=new BindingData(errorExchange,new QueueData("q.error"),"rk.default.error");
 
     private RedisJvmCaffeineData ruleCaffeine=new RedisJvmCaffeineData(new RedisKeyData("rabbitmq:error:rule:caffeine:"
             ,5*60*1000L),new CaffeineData(10000,60));
