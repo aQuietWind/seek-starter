@@ -25,7 +25,7 @@
         delay_level,
         max_redeliver_count,
         abandon_count,
-        redeliver_count,
+        error_count,
         last_update_time,
         create_time
         from "t_error_handle_rule"
@@ -40,11 +40,11 @@
         delay_level,
         max_redeliver_count,
         abandon_count,
-        redeliver_count,
+        error_count,
         last_update_time,
         create_time
         from "t_error_handle_rule"
-        order by redeliver_count,last_update_time desc
+        order by error_count,last_update_time desc
         limit #{need} offset #{start}
     </select>
 
@@ -55,7 +55,7 @@
         delay_level,
         max_redeliver_count,
         abandon_count,
-        redeliver_count,
+        error_count,
         last_update_time,
         create_time
         from "t_error_handle_rule" where queue_name=#{queueName}
