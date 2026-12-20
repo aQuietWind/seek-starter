@@ -3,7 +3,7 @@ package seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 @NoArgsConstructor
@@ -13,6 +13,6 @@ public class ErrorHandleRule {
     private Integer maxRedeliverCount;
     private Integer throwCount;
     private Integer redeliverCount;
-    private LocalDateTime lastUpdateTime;
-    private LocalDateTime createTime;
+    private OffsetDateTime lastUpdateTime;
+    private OffsetDateTime createTime;
 }

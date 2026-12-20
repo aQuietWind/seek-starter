@@ -5,7 +5,10 @@ spring:
     url: jdbc:postgresql://127.0.0.1:5432/seek_starter_rabbitmq_error_system?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: postgres
     password: 123456
-
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
 seek:
   starter:
     starter:
@@ -99,3 +102,8 @@ seek:
             config:
               allow-path:
                 - "/login/login"
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true

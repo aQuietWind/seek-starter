@@ -7,10 +7,10 @@ import java.util.List;
 
 @Mapper
 public interface ErrorHandleRuleMapper {
-    public void add(String queueName,int delayLevel,int maxRedeliverCount);
-    public List<ErrorHandleRule> getList(long start, int need);
-    public List<ErrorHandleRule> getListByCount(long start, int need);
-    public ErrorHandleRule seek(String queueName);
-    public void update(String queueName, Integer delayLevel, Integer maxRedeliverCount);
+    void add(String queueName,int delayLevel,int maxRedeliverCount);
+    List<ErrorHandleRule> getList(long start, int need);
+    List<ErrorHandleRule> getListByCount(long start, int need);
+    ErrorHandleRule seek(String queueName);
+    void update(String queueName, Integer delayLevel, Integer maxRedeliverCount);
 
 }

@@ -29,6 +29,7 @@ public class ErrorHandleRuleServiceImpl implements ErrorHandleRuleService {
 
     @Override
     public List<ErrorHandleRule> getList(long start, int need) {
+        System.out.println(errorHandleRuleMapper.getList(start, need));
         return errorHandleRuleMapper.getList(start, need);
     }
 

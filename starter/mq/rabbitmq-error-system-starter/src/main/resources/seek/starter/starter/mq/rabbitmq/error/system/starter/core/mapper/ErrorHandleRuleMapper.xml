@@ -9,11 +9,11 @@
     </resultMap>
 
     <insert id="add">
-        insert into "t_error_message"
+        insert into "t_error_handle_rule"
         (queue_name,delay_level,max_redeliver_count)
         values
         (#{queueName},#{delayLevel},#{maxRedeliverCount})
-        ON CONFLICT (message_id) DO UPDATE SET
+        ON CONFLICT (queue_name) DO UPDATE SET
         delay_level = #{delayLevel},
         max_redeliver_count=#{maxRedeliverCount},
         last_update_time=now()
@@ -34,7 +34,7 @@
     </select>
 
 
-    <select id="getListByRedeliverCount" resultMap="RuleResultMap">
+    <select id="getListByCount" resultMap="RuleResultMap">
         select
         queue_name,
         delay_level,

@@ -8,9 +8,9 @@ import java.util.List;
 
 @Mapper
 public interface ErrorMessageMapper {
-    public Integer add(ErrorMessage errorMessage);
-    public List<ErrorMessage> getList(long start,int need);
-    public ErrorMessage seek(long messageId);
-    public List<ErrorMessage> getListByRedeliverCount(long start,int need);
-    public Integer count(LocalDateTime startTime, LocalDateTime endTime);
+    Integer add(ErrorMessage errorMessage);
+    List<ErrorMessage> getList(long start,int need);
+    ErrorMessage seek(long messageId);
+    List<ErrorMessage> getListByRedeliverCount(long start,int need);
+    Integer count(LocalDateTime startTime, LocalDateTime endTime);
 }
