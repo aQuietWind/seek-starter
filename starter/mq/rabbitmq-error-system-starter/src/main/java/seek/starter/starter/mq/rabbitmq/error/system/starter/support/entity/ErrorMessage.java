@@ -20,4 +20,5 @@ public class ErrorMessage {
     private Integer redeliverCount;
     private OffsetDateTime lastRedeliverTime;
     private OffsetDateTime createTime;
+    private Boolean abandoned;
 }

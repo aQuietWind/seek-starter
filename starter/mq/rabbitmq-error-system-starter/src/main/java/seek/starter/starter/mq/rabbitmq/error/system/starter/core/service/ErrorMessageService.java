@@ -13,4 +13,5 @@ public interface ErrorMessageService {
     public ErrorMessage seek(long messageId);
     public List<ErrorMessage> getListByRedeliverCount(long start,int need);
     public Integer count(LocalDateTime startTime, LocalDateTime endTime);
+    public void abandon(String messageId);
 }

@@ -51,4 +51,9 @@ public class ErrorMessageServiceImpl implements ErrorMessageService {
     public Integer count(LocalDateTime startTime, LocalDateTime endTime) {
         return errorMessageMapper.count(startTime, endTime);
     }
+
+    @Override
+    public void abandon(String messageId) {
+        errorMessageMapper.abandon(messageId);
+    }
 }

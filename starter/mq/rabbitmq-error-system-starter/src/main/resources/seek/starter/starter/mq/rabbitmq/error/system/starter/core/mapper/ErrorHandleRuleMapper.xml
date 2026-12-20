@@ -24,7 +24,7 @@
         queue_name,
         delay_level,
         max_redeliver_count,
-        throw_count,
+        abandon_count,
         redeliver_count,
         last_update_time,
         create_time
@@ -39,7 +39,7 @@
         queue_name,
         delay_level,
         max_redeliver_count,
-        throw_count,
+        abandon_count,
         redeliver_count,
         last_update_time,
         create_time
@@ -54,7 +54,7 @@
         queue_name,
         delay_level,
         max_redeliver_count,
-        throw_count,
+        abandon_count,
         redeliver_count,
         last_update_time,
         create_time

@@ -11,7 +11,7 @@ public class ErrorHandleRule {
     private String queueName;
     private Integer delayLevel;
     private Integer maxRedeliverCount;
-    private Integer throwCount;
+    private Integer abandonCount;
     private Integer redeliverCount;
     private OffsetDateTime lastUpdateTime;
     private OffsetDateTime createTime;

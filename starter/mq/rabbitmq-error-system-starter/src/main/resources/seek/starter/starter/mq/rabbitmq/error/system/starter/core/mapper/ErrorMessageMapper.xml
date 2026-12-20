@@ -6,6 +6,7 @@
 
     <!-- 全局统一字段映射 -->
     <resultMap id="MessageResultMap" type="seek.starter.starter.mq.rabbitmq.error.system.starter.support.entity.ErrorMessage">
+        <result property="abandoned" column="is_abandoned" />
     </resultMap>
 
     <select id="add" resultType="java.lang.Integer">
@@ -25,7 +26,8 @@
         queue_name,
         redeliver_count,
         last_redeliver_time,
-        create_time
+        create_time,
+        is_abandoned
         from "t_error_message"
         order by last_redeliver_time desc
         limit #{need} offset #{start}
@@ -37,7 +39,8 @@
         queue_name,
         redeliver_count,
         last_redeliver_time,
-        create_time
+        create_time,
+        is_abandoned
         from "t_error_message"
         where queue_name=#{queueName}
         order by last_redeliver_time desc
@@ -51,7 +54,8 @@
         queue_name,
         redeliver_count,
         last_redeliver_time,
-        create_time
+        create_time,
+        is_abandoned
         from "t_error_message"
         where message_id=#{messageId}
     </select>
@@ -63,7 +67,8 @@
         queue_name,
         redeliver_count,
         last_redeliver_time,
-        create_time
+        create_time,
+        is_abandoned
         from "t_error_message"
         order by redeliver_count desc,last_redeliver_time desc
         limit #{need} offset #{start}
@@ -75,7 +80,8 @@
         queue_name,
         redeliver_count,
         last_redeliver_time,
-        create_time
+        create_time,
+        is_abandoned
         from "t_error_message"
         where queue_name=#{queueName}
         order by redeliver_count desc,last_redeliver_time desc
@@ -86,6 +92,10 @@
     <select id="count" resultType="java.lang.Long">
         select count(*) from "t_error_message" where last_redeliver_time &gt;= #{startTime} AND last_redeliver_time &lt; #{endTime}
     </select>
+
+    <update id="abandon">
+        update "t_error_message" set is_abandoned=true where message_id=#{messageId}
+    </update>
 
 
 

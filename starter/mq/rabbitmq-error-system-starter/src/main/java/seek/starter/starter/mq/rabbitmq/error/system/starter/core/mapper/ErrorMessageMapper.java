@@ -15,4 +15,5 @@ public interface ErrorMessageMapper {
     ErrorMessage seek(String messageId);
     List<ErrorMessage> getListByRedeliverCount(long start,int need);
     Integer count(LocalDateTime startTime, LocalDateTime endTime);
+    void abandon(String messageId);
 }

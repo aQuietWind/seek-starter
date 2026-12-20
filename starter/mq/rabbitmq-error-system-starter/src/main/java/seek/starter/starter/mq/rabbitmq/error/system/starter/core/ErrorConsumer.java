@@ -37,9 +37,9 @@ public class ErrorConsumer {
         String originQueue= MessageHeadersEnum.getPreviousOriginQueue(message);
         log.info("错误消息messageId:{} 到达ErrorConsumer,来源队列:{}", data.getMessageId(),originQueue);
         try {
-            int redeliveryCount=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null));
+            int redeliveryCount=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null,null));
             if (originQueue==null)return;
-            data.setRedeliverCount(redeliveryCount);
+            data.setRedeliverCount(redeliveryCount+1);
             //重投或者抛弃
             redeliver(data,originQueue);
         }catch (Exception e){
@@ -63,7 +63,8 @@ public class ErrorConsumer {
             rule=errorHandleRuleService.seek(originQueue);
         }
         //是否需要重投
-        if (messageData.getRedeliverCount()>rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
+        if (messageData.getRedeliverCount()>=rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
+            errorMessageService.abandon(messageData.getMessageId());
             log.info("messageId:{},已被抛弃",messageData.getMessageId());
         }
         //正常重投
