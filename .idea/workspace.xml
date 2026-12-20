@@ -7,48 +7,12 @@
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/ErrorMessageService.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/ErrorMessageService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/impl/ErrorMessageServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/impl/ErrorMessageServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorHandleRule.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorHandleRule.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/java/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/PostgreDBInit.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorHandleRuleMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorHandleRuleMapper.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/src/main/resources/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/PostgreDBInit.sql" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/application-example.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/autoconfigure/AutoConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/ErrorExchangeBindingConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig$ArgumentRule.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig$Authority.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/configuration/PropertiesConfig.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/ErrorConsumer.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/Stuff.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorHandleRuleController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/ErrorMessageController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/controller/LoginController.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorHandleRuleMapper.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorHandleRuleMapper.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/mapper/ErrorMessageMapper.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/ErrorHandleRuleService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/ErrorMessageService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/LoginService.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/impl/ErrorHandleRuleServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/impl/ErrorMessageServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/core/service/impl/LoginServiceImpl.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/CooldownDestinationEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/PackageEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/RequestParamEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/enums/RequestPathEnum.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/support/ErrorHandleRuleCaffeine.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorHandleRule.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/classes/seek/starter/starter/mq/rabbitmq/error/system/starter/support/entity/ErrorMessage.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/maven-archiver/pom.properties" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-error-system-starter/target/rabbitmq-error-system-starter-3.1.6-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/java/seek/starter/starter/mq/rabbitmq/starter/core/MQTemplate.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/src/main/java/seek/starter/starter/mq/rabbitmq/starter/core/MQTemplate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/RabbitQueueHeaderConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/configuration/RabbitQueueHeaderConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/enums/MessageHeadersEnum.class" beforeDir="false" afterPath="$PROJECT_DIR$/starter/mq/rabbitmq-starter/target/classes/seek/starter/starter/mq/rabbitmq/starter/enums/MessageHeadersEnum.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0006137760617781" />
-      <entry key="MS500" value="1.2278253201592855" />
-      <entry key="S2" value="1.6908766361294914" />
-      <entry key="S5" value="1.8645259278073305" />
-      <entry key="S10" value="2.0558170963254656" />
-      <entry key="S30" value="4.443922057363463" />
-      <entry key="S60" value="7.669522993771014" />
-      <entry key="M2" value="11.114814952468933" />
-      <entry key="M5" value="16.48477197168235" />
-      <entry key="M10" value="23.5255972671986" />
-      <entry key="M15" value="29.24650208160036" />
-      <entry key="M30" value="42.93692784933305" />
-      <entry key="H1" value="66.85508524158723" />
-      <entry key="H2" value="122.50186666691216" />
-      <entry key="H4" value="280.00798083632816" />
-      <entry key="D1" value="1793.5193443849123" />
-      <entry key="W1" value="3670.544932861893" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000606135556298" />
+      <entry key="S2" value="1.0882354151881803" />
+      <entry key="S5" value="1.3813319844900105" />
+      <entry key="S10" value="1.7215392087612698" />
+      <entry key="S30" value="3.714875054051227" />
+      <entry key="S60" value="6.469862682683837" />
+      <entry key="M2" value="10.54951884522837" />
+      <entry key="M5" value="19.030558222886196" />
+      <entry key="M10" value="28.077878129271646" />
+      <entry key="M15" value="35.42048742634051" />
+      <entry key="M30" value="53.14463734353513" />
+      <entry key="H1" value="81.00112398201661" />
+      <entry key="H2" value="137.83939557344746" />
+      <entry key="H4" value="292.16361869798595" />
+      <entry key="D1" value="1803.6847689959193" />
+      <entry key="W1" value="3698.959800046559" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="9.537960194837093E-195" />
-      <entry key="S5" value="3.651955457172331E-78" />
-      <entry key="S10" value="2.6956429667466114E-39" />
-      <entry key="S30" value="2.7976720785790823E-13" />
-      <entry key="S60" value="1.394752587366101E-6" />
-      <entry key="M2" value="0.00380753071389987" />
-      <entry key="M5" value="0.47088940576211064" />
-      <entry key="M10" value="2.4407763411681995" />
-      <entry key="M15" value="4.541258275246661" />
-      <entry key="M30" value="11.478014679978335" />
-      <entry key="H1" value="29.09853324435707" />
-      <entry key="H2" value="80.29640002959721" />
-      <entry key="H4" value="232.78047809465107" />
-      <entry key="D1" value="1728.1706818344967" />
-      <entry key="W1" value="3514.7743753715145" />
+      <entry key="MS100" value="4.2931341417246215E-167" />
+      <entry key="MS500" value="5.9792292320137985E-34" />
+      <entry key="S2" value="7.645298083439565E-9" />
+      <entry key="S5" value="8.520055996440097E-4" />
+      <entry key="S10" value="0.041222916361417825" />
+      <entry key="S30" value="0.5499528097377449" />
+      <entry key="S60" value="1.1417958699091777" />
+      <entry key="M2" value="2.234092933914897" />
+      <entry key="M5" value="4.936122967966527" />
+      <entry key="M10" value="7.440861223794149" />
+      <entry key="M15" value="9.318667076757666" />
+      <entry key="M30" value="15.189712958751025" />
+      <entry key="H1" value="30.758001102425293" />
+      <entry key="H2" value="78.0946257978107" />
+      <entry key="H4" value="224.23357909772503" />
+      <entry key="D1" value="1714.3368435375412" />
+      <entry key="W1" value="3518.519559829943" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.953214654616901" />
-      <entry key="MS500" value="1.2153433543814025" />
-      <entry key="S2" value="1.6863019623793205" />
-      <entry key="S5" value="1.8624786998395282" />
-      <entry key="S10" value="2.0546913395514235" />
-      <entry key="S30" value="4.443129309196726" />
-      <entry key="S60" value="7.6688057421116405" />
-      <entry key="M2" value="11.11785900187444" />
-      <entry key="M5" value="16.954021760337586" />
-      <entry key="M10" value="25.963655486886164" />
-      <entry key="M15" value="33.784519474619" />
-      <entry key="M30" value="54.409354922184896" />
-      <entry key="H1" value="95.94332401598147" />
-      <entry key="H2" value="202.78180848763924" />
-      <entry key="H4" value="512.7642322048133" />
-      <entry key="D1" value="3521.6582312822093" />
-      <entry key="W1" value="7185.309827181981" />
+      <entry key="MS100" value="1.2989562622740909E-9" />
+      <entry key="MS500" value="0.016700935423848578" />
+      <entry key="S2" value="0.38977454654333493" />
+      <entry key="S5" value="0.9145180770995719" />
+      <entry key="S10" value="1.4573911108727133" />
+      <entry key="S30" value="4.125646529142172" />
+      <entry key="S60" value="7.526594007214903" />
+      <entry key="M2" value="12.728270039698812" />
+      <entry key="M5" value="23.9287837341696" />
+      <entry key="M10" value="35.49124763555785" />
+      <entry key="M15" value="44.71735088459189" />
+      <entry key="M30" value="68.31920489399235" />
+      <entry key="H1" value="111.74511106069382" />
+      <entry key="H2" value="215.91666118907946" />
+      <entry key="H4" value="516.3731817155167" />
+      <entry key="D1" value="3517.989967750876" />
+      <entry key="W1" value="7217.46985451047" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

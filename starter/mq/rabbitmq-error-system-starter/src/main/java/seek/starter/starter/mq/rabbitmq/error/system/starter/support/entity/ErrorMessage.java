@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 
-import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 
 @Data
@@ -17,7 +16,7 @@ public class ErrorMessage {
     @NonNull
     private String data;
     private String queueName;
-    private Integer redeliverCount;
+    private Integer errorCount;
     private OffsetDateTime lastRedeliverTime;
     private OffsetDateTime createTime;
     private Boolean abandoned;

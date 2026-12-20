@@ -15,7 +15,7 @@
         values
         (#{messageId},#{data},#{queueName})
         ON CONFLICT (message_id) DO UPDATE SET
-        redeliver_count = t_error_message.redeliver_count + 1,
+        error_count = t_error_message.error_count + 1,
         last_redeliver_time = now()
         RETURNING redeliver_count;
     </select>
@@ -24,7 +24,7 @@
         select
         message_id,
         queue_name,
-        redeliver_count,
+        error_count,
         last_redeliver_time,
         create_time,
         is_abandoned
@@ -37,7 +37,7 @@
         select
         message_id,
         queue_name,
-        redeliver_count,
+        error_count,
         last_redeliver_time,
         create_time,
         is_abandoned
@@ -52,7 +52,7 @@
         select
         message_id,
         queue_name,
-        redeliver_count,
+        error_count,
         last_redeliver_time,
         create_time,
         is_abandoned
@@ -65,7 +65,7 @@
         select
         message_id,
         queue_name,
-        redeliver_count,
+        error_count,
         last_redeliver_time,
         create_time,
         is_abandoned
@@ -78,7 +78,7 @@
         select
         message_id,
         queue_name,
-        redeliver_count,
+        error_count,
         last_redeliver_time,
         create_time,
         is_abandoned

@@ -37,9 +37,7 @@ public class MQTemplate {
     }
     //发送消息
     public void justSendQueue(MessageData<?> messageData){
-        if (messageData.getDestination().getExchangeName()!=null){
-            messageData.setDestination(new DestinationData(null,messageData.getDestination().getRoutingKey()));
-        }
+        if (messageData.getDestination().getExchangeName()!=null) messageData.setDestination(new DestinationData(null,messageData.getDestination().getRoutingKey()));
         justSendQueue(messageData.getDestination(),messageData);
     }
 
@@ -93,7 +91,7 @@ public class MQTemplate {
     }
 
     private String commonSend(DestinationData destination, MessageData<?> messageData){
-        String messageId=generateMessageId();
+        String messageId=messageData.getMessageId();
         rabbitTemplate.convertAndSend(destination.getExchangeName()
                 ,destination.getRoutingKey()
                 ,messageData
@@ -104,7 +102,7 @@ public class MQTemplate {
         return messageId;
     }
     private String justSendQueue(DestinationData destination, MessageData<?> messageData){
-        String messageId=generateMessageId();
+        String messageId=messageData.getMessageId();
         rabbitTemplate.convertAndSend(destination.getRoutingKey()
                 ,messageData
                 ,msg->{

@@ -37,11 +37,10 @@ public class ErrorConsumer {
         String originQueue= MessageHeadersEnum.getPreviousOriginQueue(message);
         log.info("错误消息messageId:{} 到达ErrorConsumer,来源队列:{}", data.getMessageId(),originQueue);
         try {
-            int redeliveryCount=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null,null));
+            int errorCount=errorMessageService.add(new ErrorMessage(data.getMessageId(), gson.toJson(data),originQueue, data.getRedeliverCount(),null,null,null));
             if (originQueue==null)return;
-            data.setRedeliverCount(redeliveryCount+1);
             //重投或者抛弃
-            redeliver(data,originQueue);
+            redeliver(data,originQueue,errorCount);
         }catch (Exception e){
             String messageId="";
             if (data.getMessageId()!=null)messageId=data.getMessageId();
@@ -50,12 +49,7 @@ public class ErrorConsumer {
         }
     }
 
-    private void redeliver(MessageData<?> messageData,String originQueue){
-        //是否为延时队列的重投消息
-        if (messageData.isNeedDelay()&&!messageData.isCompleteDelay()){
-            messageData.ackCompleteDelay();
-            mqTemplate.send(messageData);
-        }
+    private void redeliver(MessageData<?> messageData,String originQueue,int errorCount){
         //获取处理规则
         ErrorHandleRule rule=errorHandleRuleService.seek(originQueue);
         if (rule==null){
@@ -63,9 +57,15 @@ public class ErrorConsumer {
             rule=errorHandleRuleService.seek(originQueue);
         }
         //是否需要重投
-        if (messageData.getRedeliverCount()>=rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
+        if (errorCount>rule.getMaxRedeliverCount()||rule.getDelayLevel()==-1){
             errorMessageService.abandon(messageData.getMessageId());
             log.info("messageId:{},已被抛弃",messageData.getMessageId());
+        }
+        messageData.setRedeliverCount(errorCount);
+        //是否为延时队列的重投消息
+        if (messageData.isNeedDelay()&&!messageData.isCompleteDelay()){
+            messageData.ackCompleteDelay();
+            mqTemplate.send(messageData);
         }
         //正常重投
         else {
