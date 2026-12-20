@@ -10,9 +10,9 @@
 
     <select id="add" resultType="java.lang.Integer">
         insert into "t_error_message"
-        (message_id,data,queue_name,redeliver_count)
+        (message_id,data,queue_name)
         values
-        (#{messageId},#{data},#{queueName},#{redeliverCount})
+        (#{messageId},#{data},#{queueName})
         ON CONFLICT (message_id) DO UPDATE SET
         redeliver_count = t_error_message.redeliver_count + 1,
         last_redeliver_time = now()
