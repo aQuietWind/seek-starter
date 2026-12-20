@@ -1,9 +1,9 @@
 SET TIME ZONE 'Asia/Shanghai';
 drop table if exists "t_error_message";
 CREATE TABLE "t_error_message" (
-    message_id bigserial PRIMARY KEY,
+    message_id varchar(50) PRIMARY KEY,
     data text NOT NULL ,
-    queue_name varchar(50) NOT NULL,
+    queue_name varchar(50),
     redeliver_count integer NOT NULL DEFAULT 1,
     last_redeliver_time timestamptz NOT NULL DEFAULT now(),
     create_time timestamptz NOT NULL DEFAULT now()
