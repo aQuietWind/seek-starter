@@ -26,6 +26,7 @@ public class PropertiesConfig {
     private LongCheckRule commonId=new LongCheckRule(false,2*idCapacity,0);
     private LongCheckRule start=new LongCheckRule(false,Long.MAX_VALUE,0);
     private IntegerCheckRule need=new IntegerCheckRule(false,20,10);
+    private IntegerCheckRule opt=new IntegerCheckRule(false,6,6);
     private DoubleCheckRule cost=new DoubleCheckRule(false,10000,0,2);
     private CheckRule<LocalDateTime> startTime= arg -> arg != null && !arg.isBefore(LocalDateTime.now());
     private CheckRule<LocalDateTime> endTime= arg -> arg != null && !arg.isAfter(LocalDateTime.now());

@@ -28,6 +28,7 @@ public class Stuff {
                 quickBuild(ArgumentEnum.CommonId, propertiesConfig.getCommonId()),
                 quickBuild(ArgumentEnum.Start, propertiesConfig.getStart()),
                 quickBuild(ArgumentEnum.Need, propertiesConfig.getNeed()),
+                quickBuild(ArgumentEnum.Opt, propertiesConfig.getOpt()),
                 quickBuild(ArgumentEnum.Cost, propertiesConfig.getCost()),
                 quickBuild(ArgumentEnum.StartTime, propertiesConfig.getStartTime()),
                 quickBuild(ArgumentEnum.EndTime, propertiesConfig.getEndTime()),

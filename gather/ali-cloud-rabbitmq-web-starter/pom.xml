@@ -51,5 +51,9 @@
             <groupId>seek.starter.starter.web</groupId>
             <artifactId>argument-check-web-starter</artifactId>
         </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.db</groupId>
+            <artifactId>postgresql-starter</artifactId>
+        </dependency>
     </dependencies>
 </project>

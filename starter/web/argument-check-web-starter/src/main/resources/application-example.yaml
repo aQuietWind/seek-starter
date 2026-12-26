@@ -61,6 +61,10 @@ seek:
                     able-null: false
                     max-and-equal: 20
                     min-and-equal: 10
+                  opt:
+                    able-null: false
+                    max-and-equal: 6
+                    min-and-equal: 6
                   cost:
                     able-null: false
                     max-and-equal: 10000

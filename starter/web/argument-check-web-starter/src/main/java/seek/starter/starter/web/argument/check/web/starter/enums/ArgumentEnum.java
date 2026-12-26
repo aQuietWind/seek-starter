@@ -18,6 +18,7 @@ public enum ArgumentEnum{
     CommonId(CheckEnum.CommonId,Long.class),
     Start(CheckEnum.Start,Long.class),
     Need(CheckEnum.Need,Integer.class),
+    Opt(CheckEnum.Opt,Integer.class),
     Cost(CheckEnum.Cost, Double.class),
     StartTime(CheckEnum.StartTime, LocalDateTime.class),
     EndTime(CheckEnum.EndTime, LocalDateTime.class),
@@ -38,6 +39,7 @@ public enum ArgumentEnum{
         public static final String CommonId="commonId";
         public static final String Start="start";
         public static final String Need="need";
+        public static final String Opt="opt";
         public static final String Cost="cost";
         public static final String StartTime="startTime";
         public static final String EndTime="endTime";

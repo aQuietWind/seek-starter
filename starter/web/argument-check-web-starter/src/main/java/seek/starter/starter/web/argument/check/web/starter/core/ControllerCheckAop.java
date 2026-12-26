@@ -21,8 +21,7 @@ public class ControllerCheckAop extends NormalCheckAop {
     @Pointcut(
             "@within("+ PackageEnum.CheckMark+")"
             + "&&("
-            +
-                    "@annotation(org.springframework.web.bind.annotation.GetMapping)"
+            + "@annotation(org.springframework.web.bind.annotation.GetMapping)"
             + "|| @annotation(org.springframework.web.bind.annotation.PostMapping)"
             + "|| @annotation(org.springframework.web.bind.annotation.PutMapping)"
             + "|| @annotation(org.springframework.web.bind.annotation.DeleteMapping)"
