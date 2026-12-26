@@ -8,6 +8,7 @@ import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class OPTTemplate {
+    public static final int DEFAULT_OPT_NUMBER=6;
     private final RedisTemplate redisTemplate;
     public OPTTemplate(RedisTemplate redisTemplate) {
         this.redisTemplate = redisTemplate;
@@ -20,6 +21,11 @@ public class OPTTemplate {
             opt.append(ThreadLocalRandom.current().nextInt(10));
         }
         return opt.toString();
+    }
+
+    //生成验证码并且写入redis中
+    public String generateOPTAndRecordWithDefault(RedisKeyData key,Object id){
+        return generateOPTAndRecord(key,id,DEFAULT_OPT_NUMBER);
     }
 
     //生成验证码并且写入redis中

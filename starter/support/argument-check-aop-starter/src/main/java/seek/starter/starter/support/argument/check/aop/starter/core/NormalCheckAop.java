@@ -6,6 +6,9 @@ import org.springframework.core.annotation.Order;
 import seek.starter.starter.common.common.starter.core.SecureHashGet;
 import seek.starter.starter.support.aop.starter.enums.AopOrderEnum;
 import seek.starter.starter.support.aop.starter.util.AopUtil;
+import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
+import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
+
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
@@ -48,7 +51,12 @@ public abstract class NormalCheckAop{
 
     //校验参数
     private <T> void check(CheckEntry<T> checkEntry,Object arg){
-        T realArg=checkEntry.getParameterClazz().cast(arg);
+        T realArg;
+        try {
+            realArg=checkEntry.getParameterClazz().cast(arg);
+        }catch (ClassCastException e){
+            throw new BizException(ErrorCodeEnum.PARAM_ERROR,checkEntry.getCheckName()+"类型错误");
+        }
         checkEntry.check(realArg);
     }
 
