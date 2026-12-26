@@ -44,7 +44,7 @@ public class PropertiesConfig {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class Authority{
-        public static final String Jwt_Role_Name="admin";
+        public static final String Jwt_Role_Name="rabbitmq--error-system-admin";
         private String name="admin";
         private String password="adminPassword";
     }
