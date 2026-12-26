@@ -7,6 +7,6 @@ seek:
             config:
               request-header-request-context-name: request-context
               sentinel-authority:
-                  request-header-name: x-sentinel-authority
-                  request-header-value: service
+                request-header-name: x-sentinel-authority
+                request-header-value: service
 
