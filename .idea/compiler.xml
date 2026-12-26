@@ -10,6 +10,7 @@
         <module name="rabbitmq-error-system-starter" />
         <module name="spring-ai-starter" />
         <module name="gateway-starter" />
+        <module name="postgresql-starter" />
         <module name="password-desensitization-starter" />
         <module name="redis-plus-starter" />
         <module name="spring-web-starter" />
@@ -82,6 +83,7 @@
       <module name="mybatis-plus-starter" options="-parameters" />
       <module name="nacos-starter" options="-parameters" />
       <module name="password-desensitization-starter" options="-parameters" />
+      <module name="postgresql-starter" options="-parameters" />
       <module name="rabbitmq-error-system-starter" options="-parameters" />
       <module name="rabbitmq-starter" options="-parameters" />
       <module name="redis-aop-help-starter" options="-parameters" />

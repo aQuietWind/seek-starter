@@ -6,7 +6,7 @@
     <parent>
         <groupId>seek.starter.bom</groupId>
         <artifactId>bom</artifactId>
-        <version>3.1.7-SNAPSHOT</version>
+        <version>3.1.8-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -51,6 +51,11 @@
             <dependency>
                 <groupId>${dependency.group.id}</groupId>
                 <artifactId>redis-aop-help-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${dependency.group.id}</groupId>
+                <artifactId>postgresql-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
