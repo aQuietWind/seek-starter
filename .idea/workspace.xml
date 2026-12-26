@@ -6,10 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/feign-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/feign-starter/src/main/resources/application-example.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/cloud/sentinel-starter/src/main/resources/application-example.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/password-desensitization-starter/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/password-desensitization-starter/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/starter/web/password-desensitization-starter/src/main/java/seek/starter/starter/web/password/desenitization/starter/config/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/password-desensitization-starter/src/main/java/seek/starter/starter/web/password/desenitization/starter/config/PropertiesConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/starter/web/password-desensitization-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/password-desensitization-starter/src/main/resources/application-example.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,61 +39,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000000009" />
-      <entry key="MS500" value="1.0009653579664488" />
-      <entry key="S2" value="1.2273000452849097" />
-      <entry key="S5" value="2.1675850745848586" />
-      <entry key="S10" value="3.4610587386303817" />
-      <entry key="S30" value="5.382511467476541" />
-      <entry key="S60" value="6.135985466711185" />
-      <entry key="M2" value="6.677145456833869" />
-      <entry key="M5" value="7.3026260106889165" />
-      <entry key="M10" value="8.532762762077782" />
-      <entry key="M15" value="10.727504224972149" />
-      <entry key="M30" value="20.311953991922717" />
-      <entry key="H1" value="44.991314761606226" />
-      <entry key="H2" value="100.03597731446476" />
-      <entry key="H4" value="241.32590706936696" />
-      <entry key="D1" value="1740.62718938133" />
-      <entry key="W1" value="3711.640365484886" />
+      <entry key="MS100" value="1.4964754064497956E-6" />
+      <entry key="MS500" value="0.0683933563288038" />
+      <entry key="S2" value="0.51168698141734" />
+      <entry key="S5" value="0.8075515545643488" />
+      <entry key="S10" value="1.173786506293187" />
+      <entry key="S30" value="2.8202435659582816" />
+      <entry key="S60" value="5.038117498719364" />
+      <entry key="M2" value="7.751625498336053" />
+      <entry key="M5" value="10.772794155344325" />
+      <entry key="M10" value="13.00904011656011" />
+      <entry key="M15" value="15.477064616748693" />
+      <entry key="M30" value="25.198558245759333" />
+      <entry key="H1" value="49.8104437941512" />
+      <entry key="H2" value="104.74896029751436" />
+      <entry key="H4" value="245.78826205615027" />
+      <entry key="D1" value="1744.7882854749116" />
+      <entry key="W1" value="3717.080315641997" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5748991549526347E-205" />
-      <entry key="S2" value="6.299603092057299E-52" />
-      <entry key="S5" value="3.309217215581156E-21" />
-      <entry key="S10" value="5.7525796088199894E-11" />
-      <entry key="S30" value="3.860298420917701E-4" />
-      <entry key="S60" value="0.01964764215094957" />
-      <entry key="M2" value="0.1401700514160378" />
-      <entry key="M5" value="0.45763464312583424" />
-      <entry key="M10" value="0.8351669680741542" />
-      <entry key="M15" value="1.4944858189554162" />
-      <entry key="M30" value="4.827308031596669" />
-      <entry key="H1" value="14.819648861818122" />
-      <entry key="H2" value="48.52910559879955" />
-      <entry key="H4" value="168.6468063227012" />
-      <entry key="D1" value="1628.1914499195" />
-      <entry key="W1" value="3503.8579160214613" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000007046726318" />
+      <entry key="S2" value="1.0801346853113523" />
+      <entry key="S5" value="1.548162094782882" />
+      <entry key="S10" value="2.045737614579788" />
+      <entry key="S30" value="2.610809178735983" />
+      <entry key="S60" value="2.799109860980565" />
+      <entry key="M2" value="2.960161170532118" />
+      <entry key="M5" value="3.2948139599500452" />
+      <entry key="M10" value="3.6958464934342605" />
+      <entry key="M15" value="4.33606281601773" />
+      <entry key="M30" value="7.581582907982672" />
+      <entry key="H1" value="17.44528211414369" />
+      <entry key="H2" value="50.916401665723626" />
+      <entry key="H4" value="170.581052142947" />
+      <entry key="D1" value="1629.4733482037059" />
+      <entry key="W1" value="3506.329509751198" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9526379980439382" />
-      <entry key="MS500" value="0.9913002345971322" />
-      <entry key="S2" value="1.2243760644603268" />
-      <entry key="S5" value="2.1653839364938814" />
-      <entry key="S10" value="3.459151718734266" />
-      <entry key="S30" value="5.381828465045798" />
-      <entry key="S60" value="6.154816944610067" />
-      <entry key="M2" value="6.8162621732017366" />
-      <entry key="M5" value="7.759173833131834" />
-      <entry key="M10" value="9.366875171091309" />
-      <entry key="M15" value="12.220520731323958" />
-      <entry key="M30" value="25.136231568428194" />
-      <entry key="H1" value="59.80548301027492" />
-      <entry key="H2" value="148.55511088643533" />
-      <entry key="H4" value="409.95507976688486" />
-      <entry key="D1" value="3368.7886765737626" />
-      <entry key="W1" value="7215.488830240737" />
+      <entry key="MS100" value="0.04066694757706015" />
+      <entry key="MS500" value="0.5541414107440742" />
+      <entry key="S2" value="1.3285780113703882" />
+      <entry key="S5" value="2.1950940905537166" />
+      <entry key="S10" value="3.1103679199502374" />
+      <entry key="S30" value="5.379340131875964" />
+      <entry key="S60" value="7.8079946772626965" />
+      <entry key="M2" value="10.695789601229945" />
+      <entry key="M5" value="14.060341411428448" />
+      <entry key="M10" value="16.700701773907863" />
+      <entry key="M15" value="19.809603156906597" />
+      <entry key="M30" value="32.776156802490725" />
+      <entry key="H1" value="67.2498292468441" />
+      <entry key="H2" value="155.65523854771433" />
+      <entry key="H4" value="416.3516533696997" />
+      <entry key="D1" value="3374.231679463532" />
+      <entry key="W1" value="7223.40037225219" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -175,11 +173,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\seek-starter\starter\web\password-desensitization-starter\src\main\resources\META-INF" />
+      <recent name="D:\Projects\seek-starter\starter\web\password-desensitization-starter\src\main\resources" />
+      <recent name="D:\Projects\seek-starter\starter\web\password-desensitization-starter\src\main\java\seek\starter\starter\web\password\desenitization\starter" />
       <recent name="D:\Projects\seek-starter\starter\mq\rabbitmq-error-system-starter\src\main\resources\seek\starter\starter\mq\rabbitmq\error\system\core\mapper" />
       <recent name="D:\Projects\seek-starter\starter\web\web-starter\src\main\java\seek\starter\starter\web\web\starter\support" />
-      <recent name="D:\Projects\seek-starter\starter\web\jwt-starter\src\main\resources" />
-      <recent name="D:\Projects\seek-starter\starter\cloud" />
-      <recent name="D:\Projects\seek-starter\starter\cloud\gateway-default-impl-starter\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\Projects\seek-starter\starter\mq\rabbitmq-error-system-starter\src\main\resources\META-INF\properties" />
@@ -189,11 +187,11 @@
       <recent name="D:\Projects\seek-starter\starter\mq\rabbitmq-error-system-starter\src\main\resources\seek\starter\starter\mq\rabbitmq\error\system\starter\mapper" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="seek.starter.starter.web.password.desenitization.starter.config" />
       <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.core" />
       <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.support.dto" />
       <recent name="seek.starter.starter.mq.rabbitmq.error.system.starter.core.controller" />
       <recent name="seek.starter.starter.cloud.cloud.web.starter.util" />
-      <recent name="seek.starter.starter.web.web.starter.util" />
     </key>
   </component>
   <component name="RunManager">

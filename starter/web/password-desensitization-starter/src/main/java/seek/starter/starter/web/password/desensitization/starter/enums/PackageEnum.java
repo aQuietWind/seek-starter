@@ -1,4 +1,4 @@
-package seek.starter.starter.web.password.desenitization.starter.enums;
+package seek.starter.starter.web.password.desensitization.starter.enums;
 
 public class PackageEnum {
     public static final String Full_Package="seek.starter.starter.web.password.desensitization.starter";
