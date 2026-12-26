@@ -67,11 +67,6 @@ public class RedisTemplate {
         return stringRedisTemplate.expire(key.getRedisKey(id), key.getDurationMillis(), PropertiesEnum.DEFAULT_TIME_UNIT);
     }
 
-    //快速检查zset中某个value值是否存在
-    public boolean zSetXIsExistByScore(RedisKeyData key,Object id,String value){
-        return stringRedisTemplate.opsForZSet().score(key.getRedisKey(id), value)!=null;
-    }
-
     public<T> Object doScript(DefaultRedisScript<T> defaultRedisScript,List<String> keys,String ... args){
         return stringRedisTemplate.execute(defaultRedisScript         //执行脚本
                 , keys       //KEYS参数

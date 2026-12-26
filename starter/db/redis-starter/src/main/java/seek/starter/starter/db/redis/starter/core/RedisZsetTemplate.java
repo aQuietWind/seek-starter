@@ -14,4 +14,9 @@ public class RedisZsetTemplate {
     public Object getByScore(RedisKeyData redisKeyData,Object id, String score) {
         return stringRedisTemplate.opsForZSet().score(redisKeyData.getRedisKey(id),score);
     }
+
+    //快速检查zSet中某个value值是否存在
+    public boolean zSetIsExistByScore(RedisKeyData key,Object id,String value){
+        return stringRedisTemplate.opsForZSet().score(key.getRedisKey(id), value)!=null;
+    }
 }
