@@ -49,6 +49,13 @@ seek:
                     need-trim: false
                     max-and-equal-length: 20
                     min-and-equal-length: 0
+                  opt:
+                    regex: "\\d{6}"
+                    able-null: false
+                    able-empty: false
+                    need-trim: false
+                    max-and-equal-length: 0
+                    min-and-equal-length: 0
                   common-id:
                     able-null: false
                     max-and-equal: 20000000000
@@ -61,10 +68,6 @@ seek:
                     able-null: false
                     max-and-equal: 20
                     min-and-equal: 10
-                  opt:
-                    able-null: false
-                    max-and-equal: 6
-                    min-and-equal: 6
                   cost:
                     able-null: false
                     max-and-equal: 10000

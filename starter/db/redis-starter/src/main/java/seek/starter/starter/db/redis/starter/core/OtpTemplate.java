@@ -7,10 +7,10 @@ import seek.starter.starter.support.config.object.db.redis.RedisKeyData;
 
 import java.util.concurrent.ThreadLocalRandom;
 
-public class OPTTemplate {
-    public static final int DEFAULT_OPT_NUMBER=6;
+public class OtpTemplate {
+    public static final int DEFAULT_OTP_NUMBER =6;
     private final RedisTemplate redisTemplate;
-    public OPTTemplate(RedisTemplate redisTemplate) {
+    public OtpTemplate(RedisTemplate redisTemplate) {
         this.redisTemplate = redisTemplate;
     }
 
@@ -25,14 +25,14 @@ public class OPTTemplate {
 
     //生成验证码并且写入redis中
     public String generateOPTAndRecordWithDefault(RedisKeyData key,Object id){
-        return generateOPTAndRecord(key,id,DEFAULT_OPT_NUMBER);
+        return generateOPTAndRecord(key,id, DEFAULT_OTP_NUMBER);
     }
 
     //生成验证码并且写入redis中
     public String generateOPTAndRecord(RedisKeyData key,Object id, int n){
         String opt=generateOPT(n);
         //写入redis并且判断是否已有验证码
-        if (!redisTemplate.trySetStringWithExpire(key, id, opt))throw new BizException(ErrorCodeEnum.OPT_SURVIVE);
+        if (!redisTemplate.trySetStringWithExpire(key, id, opt))throw new BizException(ErrorCodeEnum.OTP_SURVIVE);
         return opt;
     }
 
@@ -40,8 +40,8 @@ public class OPTTemplate {
         //获取redis的验证码
         String originOpt=redisTemplate.getString(key,id);
         //检验验证码
-        if ( originOpt== null) throw new BizException(ErrorCodeEnum.OPT_NOT_SURVIVE);
-        if (!originOpt.equals(opt)) throw new BizException(ErrorCodeEnum.OPT_NOT_SAME);
+        if ( originOpt== null) throw new BizException(ErrorCodeEnum.OTP_NOT_SURVIVE);
+        if (!originOpt.equals(opt)) throw new BizException(ErrorCodeEnum.OTP_NOT_SAME);
         redisTemplate.delete(key,id);
     }
 }
