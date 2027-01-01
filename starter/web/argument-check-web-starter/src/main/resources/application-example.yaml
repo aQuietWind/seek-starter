@@ -21,12 +21,75 @@ seek:
                     need-trim: true
                     max-and-equal-length: 15
                     min-and-equal-length: 0
-                  text:
+                  big-name:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 40
+                    min-and-equal-length: 0
+                  title:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 30
+                    min-and-equal-length: 0
+                  little-text:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 200
+                    min-and-equal-length: 0
+                  short-text:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 500
+                    min-and-equal-length: 0
+                  normal-text:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 1000
+                    min-and-equal-length: 0
+                  medium-text:
                     regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 2000
+                    min-and-equal-length: 0
+                  big-text:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 5000
+                    min-and-equal-length: 0
+                  so-big-text:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 8000
+                    min-and-equal-length: 0
+                  introduce:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 100
+                    min-and-equal-length: 0
+                  signature:
+                    regex:
+                    able-null: false
+                    able-empty: false
+                    need-trim: true
+                    max-and-equal-length: 60
                     min-and-equal-length: 0
                   description:
                     regex:
@@ -68,9 +131,18 @@ seek:
                     able-null: false
                     max-and-equal: 20
                     min-and-equal: 10
+                  sex:
+                    able-null: true
+                    max-and-equal: 1
+                    min-and-equal: 0
                   cost:
                     able-null: false
                     max-and-equal: 10000
+                    min-and-equal: 0
+                    scale-number: 2
+                  soccer:
+                    able-null: false
+                    max-and-equal: 10
                     min-and-equal: 0
                     scale-number: 2
                   image:
