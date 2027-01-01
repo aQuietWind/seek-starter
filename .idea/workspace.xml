@@ -4,12 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/config/PropertiesConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/config/PropertiesConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/core/Stuff.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/core/Stuff.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/enums/ArgumentEnum.java" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/java/seek/starter/starter/web/argument/check/web/starter/enums/ArgumentEnum.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/resources/application-example.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/starter/web/argument-check-web-starter/src/main/resources/application-example.yaml" afterDir="false" />
-    </list>
+    <list default="true" id="9bcd59d6-80cc-489c-a7b3-c8255532758f" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
