@@ -15,7 +15,7 @@ public enum ArgumentEnum{
     Description(CheckEnum.Description,String.class),
     RealAddress(CheckEnum.RealAddress,String.class),
     Password(CheckEnum.Password,String.class),
-    Opt(CheckEnum.Opt,String.class),
+    Otp(CheckEnum.Otp,String.class),
     CommonId(CheckEnum.CommonId,Long.class),
     Start(CheckEnum.Start,Long.class),
     Need(CheckEnum.Need,Integer.class),
@@ -39,7 +39,7 @@ public enum ArgumentEnum{
         public static final String CommonId="commonId";
         public static final String Start="start";
         public static final String Need="need";
-        public static final String Opt="opt";
+        public static final String Otp ="otp";
         public static final String Cost="cost";
         public static final String StartTime="startTime";
         public static final String EndTime="endTime";

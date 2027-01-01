@@ -23,7 +23,7 @@ public class PropertiesConfig {
     private StringCheckRule description=new StringCheckRule(true,true,true,500,0);
     private StringCheckRule realAddress=new StringCheckRule(true,true,true,50,0);
     private StringCheckRule password=new StringCheckRule(false,false,false,20,0);
-    private StringCheckRule opt=new StringCheckRule("\\d{6}",false,false,false);
+    private StringCheckRule otp =new StringCheckRule("\\d{6}",false,false,false);
     private LongCheckRule commonId=new LongCheckRule(false,2*idCapacity,0);
     private LongCheckRule start=new LongCheckRule(false,Long.MAX_VALUE,0);
     private IntegerCheckRule need=new IntegerCheckRule(false,20,10);

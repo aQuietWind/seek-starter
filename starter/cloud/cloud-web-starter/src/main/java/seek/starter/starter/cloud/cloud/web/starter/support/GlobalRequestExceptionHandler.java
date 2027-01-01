@@ -1,5 +1,6 @@
 package seek.starter.starter.cloud.cloud.web.starter.support;
 
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
@@ -39,7 +40,7 @@ public class GlobalRequestExceptionHandler {
     }
 
     // 参数校验异常
-    @ExceptionHandler({IllegalArgumentException.class,IllegalStateException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({MissingServletRequestParameterException.class,IllegalArgumentException.class,IllegalStateException.class, MethodArgumentTypeMismatchException.class})
     public Result<?> handleParamError(Exception e, HttpServletResponse response) {
         return quickResponseAndLog(ErrorCodeEnum.PARAM_ERROR, response,e);
     }

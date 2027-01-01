@@ -14,34 +14,34 @@ public class OtpTemplate {
         this.redisTemplate = redisTemplate;
     }
 
-    public static String generateOPT(int n){
-        StringBuilder opt = new StringBuilder();
+    public static String generateOtp(int n){
+        StringBuilder otp = new StringBuilder();
         for (int i = 0; i < n; i++) {
             //添加一位随机数字
-            opt.append(ThreadLocalRandom.current().nextInt(10));
+            otp.append(ThreadLocalRandom.current().nextInt(10));
         }
-        return opt.toString();
+        return otp.toString();
     }
 
     //生成验证码并且写入redis中
-    public String generateOPTAndRecordWithDefault(RedisKeyData key,Object id){
-        return generateOPTAndRecord(key,id, DEFAULT_OTP_NUMBER);
+    public String generateOtpAndRecordWithDefault(RedisKeyData key, Object id){
+        return generateOtpAndRecord(key,id, DEFAULT_OTP_NUMBER);
     }
 
     //生成验证码并且写入redis中
-    public String generateOPTAndRecord(RedisKeyData key,Object id, int n){
-        String opt=generateOPT(n);
+    public String generateOtpAndRecord(RedisKeyData key, Object id, int n){
+        String otp= generateOtp(n);
         //写入redis并且判断是否已有验证码
-        if (!redisTemplate.trySetStringWithExpire(key, id, opt))throw new BizException(ErrorCodeEnum.OTP_SURVIVE);
-        return opt;
+        if (!redisTemplate.trySetStringWithExpire(key, id, otp))throw new BizException(ErrorCodeEnum.OTP_SURVIVE);
+        return otp;
     }
 
-    public void checkOPT(RedisKeyData key,Object id, String opt){
+    public void checkOtp(RedisKeyData key, Object id, String otp){
         //获取redis的验证码
-        String originOpt=redisTemplate.getString(key,id);
+        String originOtp=redisTemplate.getString(key,id);
         //检验验证码
-        if ( originOpt== null) throw new BizException(ErrorCodeEnum.OTP_NOT_SURVIVE);
-        if (!originOpt.equals(opt)) throw new BizException(ErrorCodeEnum.OTP_NOT_SAME);
+        if ( originOtp== null) throw new BizException(ErrorCodeEnum.OTP_NOT_SURVIVE);
+        if (!originOtp.equals(otp)) throw new BizException(ErrorCodeEnum.OTP_NOT_SAME);
         redisTemplate.delete(key,id);
     }
 }

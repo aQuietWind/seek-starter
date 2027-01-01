@@ -49,7 +49,7 @@ seek:
                     need-trim: false
                     max-and-equal-length: 20
                     min-and-equal-length: 0
-                  opt:
+                  otp:
                     regex: "\\d{6}"
                     able-null: false
                     able-empty: false
