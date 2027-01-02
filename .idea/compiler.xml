@@ -32,6 +32,7 @@
         <module name="cloud-web-starter" />
         <module name="common-util" />
         <module name="seek-bom" />
+        <module name="web-test-starter" />
         <module name="argument-check-aop-starter" />
         <module name="rocketmq-starter" />
         <module name="caffeine-starter" />
@@ -103,6 +104,7 @@
       <module name="support" options="" />
       <module name="support-bom" options="" />
       <module name="web-starter" options="-parameters" />
+      <module name="web-test-starter" options="-parameters" />
     </option>
   </component>
 </project>

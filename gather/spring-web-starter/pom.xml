@@ -6,7 +6,7 @@
     <parent>
         <groupId>seek.starter.gather</groupId>
         <artifactId>gather</artifactId>
-        <version>3.1.9-SNAPSHOT</version>
+        <version>3.2.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -30,6 +30,11 @@
         <dependency>
             <groupId>seek.starter.starter.web</groupId>
             <artifactId>argument-check-web-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>seek.starter.starter.web</groupId>
+            <artifactId>web-test-starter</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

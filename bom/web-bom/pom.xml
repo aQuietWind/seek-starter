@@ -7,7 +7,7 @@
     <parent>
         <groupId>seek.starter.bom</groupId>
         <artifactId>bom</artifactId>
-        <version>3.1.9-SNAPSHOT</version>
+        <version>3.2.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
@@ -42,6 +42,11 @@
             <dependency>
                 <groupId>${dependency.group.id}</groupId>
                 <artifactId>password-desensitization-starter</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${dependency.group.id}</groupId>
+                <artifactId>web-test-starter</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
