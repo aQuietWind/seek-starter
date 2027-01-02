@@ -1,5 +1,6 @@
 package seek.starter.starter.support.argument.check.aop.starter.core;
 
+import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.Order;
@@ -12,6 +13,7 @@ import seek.starter.starter.support.config.object.common.common.object.exception
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
+@Slf4j
 @Order(AopOrderEnum.ArgumentCheckOrder)
 public abstract class NormalCheckAop{
 
@@ -55,7 +57,7 @@ public abstract class NormalCheckAop{
         try {
             realArg=checkEntry.getParameterClazz().cast(arg);
         }catch (ClassCastException e){
-            throw new BizException(ErrorCodeEnum.PARAM_ERROR,checkEntry.getCheckName()+"类型错误");
+            throw new BizException(ErrorCodeEnum.PARAM_ERROR,checkEntry.getCheckName()+"类型错误,提供数据:"+arg+"不符合预期");
         }
         checkEntry.check(realArg);
     }

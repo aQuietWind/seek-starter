@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class StringCheckRule implements CheckRule<String> {
 
-    private String regex;
+    private String regex=null;
     private boolean ableNull=false;
     private boolean ableEmpty=false;
     private boolean needTrim=true;
@@ -45,7 +45,7 @@ public class StringCheckRule implements CheckRule<String> {
             if (arg.isBlank())return false;
         }
         //判断正则是否存在可使用
-        if (regex!=null)return arg.matches(regex);
+        if (regex!=null&&!regex.isBlank())return arg.matches(regex);
         else return arg.length()<=maxAndEqualLength&&arg.length()>=minAndEqualLength;
     }
 }

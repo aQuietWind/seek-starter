@@ -15,98 +15,98 @@ seek:
                     max-and-equal-length: 0
                     min-and-equal-length: 0
                   name:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 15
                     min-and-equal-length: 0
                   big-name:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 40
                     min-and-equal-length: 0
                   title:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 30
                     min-and-equal-length: 0
                   little-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 200
                     min-and-equal-length: 0
                   short-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 500
                     min-and-equal-length: 0
                   normal-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 1000
                     min-and-equal-length: 0
                   medium-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 2000
                     min-and-equal-length: 0
                   big-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 5000
                     min-and-equal-length: 0
                   so-big-text:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 8000
                     min-and-equal-length: 0
                   introduce:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 100
                     min-and-equal-length: 0
                   signature:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: true
                     max-and-equal-length: 60
                     min-and-equal-length: 0
                   description:
-                    regex:
+#                    regex:
                     able-null: true
                     able-empty: true
                     need-trim: true
                     max-and-equal-length: 500
                     min-and-equal-length: 0
                   real-address:
-                    regex:
+#                    regex:
                     able-null: true
                     able-empty: true
                     need-trim: true
                     max-and-equal-length: 50
                     min-and-equal-length: 0
                   password:
-                    regex:
+#                    regex:
                     able-null: false
                     able-empty: false
                     need-trim: false

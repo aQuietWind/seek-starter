@@ -59,10 +59,5 @@
             <groupId>seek.starter.starter.db</groupId>
             <artifactId>postgresql-starter</artifactId>
         </dependency>
-        <dependency>
-            <groupId>seek.starter.starter.web</groupId>
-            <artifactId>web-test-starter</artifactId>
-            <scope>test</scope>
-        </dependency>
     </dependencies>
 </project>
