@@ -4,16 +4,21 @@ package seek.starter.starter.web.web.test.starter.core;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.http.HttpMethod;
 import org.springframework.test.web.reactive.server.WebTestClient;
+import org.springframework.web.util.UriBuilder;
 import seek.starter.starter.support.config.object.common.common.object.dto.Result;
 import seek.starter.starter.support.config.object.common.common.object.exception.BizException;
 import seek.starter.starter.support.config.object.common.common.object.exception.ErrorCodeEnum;
 
+import java.net.URI;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 
 @Log4j2
 public class TestWebTemplate {
 
+    private final ConcurrentHashMap<String, List<String>> pathMap=new ConcurrentHashMap<>();
     private final WebTestClient webTestClient;
     private String defaultPath="";
 
@@ -38,74 +43,50 @@ public class TestWebTemplate {
         if (defaultPath!=null) this.defaultPath=defaultPath;
     }
 
-    public Result<?> get(String path, Map<String,Object> params, ErrorCodeEnum errorCodeEnum) {
-        WebTestClient.ResponseSpec response=webTestClient.get().uri(uriBuilder ->
-                {
-                    uriBuilder.path(defaultPath+path);
-                    if(params!=null&& !params.isEmpty()){
-                        for(Map.Entry<String,Object> entry:params.entrySet()) uriBuilder.queryParam(entry.getKey(),entry.getValue());
-                    }
-                    return uriBuilder.build();
-                }).exchange();
+    public Result<?> get(String path,  ErrorCodeEnum errorCodeEnum ,Object... params) {
+        WebTestClient.ResponseSpec response=webTestClient.get()
+                .uri(uriBuilder -> buildUri(uriBuilder,defaultPath+path, params))
+                .exchange();
         return checkResponse(response,errorCodeEnum);
     }
 
-    public Result<?> post(String path, Map<String,Object> params,Object bodyValue, ErrorCodeEnum errorCodeEnum) {
-        WebTestClient.ResponseSpec response=webTestClient.post().uri(uriBuilder ->
-                {
-                    uriBuilder.path(defaultPath+path);
-                    if(params!=null&& !params.isEmpty()){
-                        for(Map.Entry<String,Object> entry:params.entrySet()) {
-                            uriBuilder.queryParam(entry.getKey(),entry.getValue());
-                        }
-                    }
-                    return uriBuilder.build();
-                })
+    public Result<?> post(String path,  ErrorCodeEnum errorCodeEnum,Object bodyValue,Object... params) {
+        WebTestClient.ResponseSpec response=webTestClient.post()
+                .uri(uriBuilder -> buildUri(uriBuilder,defaultPath+path, params))
                 .bodyValue(bodyValue)
                 .exchange();
         return checkResponse(response,errorCodeEnum);
     }
 
-    public Result<?> post(String path, Map<String,Object> params, ErrorCodeEnum errorCodeEnum) {
-        WebTestClient.ResponseSpec response=webTestClient.post().uri(uriBuilder ->
-                {
-                    uriBuilder.path(defaultPath+path);
-                    if(params!=null&& !params.isEmpty()){
-                        for(Map.Entry<String,Object> entry:params.entrySet()) {
-                            uriBuilder.queryParam(entry.getKey(),entry.getValue());
-                        }
-                    }
-                    return uriBuilder.build();
-                })
+    public Result<?> post(String path, ErrorCodeEnum errorCodeEnum, Object ...params) {
+        WebTestClient.ResponseSpec response=webTestClient.post()
+                .uri(uriBuilder -> buildUri(uriBuilder,defaultPath+path, params))
                 .exchange();
         return checkResponse(response,errorCodeEnum);
     }
 
-    public Result<?> request(HttpMethod httpMethod, String path, Map<String,Object> params, Object bodyValue, ErrorCodeEnum errorCodeEnum) {
-        WebTestClient.ResponseSpec response=webTestClient.method(httpMethod).uri(uriBuilder ->
-                {
-                    uriBuilder.path(defaultPath+path);
-                    if(params!=null&& !params.isEmpty()){
-                        for(Map.Entry<String,Object> entry:params.entrySet()) uriBuilder.queryParam(entry.getKey(),entry.getValue());
-                    }
-                    return uriBuilder.build();
-                })
+    public Result<?> request(HttpMethod httpMethod, String path, ErrorCodeEnum errorCodeEnum,Object bodyValue, Object ... params) {
+        WebTestClient.ResponseSpec response=webTestClient.method(httpMethod)
+                .uri(uriBuilder -> buildUri(uriBuilder,defaultPath+path, params))
                 .bodyValue(bodyValue)
                 .exchange();
         return checkResponse(response,errorCodeEnum);
     }
 
-    public Result<?> request(HttpMethod httpMethod, String path, Map<String,Object> params, ErrorCodeEnum errorCodeEnum) {
-        WebTestClient.ResponseSpec response=webTestClient.method(httpMethod).uri(uriBuilder ->
-                {
-                    uriBuilder.path(defaultPath+path);
-                    if(params!=null&& !params.isEmpty()){
-                        for(Map.Entry<String,Object> entry:params.entrySet()) uriBuilder.queryParam(entry.getKey(),entry.getValue());
-                    }
-                    return uriBuilder.build();
-                })
+    public Result<?> request(HttpMethod httpMethod, String path,ErrorCodeEnum errorCodeEnum,Object... params ) {
+        WebTestClient.ResponseSpec response=webTestClient.method(httpMethod)
+                .uri(uriBuilder -> buildUri(uriBuilder,defaultPath+path, params))
                 .exchange();
         return checkResponse(response,errorCodeEnum);
+    }
+
+    public void putPath(String path,String ... paramNames) {
+        pathMap.put(defaultPath+path,List.of(paramNames));
+    }
+    public void putPath(Map<String,List<String>> paths) {
+        for(Map.Entry<String,List<String>> path:paths.entrySet()){
+            pathMap.put(defaultPath+path.getKey(),path.getValue());
+        }
     }
 
 
@@ -136,6 +117,15 @@ public class TestWebTemplate {
         throw new BizException(ErrorCodeEnum.ERROR_USE,"期望:"+code+",但得到:"+result);
     }
 
+    private URI buildUri(UriBuilder uriBuilder, String path, Object[] params){
+        String realPath=defaultPath+path;
+        uriBuilder.path(realPath);
+        if(params!=null&&params.length>0){
+            List<String> paramNames=pathMap.get(realPath);
+            for(int i=0;i<paramNames.size();i++) uriBuilder.queryParam(paramNames.get(i),params[i]);
+        }
+        return uriBuilder.build();
+    }
 
 
 }
